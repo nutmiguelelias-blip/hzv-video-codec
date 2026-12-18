@@ -1,5 +1,7 @@
 # Heavy media & generated outputs (never commit large binary artifacts)
 out/*.hzv
+out/*.hza
+out/*.hz2
 out/*.mp4
 out/*.mkv
 out/*.mov
@@ -8,6 +10,7 @@ out/*.webm
 out/*.yuv
 out/*.wav
 out/*.flac
+out/*.wv
 out/_tmp*
 
 # Build intermediates (keep build/hzv_sm75_compile.json & build/hzv.cmd)
@@ -19,6 +22,8 @@ build/*.obj
 build/*.o
 build/haiku_bitpack_raw.txt
 build/*.dll
+build/*.so
+build/*.dylib
 build/*.cubin
 
 # Python & virtual environments
@@ -41,6 +46,7 @@ desktop.ini
 # Explicitly tracked verified reports, docs & proof visuals
 !out/*.json
 !build/hzv_sm75_compile.json
+!build/hzv_cuda_multiarch_compile.json
 !build/hzv.cmd
 !docs/*.md
 !docs/*.png

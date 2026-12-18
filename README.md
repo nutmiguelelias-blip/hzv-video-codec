@@ -1,3 +1,30 @@
+# HZV Universal Codec (`v2.0.0`)
+
+**Universal, patent-free Video + Audio Codec (`HZA2` lossless `PCM16/24/32/Float32` `1..64ch` + 8/10-bit HDR & odd-resolution `2D-FWHT_256` video + multi-arch CUDA `sm_75/86/89/90` + bit-exact C11 CPU fallback + POSIX).**
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-green.svg)](pyproject.toml)
+[![CUDA: 4 Arches (14/14, 0 spills)](https://img.shields.io/badge/CUDA-sm__75%2F86%2F89%2F90_%7C_14%2F14_0_spills-76b900.svg)](build/hzv_cuda_multiarch_compile.json)
+[![Universal Suite v2.0: 15/15 Passed](https://img.shields.io/badge/Tests_v2.0-15%2F15_Passed-brightgreen.svg)](out/hzv_v20_universal_matrix.json)
+[![CI: Linux / macOS / Windows](https://img.shields.io/badge/CI-Linux_%7C_macOS_%7C_Windows-informational.svg)](.github/workflows/ci.yml)
+
+> **Co-Creator & Orchestrator:** **Miguel Elías Flores**  
+> **License:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
+> **Portability:** Windows (`.dll`), Linux (`libhzv_native.so`), macOS (`libhzv_native.dylib`) · CUDA `sm_75/86/89/90` + PTX JIT + bit-exact C11/AVX2 CPU (`max_abs_pixel_diff == 0`) · Pure NumPy Python (`0` PyTorch imports)
+
+## What's New in `v2.0.0` (see [`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md))
+
+- **Universal Video (`HZV3` / `HZL2`):** Any resolution (verified `1920x1080`, `720x1280`, `854x480`, `320x180`, **odd `321x181`**), `yuv420p`, `yuv422p`, `yuv444p`, **`yuv420p10le` (10-bit HDR)**, color/HDR metadata (`HZVM`), true VFR (`pts_us`), keyframe seeking (`HZVI` `--ss`/`--duration`), multi-track audio (`0..N` `HZA2`), SRT subtitles (`HZVS`), and streaming pipes (`-`).
+- **Bit-Exact `CUDA == CPU` Parity (`--device auto|cuda|cpu`):** `max_abs_pixel_diff == 0` verified across `Modo V` **8-bit**, `Modo V` **10-bit**, and `FiberReconstructor` (`[MEDIDO]`).
+- **Multi-Arch CUDA:** **`14/14` kernels, `0` spills** across `sm_75`, `sm_86`, `sm_89`, and `sm_90` + `494,176 B` PTX JIT ([`build/hzv_cuda_multiarch_compile.json`](build/hzv_cuda_multiarch_compile.json)).
+- **Universal Lossless Audio (`HZA2` / `.hza`):** `PCM16`, `PCM24`, `PCM32`, and IEEE-754 **`FLOAT32`** (`-0.0f`, `Inf`, `qNaN`, subnormals), `1..64` channels (`mono`..`7.1`..`12ch`), 64-bit streaming (`> 4 GB`), `HZAI` seeking, `HZAM` tags/ReplayGain, universal restoration (`8..96 kHz`, 4 profiles, `0` clipping), and legacy `.hz2` decoding. Beats `FLAC` (`-5.85%` PCM16, `-3.31%` PCM24) and `WavPack` (`-17.99%` PCM16, `-7.29%` PCM24, `-5.12%` PCM32, `-5.96%` Float32) on real stereo music (`44.1 kHz`), with `FLAC`/`WavPack` faster in raw throughput (`[MEDIDO]`, [`out/hza_v20_audio_benchmark.json`](out/hza_v20_audio_benchmark.json)).
+- **HZV Studio `v2.0.0` (4 tabs) + Drag-and-Drop Audio/Video:** New device selector (`Auto / GPU CUDA / CPU C11`), new **Tab 4: Audio Universal `.HZA`**, updated `HZV-Arrastrar-Video-Aqui.bat`, and new **`HZV-Arrastrar-Audio-Aqui.bat`** (all `.bat`/`.cmd` verified pure 7-bit ASCII).
+- **100% Backward Compatible & Tamper-Proof:** `24/24` `HZL2`, `24/24` `HZV3`, `24/24` `HZA2` 1-bit `CRC-32` tamper attacks rejected; `.hzv v1.1`, `.hzv v1.2` (`1,596` frames), and `.hz2` verified.
+
+---
+
+### Previous `v1.2.0` Documentation (Preserved)
+
 # HZV Video Codec (`v1.2.0`)
 
 **Patent-free GPU Video Codec (`2D-FWHT_256` + `16x16` ME + 4-Subband FP16 Deadzone + C11 `BinRC` on CUDA `sm_75`), Multithreaded Lossless Container (`Modo L + HZ2`), and Bounded Fiber Restoration for Social-Media Video.**

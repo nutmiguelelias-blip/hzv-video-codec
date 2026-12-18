@@ -1,3 +1,27 @@
+# Informe Técnico HZV `v2.0.0` (Universal Video + Audio `HZA2` + Multi-Arch CUDA + Bit-Exact CPU C11 + POSIX)
+
+**Proyecto:** `D:\antigravity-trabajo\hzv-video-codec-20261218`  
+**Co-Creator & Orchestrator:** **Miguel Elías Flores**  
+**Licencia:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
+**Rigor:** Pathfinder / Protocolo Fe (separación estricta entre `[EXACTO]`, `[MEDIDO]` y `[CONOCIDO]`).
+
+---
+
+## 0. Addendum `v2.0.0` — Validación Universal Exhaustiva (`15/15 PASS`)
+
+Reportes verificados: [`out/hzv_v20_universal_matrix.json`](out/hzv_v20_universal_matrix.json), [`out/hza_v20_audio_benchmark.json`](out/hza_v20_audio_benchmark.json), [`build/hzv_cuda_multiarch_compile.json`](build/hzv_cuda_multiarch_compile.json) y [`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md).
+
+1. **Video Universal (`HZV3`/`HZL2`):** `8/8` casos `PASS` (`1920x1080`, `854x480`, `320x180`, impar **`321x181`**, `yuv420p`, `yuv422p`, `yuv444p`, **`yuv420p10le` HDR10**) + `720x1280` real + metadatos HDR (`bt2020`, `smpte2084`, `bt2020nc`, `tv`, `4:3`) + escenas (`static`, `motion`, `text`, `2` cortes/`3` chunks) + VFR `pts_us` (`0..1,166,000 us` exactos `[CONOCIDO]`: remux MKV vía pipe reporta `mkv_out_is_vfr=false`) + seeking `HZVI` (`3` GOPs, `1` saltado, `SHA-256` exacto) + multi-audio (`0,1,2` `HZA2`) + SRT (`HZVS`) + pipe `stdin`/`stdout` (`518,400 B` `SHA-256` exacto) `[MEDIDO]`.
+2. **Paridad `CUDA == CPU` (`max_abs_pixel_diff == 0`):** `Modo V` 8-bit (`0/0/0`), `Modo V` 10-bit (`0/0/0`) y `FiberReconstructor` (`Y=0, U=0, V=0`) `[EXACTO]` `[MEDIDO]`.
+3. **Multi-Arch CUDA (`14/14` kernels, `0` spills):** `sm_75`, `sm_86`, `sm_89` y `sm_90` + PTX JIT `494,176 B` `[MEDIDO]`.
+4. **Audio Universal `HZA2` (`.hza`) vs `FLAC` y `WavPack` (`44.1 kHz` estéreo real, `SHA-256` exacto):** `PCM16` **`-5.85%` vs `FLAC` / `-17.99%` vs `WavPack`**; `PCM24` **`-3.31%` vs `FLAC` / `-7.29%` vs `WavPack`**; `PCM32` **`-5.12%` vs `WavPack`**; `FLOAT32` **`-5.96%` vs `WavPack`** (`[CONOCIDO]`: `FLAC`/`WavPack` superan en velocidad bruta MB/s en CPU). Matriz CLI `6/6` (`mono..7.1`, `16..96 kHz`, silencio `1758.48x`) y restauración `20/20` (`0` clipping, `0` fuga silencio) `[MEDIDO]`.
+5. **Integridad y Retrocompatibilidad:** `24/24` `HZL2`, `24/24` `HZV3`, `24/24` `HZA2` `CRC-32` rechazados; `5/5` retrocompatibilidad (`v1.1 HZLG/HZVG`, `numb_tarot_vida.hzv`, decode CUDA completo `1,596` cuadros de `numb_tarot_vida_v12.hzv`, `.hz2` legacy) `[MEDIDO]`.
+6. **UX, CI y Portabilidad:** `HZV Studio v2.0.0` (4 pestañas + selector `auto|cuda|cpu`), `HZV-Arrastrar-Video-Aqui.bat`, `HZV-Arrastrar-Audio-Aqui.bat` (`6/6` `.bat/.cmd` ASCII 7-bit), `scripts/build_native.sh` (POSIX `pthreads`) y `.github/workflows/ci.yml` (`ubuntu-latest`, `macos-latest`, `windows-latest`).
+
+---
+
+## Histórico `v1.2.0` (Preservado)
+
 # Informe Técnico HZV `v1.2.0` (`HZV1` / `HZV2`): Códec GPU `sm_75` con ME `16x16`, Deadzone de 4 Sub-bandas, `BinRC` C11 y Validación `/avalancha`
 
 **Proyecto:** `D:\antigravity-trabajo\hzv-video-codec-20261218`  

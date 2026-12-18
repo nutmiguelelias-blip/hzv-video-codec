@@ -1484,3 +1484,556 @@ extern "C" __global__ void hzv_modev12_decode_plane_sm75(
         recon_out[(size_t)gy_cur * W + gx_cur] = clamp_u8(base + w[i]);
     }
 }
+
+/* ============================================================================
+ * 4. KERNELS HZV v2.0 (10-bit HDR uint16_t [0..1023] + Bit-Exact CUDA==CPU)
+ * ============================================================================ */
+
+__device__ __forceinline__ uint16_t clamp_u16(float x, int max_val) {
+    int v = __float2int_rn(x);
+    return (uint16_t)(v < 0 ? 0 : (v > max_val ? max_val : v));
+}
+
+__device__ __forceinline__ int eval_mv_sse_smem_u16(
+    const uint16_t* my_ref, int oy, int ox, int ry, int rx0,
+    uint32_t c0, uint32_t c1, uint32_t c2, uint32_t c3
+) {
+    const uint16_t* rp = my_ref + (oy + ry) * 48 + (ox + rx0);
+    int d0 = (int)(c0 & 0xFFFFu) - (int)rp[0];
+    int d1 = (int)(c0 >> 16)     - (int)rp[1];
+    int d2 = (int)(c1 & 0xFFFFu) - (int)rp[2];
+    int d3 = (int)(c1 >> 16)     - (int)rp[3];
+    int d4 = (int)(c2 & 0xFFFFu) - (int)rp[4];
+    int d5 = (int)(c2 >> 16)     - (int)rp[5];
+    int d6 = (int)(c3 & 0xFFFFu) - (int)rp[6];
+    int d7 = (int)(c3 >> 16)     - (int)rp[7];
+    int lsse = d0 * d0 + d1 * d1 + d2 * d2 + d3 * d3
+             + d4 * d4 + d5 * d5 + d6 * d6 + d7 * d7;
+    return warp_reduce_sum_i32(lsse);
+}
+
+/*
+ * Fase 1 v2.0 (10-bit uint16_t): Estimacion de Movimiento entera 16x16 en [-16, +15]^2.
+ * Grid:  ((n_tiles + 3) / 4, 1, 1)
+ * Block: (128, 1, 1)
+ */
+extern "C" __global__ void hzv_modev20_me_plane_u16_sm75(
+    const uint16_t* __restrict__ cur,
+    const uint16_t* __restrict__ prev_recon,
+    const int8_t*   __restrict__ prev_mv_dx,
+    const int8_t*   __restrict__ prev_mv_dy,
+    int8_t*                      mv_dx_out,
+    int8_t*                      mv_dy_out,
+    uint32_t*                    mc_sad_out,
+    int W, int H,
+    float lam_mv,
+    int has_prev_mv
+) {
+    __shared__ uint16_t s_ref[4][48 * 48];
+
+    int warp_id = threadIdx.x >> 5;
+    int lane    = threadIdx.x & 31;
+    int tid_blk = blockIdx.x * 4 + warp_id;
+
+    int nx = W >> 4;
+    int ny = H >> 4;
+    int n_tiles = nx * ny;
+    if (tid_blk >= n_tiles) return;
+
+    int ty = tid_blk / nx;
+    int tx = tid_blk - ty * nx;
+    int x0 = tx << 4;
+    int y0 = ty << 4;
+
+    uint16_t* my_ref = &s_ref[warp_id][0];
+
+    #pragma unroll 1
+    for (int sy = 0; sy < 48; ++sy) {
+        int gy = clamp_i(y0 - 16 + sy, 0, H - 1);
+        const uint16_t* row_p = prev_recon + (size_t)gy * W;
+        int gx0 = clamp_i(x0 - 16 + lane, 0, W - 1);
+        my_ref[sy * 48 + lane] = __ldg(row_p + gx0);
+        if (lane < 16) {
+            int gx1 = clamp_i(x0 - 16 + lane + 32, 0, W - 1);
+            my_ref[sy * 48 + lane + 32] = __ldg(row_p + gx1);
+        }
+    }
+    __syncwarp();
+
+    int ry  = lane >> 1;
+    int rx0 = (lane & 1) << 3;
+    const uint16_t* cur_row = cur + (size_t)(y0 + ry) * W + (x0 + rx0);
+    uint32_t c0 = ((uint32_t)__ldg(cur_row + 0)) | ((uint32_t)__ldg(cur_row + 1) << 16);
+    uint32_t c1 = ((uint32_t)__ldg(cur_row + 2)) | ((uint32_t)__ldg(cur_row + 3) << 16);
+    uint32_t c2 = ((uint32_t)__ldg(cur_row + 4)) | ((uint32_t)__ldg(cur_row + 5) << 16);
+    uint32_t c3 = ((uint32_t)__ldg(cur_row + 6)) | ((uint32_t)__ldg(cur_row + 7) << 16);
+
+    int tdx = has_prev_mv ? (int)__ldg(prev_mv_dx + tid_blk) : 0;
+    int tdy = has_prev_mv ? (int)__ldg(prev_mv_dy + tid_blk) : 0;
+
+    float best_cost = 1e30f;
+    int best_dx = 0;
+    int best_dy = 0;
+
+    #pragma unroll 1
+    for (int oy = 0; oy < 32; oy += 2) {
+        int dy = oy - 16;
+        #pragma unroll 1
+        for (int ox = 0; ox < 32; ox += 2) {
+            int dx = ox - 16;
+            int tot_sse = eval_mv_sse_smem_u16(my_ref, oy, ox, ry, rx0, c0, c1, c2, c3);
+            float cost = (float)tot_sse + lam_mv * est_mv_bits_v12(dx, dy, tdx, tdy);
+            if (cost < best_cost) {
+                best_cost = cost;
+                best_dx = dx;
+                best_dy = dy;
+            }
+        }
+    }
+
+    int c0x = best_dx, c0y = best_dy;
+    #pragma unroll 1
+    for (int pass = 0; pass < 3; ++pass) {
+        int cx = (pass == 0) ? c0x : ((pass == 1) ? 0 : tdx);
+        int cy = (pass == 0) ? c0y : ((pass == 1) ? 0 : tdy);
+        if (pass == 2 && tdx == 0 && tdy == 0) continue;
+        #pragma unroll 1
+        for (int ry_o = -2; ry_o <= 2; ++ry_o) {
+            int dy = cy + ry_o;
+            if (dy < -16 || dy > 15) continue;
+            #pragma unroll 1
+            for (int rx_o = -2; rx_o <= 2; ++rx_o) {
+                int dx = cx + rx_o;
+                if (dx < -16 || dx > 15) continue;
+                int tot_sse = eval_mv_sse_smem_u16(my_ref, dy + 16, dx + 16, ry, rx0, c0, c1, c2, c3);
+                float cost = (float)tot_sse + lam_mv * est_mv_bits_v12(dx, dy, tdx, tdy);
+                if (cost < best_cost) {
+                    best_cost = cost;
+                    best_dx = dx;
+                    best_dy = dy;
+                }
+            }
+        }
+    }
+
+    const uint16_t* bp = my_ref + (best_dy + 16 + ry) * 48 + (best_dx + 16 + rx0);
+    int lsad = abs((int)(c0 & 0xFFFFu) - (int)bp[0])
+             + abs((int)(c0 >> 16)     - (int)bp[1])
+             + abs((int)(c1 & 0xFFFFu) - (int)bp[2])
+             + abs((int)(c1 >> 16)     - (int)bp[3])
+             + abs((int)(c2 & 0xFFFFu) - (int)bp[4])
+             + abs((int)(c2 >> 16)     - (int)bp[5])
+             + abs((int)(c3 & 0xFFFFu) - (int)bp[6])
+             + abs((int)(c3 >> 16)     - (int)bp[7]);
+    int tot_sad = warp_reduce_sum_i32(lsad);
+
+    if (lane == 0) {
+        mv_dx_out[tid_blk] = (int8_t)best_dx;
+        mv_dy_out[tid_blk] = (int8_t)best_dy;
+        mc_sad_out[tid_blk] = (uint32_t)tot_sad;
+    }
+}
+
+/*
+ * Fase 2 v2.0 (10-bit uint16_t): RDO 6-tier + 4 sub-bandas FP16 + 9 niveles deadzone
+ * + reconstruccion exacta in-loop 2D-FWHT_256 (0 deriva CUDA==CPU).
+ */
+extern "C" __global__ void hzv_modev20_encode_plane_u16_sm75(
+    const uint16_t* __restrict__ cur,
+    const uint16_t* __restrict__ prev_recon,
+    const int8_t*   __restrict__ mv_dx_in,
+    const int8_t*   __restrict__ mv_dy_in,
+    const int8_t*   __restrict__ prev_mv_dx,
+    const int8_t*   __restrict__ prev_mv_dy,
+    uint8_t*                     tiers_out,
+    int8_t*                      mv_dx_out,
+    int8_t*                      mv_dy_out,
+    int16_t*                     dc_q_out,
+    uint8_t*                     sb_mask_out,
+    uint16_t*                    scales_fp16_out,
+    uint8_t*                     ac_sym_out,
+    uint16_t*                    recon_out,
+    int W, int H,
+    float lam,
+    int is_pframe,
+    int has_prev_mv,
+    int bit_depth
+) {
+    int warp_id = threadIdx.x >> 5;
+    int lane    = threadIdx.x & 31;
+    int tid_blk = blockIdx.x * 4 + warp_id;
+
+    int nx = W >> 4;
+    int ny = H >> 4;
+    int n_tiles = nx * ny;
+    if (tid_blk >= n_tiles) return;
+
+    int ty = tid_blk / nx;
+    int tx = tid_blk - ty * nx;
+    int x0 = tx << 4;
+    int y0 = ty << 4;
+
+    int max_val = (1 << bit_depth) - 1;
+    float mid_val = (float)(1 << (bit_depth - 1));
+    float scale_amp = (float)(1 << (bit_depth - 8));
+
+    int ry  = lane >> 1;
+    int rx0 = (lane & 1) << 3;
+    int dx = is_pframe ? (int)__ldg(mv_dx_in + tid_blk) : 0;
+    int dy = is_pframe ? (int)__ldg(mv_dy_in + tid_blk) : 0;
+    int tdx = (is_pframe && has_prev_mv) ? (int)__ldg(prev_mv_dx + tid_blk) : 0;
+    int tdy = (is_pframe && has_prev_mv) ? (int)__ldg(prev_mv_dy + tid_blk) : 0;
+
+    int gy_cur = y0 + ry;
+    int gy_ref = clamp_i(gy_cur + dy, 0, H - 1);
+
+    float w[8];
+    float sse_zero_l = 0.0f;
+    float sse_mv_l = 0.0f;
+    #pragma unroll
+    for (int i = 0; i < 8; ++i) {
+        int gx_cur = x0 + rx0 + i;
+        float c_val = (float)__ldg(cur + (size_t)gy_cur * W + gx_cur);
+        float p_val = mid_val;
+        if (is_pframe) {
+            float p0_val = (float)__ldg(prev_recon + (size_t)gy_cur * W + gx_cur);
+            float dz = c_val - p0_val;
+            sse_zero_l = fmaf(dz, dz, sse_zero_l);
+            int gx_ref = clamp_i(gx_cur + dx, 0, W - 1);
+            p_val = (float)__ldg(prev_recon + (size_t)gy_ref * W + gx_ref);
+        }
+        float res = c_val - p_val;
+        w[i] = res;
+        sse_mv_l = fmaf(res, res, sse_mv_l);
+    }
+
+    float sse_zero = warp_reduce_sum_f32(sse_zero_l);
+    float sse_mv   = warp_reduce_sum_f32(sse_mv_l);
+
+    fwht256_warp_inplace(w, lane);
+
+    float dc_w = __shfl_sync(0xFFFFFFFFu, w[0], 0);
+    int qdc = clamp_i(__float2int_rn(dc_w), -32767, 32767);
+    float dc_rec = (float)qdc;
+    float dc_err = (dc_w - dc_rec) * (dc_w - dc_rec);
+
+    float ac_e_l = 0.0f;
+    #pragma unroll
+    for (int i = 0; i < 8; ++i) {
+        int k = (lane << 3) | i;
+        if (k != 0) ac_e_l = fmaf(w[i], w[i], ac_e_l);
+    }
+    float ac_tot_e = warp_reduce_sum_f32(ac_e_l);
+
+    float r_mv = is_pframe ? est_mv_bits_v12(dx, dy, tdx, tdy) : 0.0f;
+    float r_dc = (qdc == 0) ? 0.8f : (2.2f + 1.8f * (float)(31 - __clz(abs(qdc) + 1)));
+
+    float J_T0 = is_pframe ? (sse_zero + lam * 0.7f) : 1e30f;
+    float J_T1 = is_pframe ? (sse_mv + lam * (1.8f + r_mv)) : 1e30f;
+    float J_T2 = (dc_err + ac_tot_e) + lam * ((is_pframe ? 2.6f : 1.2f) + r_mv + r_dc);
+
+    int su = seq_4b(ry);
+    float sqrt_lam = sqrtf(fmaxf(lam, 1e-4f));
+    float min_band_m = 0.35f * scale_amp;
+    float min_sc = 0.25f * scale_amp;
+    uint32_t sb_mask = 0u;
+    uint32_t h_pack01 = 0u;
+    uint32_t h_pack23 = 0u;
+    float tot_ac_gain = 0.0f;
+
+    #pragma unroll 1
+    for (int b = 0; b < 4; ++b) {
+        float e_l = 0.0f;
+        float m_l = 0.0f;
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int sv = seq_4b(rx0 + i);
+            if (band_from_seq(su, sv) == b) {
+                float val = w[i];
+                e_l = fmaf(val, val, e_l);
+                float av = fabsf(val);
+                if (av > m_l) m_l = av;
+            }
+        }
+        float band_e = warp_reduce_sum_f32(e_l);
+        float band_m = warp_reduce_max_f32(m_l);
+
+        float sb_ovh    = (b == 0) ? 7.5f  : ((b == 1) ? 9.5f  : ((b == 2) ? 12.0f : 15.0f));
+        float r0_b      = (b == 0) ? 0.35f : ((b == 1) ? 0.22f : ((b == 2) ? 0.12f : 0.06f));
+        float r_nz_bias = (b == 0) ? 0.25f : ((b == 1) ? 0.70f : ((b == 2) ? 1.35f : 2.00f));
+
+        if (band_e > lam * sb_ovh && band_m >= min_band_m) {
+            float best_jb = band_e;
+            uint16_t best_h = 0u;
+
+            #pragma unroll 1
+            for (int ci = 0; ci < 4; ++ci) {
+                float c_sc;
+                if (ci == 0)      c_sc = fmaxf(band_m / 7.0f, min_sc);
+                else if (ci == 1) c_sc = fmaxf(band_m / 4.25f, min_sc);
+                else if (ci == 2) c_sc = fmaxf(sqrt_lam * 1.45f, band_m / 7.5f);
+                else              c_sc = fmaxf(sqrt_lam * 2.30f, band_m / 7.5f);
+
+                uint16_t h16 = __half_as_ushort(__float2half(c_sc));
+                if (h16 < 0x7BA0u) h16 = (uint16_t)((h16 + 0x0020u) & 0xFFC0u);
+                float sc = __half2float(__ushort_as_half(h16));
+                if (sc <= 0.0f) continue;
+
+                float se_l = 0.0f;
+                float rb_l = 0.0f;
+                int nz_l = 0;
+                #pragma unroll
+                for (int i = 0; i < 8; ++i) {
+                    int sv = seq_4b(rx0 + i);
+                    if (band_from_seq(su, sv) == b) {
+                        float ee, rr;
+                        int mg = quant_rd9_mag(w[i], sc, lam, r0_b, r_nz_bias, ee, rr);
+                        se_l += ee;
+                        rb_l += rr;
+                        if (mg > 0) nz_l = 1;
+                    }
+                }
+                int any_nz = warp_reduce_sum_i32(nz_l);
+                if (any_nz == 0) continue;
+                float se = warp_reduce_sum_f32(se_l);
+                float rb = warp_reduce_sum_f32(rb_l);
+                float jb = se + lam * (rb + sb_ovh);
+                if (jb < best_jb) {
+                    best_jb = jb;
+                    best_h = h16;
+                }
+            }
+
+            if (best_h != 0u && best_jb < band_e) {
+                sb_mask |= (1u << b);
+                tot_ac_gain += (band_e - best_jb);
+                if (b == 0)      h_pack01 |= (uint32_t)best_h;
+                else if (b == 1) h_pack01 |= ((uint32_t)best_h << 16);
+                else if (b == 2) h_pack23 |= (uint32_t)best_h;
+                else             h_pack23 |= ((uint32_t)best_h << 16);
+            }
+        }
+    }
+
+    float J_AC = (sb_mask != 0u) ? (J_T2 - tot_ac_gain + lam * 1.4f) : 1e30f;
+
+    int tier = 2;
+    float best_J = J_T2;
+    if (J_T0 < best_J) { best_J = J_T0; tier = 0; }
+    if (J_T1 < best_J) { best_J = J_T1; tier = 1; }
+    if (J_AC < best_J) {
+        best_J = J_AC;
+        if (sb_mask & 8u)      tier = 5;
+        else if (sb_mask & 4u) tier = 4;
+        else                   tier = 3;
+    }
+
+    if (tier < 3) {
+        sb_mask = 0u;
+        h_pack01 = 0u;
+        h_pack23 = 0u;
+    }
+
+    if (lane == 0) {
+        tiers_out[tid_blk] = (uint8_t)tier;
+        mv_dx_out[tid_blk] = (int8_t)((tier == 0 || !is_pframe) ? 0 : dx);
+        mv_dy_out[tid_blk] = (int8_t)((tier == 0 || !is_pframe) ? 0 : dy);
+        dc_q_out[tid_blk]  = (int16_t)((tier < 2) ? 0 : qdc);
+        sb_mask_out[tid_blk] = (uint8_t)sb_mask;
+        scales_fp16_out[(size_t)tid_blk * 4 + 0] = (uint16_t)(h_pack01 & 0xFFFFu);
+        scales_fp16_out[(size_t)tid_blk * 4 + 1] = (uint16_t)(h_pack01 >> 16);
+        scales_fp16_out[(size_t)tid_blk * 4 + 2] = (uint16_t)(h_pack23 & 0xFFFFu);
+        scales_fp16_out[(size_t)tid_blk * 4 + 3] = (uint16_t)(h_pack23 >> 16);
+    }
+
+    if (tier == 0) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int gx_cur = x0 + rx0 + i;
+            size_t p_idx = (size_t)gy_cur * W + gx_cur;
+            recon_out[p_idx] = __ldg(prev_recon + p_idx);
+        }
+        return;
+    }
+    if (tier == 1) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int gx_cur = x0 + rx0 + i;
+            int gx_ref = clamp_i(gx_cur + dx, 0, W - 1);
+            recon_out[(size_t)gy_cur * W + gx_cur] = __ldg(prev_recon + (size_t)gy_ref * W + gx_ref);
+        }
+        return;
+    }
+
+    if (tier == 2) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int k = (lane << 3) | i;
+            w[i] = (k == 0) ? dc_rec : 0.0f;
+        }
+    } else {
+        uint8_t* sym_ptr = ac_sym_out + (size_t)tid_blk * 256;
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int k = (lane << 3) | i;
+            if (k == 0) {
+                w[i] = dc_rec;
+                sym_ptr[0] = 0u;
+            } else {
+                int sv = seq_4b(rx0 + i);
+                int b = band_from_seq(su, sv);
+                if ((sb_mask >> b) & 1u) {
+                    uint16_t h16 = (b == 0) ? (uint16_t)(h_pack01 & 0xFFFFu)
+                                 : ((b == 1) ? (uint16_t)(h_pack01 >> 16)
+                                 : ((b == 2) ? (uint16_t)(h_pack23 & 0xFFFFu)
+                                 : (uint16_t)(h_pack23 >> 16)));
+                    float sc = __half2float(__ushort_as_half(h16));
+                    float r0_b      = (b == 0) ? 0.35f : ((b == 1) ? 0.22f : ((b == 2) ? 0.12f : 0.06f));
+                    float r_nz_bias = (b == 0) ? 0.25f : ((b == 1) ? 0.70f : ((b == 2) ? 1.35f : 2.00f));
+                    float ee, rr;
+                    int mg = quant_rd9_mag(w[i], sc, lam, r0_b, r_nz_bias, ee, rr);
+                    uint32_t sgn = (w[i] < 0.0f) ? 1u : 0u;
+                    uint8_t sym = (mg == 0) ? 0u : (uint8_t)((uint32_t)mg | (sgn << 3));
+                    sym_ptr[k] = sym;
+                    w[i] = (mg == 0) ? 0.0f : ((sgn ? -1.0f : 1.0f) * c_dz9_mag[mg] * sc);
+                } else {
+                    sym_ptr[k] = 0u;
+                    w[i] = 0.0f;
+                }
+            }
+        }
+    }
+
+    fwht256_warp_inplace(w, lane);
+    #pragma unroll
+    for (int i = 0; i < 8; ++i) {
+        int gx_cur = x0 + rx0 + i;
+        float base = mid_val;
+        if (is_pframe) {
+            int gx_ref = clamp_i(gx_cur + dx, 0, W - 1);
+            base = (float)__ldg(prev_recon + (size_t)gy_ref * W + gx_ref);
+        }
+        recon_out[(size_t)gy_cur * W + gx_cur] = clamp_u16(base + w[i], max_val);
+    }
+}
+
+/*
+ * Decodificador puro HZV v2.0 (10-bit uint16_t) en GPU: identico bit a bit a CPU C11.
+ */
+extern "C" __global__ void hzv_modev20_decode_plane_u16_sm75(
+    const uint8_t*  __restrict__ tiers,
+    const int8_t*   __restrict__ mv_dx_in,
+    const int8_t*   __restrict__ mv_dy_in,
+    const int16_t*  __restrict__ dc_q_in,
+    const uint8_t*  __restrict__ sb_mask_in,
+    const uint16_t* __restrict__ scales_fp16_in,
+    const uint8_t*  __restrict__ ac_sym_in,
+    const uint16_t* __restrict__ prev_recon,
+    uint16_t*                    recon_out,
+    int W, int H,
+    int is_pframe,
+    int bit_depth
+) {
+    int warp_id = threadIdx.x >> 5;
+    int lane    = threadIdx.x & 31;
+    int tid_blk = blockIdx.x * 4 + warp_id;
+
+    int nx = W >> 4;
+    int ny = H >> 4;
+    int n_tiles = nx * ny;
+    if (tid_blk >= n_tiles) return;
+
+    int ty = tid_blk / nx;
+    int tx = tid_blk - ty * nx;
+    int x0 = tx << 4;
+    int y0 = ty << 4;
+
+    int max_val = (1 << bit_depth) - 1;
+    int mid_i = 1 << (bit_depth - 1);
+    float mid_val = (float)mid_i;
+
+    int ry  = lane >> 1;
+    int rx0 = (lane & 1) << 3;
+    int gy_cur = y0 + ry;
+
+    int tier = (int)__ldg(tiers + tid_blk);
+    if (tier == 0) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int gx_cur = x0 + rx0 + i;
+            size_t p_idx = (size_t)gy_cur * W + gx_cur;
+            recon_out[p_idx] = is_pframe ? __ldg(prev_recon + p_idx) : (uint16_t)mid_i;
+        }
+        return;
+    }
+
+    int dx = is_pframe ? (int)__ldg(mv_dx_in + tid_blk) : 0;
+    int dy = is_pframe ? (int)__ldg(mv_dy_in + tid_blk) : 0;
+    int gy_ref = clamp_i(gy_cur + dy, 0, H - 1);
+
+    if (tier == 1) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int gx_cur = x0 + rx0 + i;
+            int gx_ref = clamp_i(gx_cur + dx, 0, W - 1);
+            recon_out[(size_t)gy_cur * W + gx_cur] = is_pframe
+                ? __ldg(prev_recon + (size_t)gy_ref * W + gx_ref)
+                : (uint16_t)mid_i;
+        }
+        return;
+    }
+
+    float dc_rec = (float)__ldg(dc_q_in + tid_blk);
+    float w[8];
+    if (tier == 2) {
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int k = (lane << 3) | i;
+            w[i] = (k == 0) ? dc_rec : 0.0f;
+        }
+    } else {
+        uint32_t sb_mask = (uint32_t)__ldg(sb_mask_in + tid_blk);
+        float sc0 = (sb_mask & 1u) ? __half2float(__ushort_as_half(__ldg(scales_fp16_in + (size_t)tid_blk * 4 + 0))) : 0.0f;
+        float sc1 = (sb_mask & 2u) ? __half2float(__ushort_as_half(__ldg(scales_fp16_in + (size_t)tid_blk * 4 + 1))) : 0.0f;
+        float sc2 = (sb_mask & 4u) ? __half2float(__ushort_as_half(__ldg(scales_fp16_in + (size_t)tid_blk * 4 + 2))) : 0.0f;
+        float sc3 = (sb_mask & 8u) ? __half2float(__ushort_as_half(__ldg(scales_fp16_in + (size_t)tid_blk * 4 + 3))) : 0.0f;
+        int su = seq_4b(ry);
+        const uint8_t* sym_ptr = ac_sym_in + (size_t)tid_blk * 256;
+
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) {
+            int k = (lane << 3) | i;
+            if (k == 0) {
+                w[i] = dc_rec;
+            } else {
+                int sv = seq_4b(rx0 + i);
+                int b = band_from_seq(su, sv);
+                if ((sb_mask >> b) & 1u) {
+                    uint8_t sym = __ldg(sym_ptr + k);
+                    int mg = (int)(sym & 7u);
+                    if (mg == 0) {
+                        w[i] = 0.0f;
+                    } else {
+                        int sgn = (int)((sym >> 3) & 1u);
+                        float sc = (b == 0) ? sc0 : ((b == 1) ? sc1 : ((b == 2) ? sc2 : sc3));
+                        w[i] = (sgn ? -1.0f : 1.0f) * c_dz9_mag[mg] * sc;
+                    }
+                } else {
+                    w[i] = 0.0f;
+                }
+            }
+        }
+    }
+
+    fwht256_warp_inplace(w, lane);
+    #pragma unroll
+    for (int i = 0; i < 8; ++i) {
+        int gx_cur = x0 + rx0 + i;
+        float base = mid_val;
+        if (is_pframe) {
+            int gx_ref = clamp_i(gx_cur + dx, 0, W - 1);
+            base = (float)__ldg(prev_recon + (size_t)gy_ref * W + gx_ref);
+        }
+        recon_out[(size_t)gy_cur * W + gx_cur] = clamp_u16(base + w[i], max_val);
+    }
+}

@@ -415,6 +415,484 @@ def compute_audio_metrics(ref_i16: np.ndarray, deg_i16: np.ndarray, sample_rate:
     }
 
 
+UNIVERSAL_PROFILES: dict[str, dict[str, Any]] = {
+    "instagram": {
+        "target_ratio": 0.08,
+        "sfm_thresh": 0.42,
+        "sfm_width": 0.20,
+        "max_scale": 1.5,
+        "sbr_smooth": True,
+        "exc_lo_hz": 9000.0,
+        "exc_hi_hz": 15500.0,
+        "sbr_lo_hz": 8500.0,
+        "base_lo_hz": 1000.0,
+        "low_lo_hz": 2500.0,
+        "base_hi_hz": 7500.0,
+        "ceiling": HEADROOM_CEILING,
+    },
+    "voz-podcast": {
+        "target_ratio": 0.055,
+        "sfm_thresh": 0.36,
+        "sfm_width": 0.18,
+        "max_scale": 1.2,
+        "sbr_smooth": True,
+        "exc_lo_hz": 4200.0,
+        "exc_hi_hz": 10500.0,
+        "sbr_lo_hz": 4000.0,
+        "base_lo_hz": 300.0,
+        "low_lo_hz": 1000.0,
+        "base_hi_hz": 3600.0,
+        "ceiling": HEADROOM_CEILING,
+    },
+    "musica-baja-tasa": {
+        "target_ratio": 0.095,
+        "sfm_thresh": 0.44,
+        "sfm_width": 0.20,
+        "max_scale": 1.6,
+        "sbr_smooth": True,
+        "exc_lo_hz": 8000.0,
+        "exc_hi_hz": 16500.0,
+        "sbr_lo_hz": 7500.0,
+        "base_lo_hz": 900.0,
+        "low_lo_hz": 2200.0,
+        "base_hi_hz": 7000.0,
+        "ceiling": HEADROOM_CEILING,
+    },
+    "suave": {
+        "target_ratio": 0.035,
+        "sfm_thresh": 0.35,
+        "sfm_width": 0.18,
+        "max_scale": 1.0,
+        "sbr_smooth": False,
+        "exc_lo_hz": 9500.0,
+        "exc_hi_hz": 15500.0,
+        "sbr_lo_hz": 9000.0,
+        "base_lo_hz": 1000.0,
+        "low_lo_hz": 2500.0,
+        "base_hi_hz": 7500.0,
+        "ceiling": HEADROOM_CEILING,
+    },
+}
+
+
+def _select_universal_stft_params(sample_rate: int) -> tuple[int, int]:
+    """Scale power-of-2 STFT n_fft and hop (~42-64 ms window) to sample_rate."""
+    if sample_rate <= 12000:
+        n_fft = 512
+    elif sample_rate <= 26000:
+        n_fft = 1024
+    elif sample_rate <= 56000:
+        n_fft = 2048
+    else:
+        n_fft = 4096
+    return n_fft, n_fft // 4
+
+
+def _apply_headroom_ceiling_sr(
+    x: np.ndarray,
+    sample_rate: int,
+    ceiling: float = HEADROOM_CEILING,
+) -> np.ndarray:
+    """Linked multi-channel headroom limiter scaled to sample_rate (peak <= ceiling)."""
+    peak = float(max(abs(float(x.min())), abs(float(x.max()))))
+    if peak <= ceiling:
+        return x
+
+    uniform_gain = ceiling / peak
+    if 20.0 * np.log10(uniform_gain) >= -0.30:
+        x *= np.float32(uniform_gain)
+        return x
+
+    abs_link = np.max(np.abs(x), axis=0)
+    g_inst = np.minimum(np.float32(1.0), np.float32(ceiling) / np.maximum(abs_link, np.float32(1e-12)))
+    sr_scale = max(0.18, float(sample_rate) / 44100.0)
+    s1 = max(1, int(round(1 * sr_scale)))
+    s2 = max(2, int(round(5 * sr_scale)))
+    s3 = max(4, int(round(25 * sr_scale)))
+    rad = max(4, int(round(20 * sr_scale)))
+    g_min = _sliding_min_width5(_sliding_min_width5(_sliding_min_width5(g_inst, s1), s2), s3)
+    g_smooth = _box_smooth_1d(_box_smooth_1d(_box_smooth_1d(g_min, rad), rad), rad)
+    np.minimum(g_smooth, g_inst, out=g_smooth)
+    x *= g_smooth[None, :]
+    return x
+
+
+def _universal_spectral_restore(
+    x: np.ndarray,
+    sample_rate: int,
+    profile_cfg: dict[str, Any],
+    skip_channels: set[int],
+    chunk_frames: int = 1024,
+) -> tuple[np.ndarray, float, dict[str, Any]]:
+    """Sample-rate-adaptive spectral smoothing & Nyquist-safe harmonic excitation."""
+    n_channels, n_samples = x.shape
+    n_fft, hop = _select_universal_stft_params(sample_rate)
+    nyq = 0.5 * float(sample_rate)
+    freqs = np.fft.rfftfreq(n_fft, d=1.0 / float(sample_rate))
+
+    # Adapt crossover frequencies safely to Nyquist (works from 8 kHz to 96 kHz+)
+    exc_hi_target = min(float(profile_cfg["exc_hi_hz"]), nyq * 0.90)
+    exc_lo_target = float(profile_cfg["exc_lo_hz"])
+    sbr_lo_target = float(profile_cfg["sbr_lo_hz"])
+    base_hi_target = float(profile_cfg["base_hi_hz"])
+    low_lo_target = float(profile_cfg["low_lo_hz"])
+    base_lo_target = float(profile_cfg["base_lo_hz"])
+
+    if exc_lo_target >= nyq * 0.72:
+        # Low sample rates (e.g. 8 / 16 / 22.05 kHz): scale proportionally below Nyquist
+        exc_lo_target = nyq * 0.56
+        sbr_lo_target = nyq * 0.52
+        exc_hi_target = nyq * 0.90
+        base_hi_target = nyq * 0.46
+        low_lo_target = nyq * 0.16
+        base_lo_target = max(120.0, nyq * 0.07)
+    else:
+        base_hi_target = min(base_hi_target, exc_lo_target * 0.86)
+        low_lo_target = min(low_lo_target, base_hi_target * 0.45)
+        base_lo_target = min(base_lo_target, low_lo_target * 0.55)
+
+    meta = {
+        "n_fft": n_fft,
+        "hop": hop,
+        "nyquist_hz": nyq,
+        "exc_band_hz": [round(exc_lo_target, 1), round(exc_hi_target, 1)],
+        "lfe_channels_skipped": sorted(skip_channels),
+    }
+
+    if n_samples < hop or exc_hi_target <= exc_lo_target + 150.0:
+        return x, 100.0, meta
+
+    active_channels = [c for c in range(n_channels) if c not in skip_channels]
+    if not active_channels:
+        return x, 100.0, meta
+
+    win = np.sqrt(
+        0.5 * (1.0 - np.cos(2.0 * np.pi * np.arange(n_fft, dtype=np.float32) / float(n_fft)))
+    ).astype(np.float32)
+    ola_norm = np.float32(2.0)
+
+    mask_low = (freqs >= low_lo_target) & (freqs <= base_hi_target)
+    mask_base = (freqs >= base_lo_target) & (freqs <= base_hi_target)
+    if not np.any(mask_low) or not np.any(mask_base):
+        return x, 100.0, meta
+
+    idx_base_max = int(np.searchsorted(freqs, base_hi_target, side="right")) - 1
+    idx_sbr_lo = int(np.searchsorted(freqs, sbr_lo_target, side="left"))
+    hi_max_freq = min(exc_hi_target + 0.04 * nyq, nyq * 0.95)
+    idx_hi_end = int(np.searchsorted(freqs, hi_max_freq, side="right"))
+    idx_hi_end = min(idx_hi_end, len(freqs) - 1)  # strictly below Nyquist bin!
+
+    if idx_base_max < 2 or idx_hi_end <= idx_sbr_lo:
+        return x, 100.0, meta
+
+    hi_idx = np.arange(idx_sbr_lo, idx_hi_end, dtype=np.int64)
+    hi_freqs = freqs[hi_idx].astype(np.float32)
+    sub_hi_mask = (hi_freqs >= exc_lo_target) & (hi_freqs <= exc_hi_target)
+    if not np.any(sub_hi_mask):
+        return x, 100.0, meta
+
+    rolloff = (np.float32(exc_lo_target) / np.maximum(hi_freqs, np.float32(exc_lo_target))) ** np.float32(2.0)
+    taper = np.ones_like(hi_freqs)
+    lo_span = max(float(exc_lo_target - sbr_lo_target), 100.0)
+    hi_span = max(float(hi_max_freq - exc_hi_target), 100.0)
+    lo_t = hi_freqs < exc_lo_target
+    hi_t = hi_freqs > exc_hi_target
+    if np.any(lo_t):
+        taper[lo_t] = 0.5 * (1.0 - np.cos(np.pi * np.clip((hi_freqs[lo_t] - sbr_lo_target) / lo_span, 0.0, 1.0)))
+    if np.any(hi_t):
+        taper[hi_t] = 0.5 * (1.0 + np.cos(np.pi * np.clip((hi_freqs[hi_t] - exc_hi_target) / hi_span, 0.0, 1.0)))
+    exc_envelope = (rolloff * taper).astype(np.float32)
+
+    src_min = int(min(hi_idx[0] // 3, hi_idx[0] // 2))
+    src_end = min(len(freqs), idx_base_max + 2)
+    if src_end <= src_min + 1:
+        return x, 100.0, meta
+
+    max_src_rel = src_end - src_min - 1
+    k0_2 = np.clip(np.minimum(hi_idx // 2, idx_base_max) - src_min, 0, max_src_rel)
+    k1_2 = np.clip(np.minimum((hi_idx + 1) // 2, idx_base_max) - src_min, 0, max_src_rel)
+    j0_3 = np.clip(np.minimum(hi_idx // 3, max(idx_base_max - 1, src_min)) - src_min, 0, max(0, max_src_rel - 1))
+    rem3 = hi_idx % 3
+    j_a = j0_3
+    j_b = np.minimum(np.where(rem3 == 0, j0_3, j0_3 + 1), max_src_rel)
+    j_m = np.minimum(np.where(rem3 <= 1, j0_3, j0_3 + 1), max_src_rel)
+    j0_3_next = np.minimum(j0_3 + 1, max_src_rel)
+    w3 = np.where(rem3 == 0, 1.0, np.where(rem3 == 1, 2.0 / 3.0, 1.0 / 3.0)).astype(np.float32)
+    sgn_src = np.where(np.arange(src_min, src_end) % 2 == 0, 1.0, -1.0).astype(np.float32)
+    sgn_hi = np.where(hi_idx % 2 == 0, 1.0, -1.0).astype(np.float32)
+
+    pad_l = n_fft
+    rem = (pad_l + n_samples) % hop
+    pad_r = n_fft + ((hop - rem) % hop)
+    xp = np.pad(x, ((0, 0), (pad_l, pad_r)), mode="constant")
+    frames_view = np.lib.stride_tricks.sliding_window_view(xp, n_fft, axis=1)[:, ::hop, :]
+    n_frames = frames_view.shape[1]
+
+    floor_rms = _estimate_track_noise_floor_rms(x[active_channels, :], block_len=hop)
+    active_rms_thresh = np.float32(max(1e-3, 2.5 * floor_rms))
+    eps = np.float32(1e-12)
+    target_ratio = np.float32(profile_cfg["target_ratio"])
+    sfm_thresh = np.float32(profile_cfg["sfm_thresh"])
+    sfm_width = np.float32(profile_cfg["sfm_width"])
+    max_scale = np.float32(profile_cfg["max_scale"])
+    do_sbr_smooth = bool(profile_cfg["sbr_smooth"])
+    n_sub_hi = idx_hi_end - idx_sbr_lo
+
+    def process_slice(args: tuple[int, int, int]) -> tuple[int, int, int, int, np.ndarray | None]:
+        ch, s, e = args
+        k_len = e - s
+        fr = frames_view[ch, s:e, :] * win
+        frame_rms = np.sqrt(np.mean(fr * fr, axis=-1))
+        X = np.fft.rfft(fr, axis=-1)
+        mag = np.abs(X)
+
+        E_low = np.sum(mag[:, mask_low] ** 2, axis=-1)
+        P_base = mag[:, mask_base] ** 2
+        sfm_base = np.exp(np.mean(np.log(np.maximum(P_base, np.float32(1e-18))), axis=-1)) / np.maximum(
+            np.mean(P_base, axis=-1), np.float32(1e-18)
+        )
+        energy_ok = (frame_rms > active_rms_thresh) & (E_low > np.float32(1e-6 * n_fft))
+        tonal_gate = np.clip((sfm_thresh - sfm_base) / sfm_width, 0.0, 1.0)
+        gate = np.where(energy_ok, tonal_gate, np.float32(0.0))
+        abstained = int(np.count_nonzero(gate < 0.05))
+
+        X_sbr_orig = X[:, idx_sbr_lo:]
+        if do_sbr_smooth and X_sbr_orig.shape[1] >= 7:
+            X_sbr_smooth, had_spikes = _smooth_sbr_spikes_2d(mag[:, idx_sbr_lo:], X_sbr_orig)
+        else:
+            X_sbr_smooth, had_spikes = X_sbr_orig, False
+
+        if not had_spikes and not np.any(gate > 0.0):
+            return ch, s, e, abstained, None
+
+        dX = np.zeros_like(X)
+        if had_spikes:
+            # Gate spike smoothing off on silent frames so silence stays strictly 0
+            active_f = (frame_rms > np.float32(1e-5))[:, None]
+            dX[:, idx_sbr_lo:] = np.where(active_f, X_sbr_smooth - X_sbr_orig, np.complex64(0.0))
+
+        if np.any(gate > 0.0):
+            mag_src = mag[:, src_min:src_end]
+            u_src = (X[:, src_min:src_end] * sgn_src) / np.maximum(mag_src, eps)
+
+            p2 = u_src[:, k0_2] * u_src[:, k1_2]
+            m2 = np.float32(0.5) * (mag_src[:, k0_2] + mag_src[:, k1_2])
+            p3 = u_src[:, j_a] * u_src[:, j_b] * u_src[:, j_m]
+            m3 = w3 * mag_src[:, j0_3] + (np.float32(1.0) - w3) * mag_src[:, j0_3_next]
+
+            exc = (np.float32(0.55) * m2 * p2 + np.float32(0.45) * m3 * p3) * exc_envelope * sgn_hi
+
+            X_hi_curr = X_sbr_smooth[:, :n_sub_hi]
+            E_hi_curr = np.sum(
+                X_hi_curr[:, sub_hi_mask].real ** 2 + X_hi_curr[:, sub_hi_mask].imag ** 2,
+                axis=-1,
+                keepdims=True,
+            )
+            E_exc = np.sum(
+                exc[:, sub_hi_mask].real ** 2 + exc[:, sub_hi_mask].imag ** 2,
+                axis=-1,
+                keepdims=True,
+            )
+
+            target_full = target_ratio * E_low[:, None]
+            deficit = np.clip(np.float32(1.0) - E_hi_curr / np.maximum(target_full, np.float32(1e-18)), 0.0, 1.0)
+            desired_E = target_full * deficit * (gate[:, None] ** 2)
+            scale = np.minimum(np.sqrt(desired_E / np.maximum(E_exc, np.float32(1e-18))), max_scale)
+            dX[:, hi_idx] += exc * scale
+
+        dy = (np.fft.irfft(dX, axis=-1) * win).reshape(k_len, 4, hop)
+        buf = np.zeros((k_len + 3, hop), dtype=np.float32)
+        for blk in range(4):
+            buf[blk : k_len + blk, :] += dy[:, blk, :]
+        return ch, s, e, abstained, buf
+
+    out_blocks = np.zeros((n_channels, n_frames + 3, hop), dtype=np.float32)
+    n_workers = min(max(os.cpu_count() or 2, 2), 4)
+    if n_frames >= 256 and len(active_channels) * n_frames >= 1024:
+        n_splits = max(1, min((n_frames + chunk_frames - 1) // chunk_frames, 4))
+        edges = np.linspace(0, n_frames, n_splits + 1, dtype=int)
+        tasks = [
+            (ch, int(edges[i]), int(edges[i + 1]))
+            for ch in active_channels
+            for i in range(n_splits)
+            if edges[i + 1] > edges[i]
+        ]
+        abstained_count = 0
+        with ThreadPoolExecutor(max_workers=min(n_workers, len(tasks))) as ex:
+            for ch, s, e, abstained, buf in ex.map(process_slice, tasks):
+                abstained_count += abstained
+                if buf is not None:
+                    out_blocks[ch, s : e + 3, :] += buf
+    else:
+        abstained_count = 0
+        for ch in active_channels:
+            _, s, e, abstained, buf = process_slice((ch, 0, n_frames))
+            abstained_count += abstained
+            if buf is not None:
+                out_blocks[ch, s : e + 3, :] += buf
+
+    y_hf_delta = (out_blocks.reshape(n_channels, -1)[:, pad_l : pad_l + n_samples]) / ola_norm
+    x += y_hf_delta
+    abstained_pct = 100.0 * float(abstained_count) / float(max(len(active_channels) * n_frames, 1))
+    return x, abstained_pct, meta
+
+
+def restore_universal_audio(
+    pcm: np.ndarray,
+    sample_rate: int = 48000,
+    profile: str = "instagram",
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Universal multi-SR, multi-channel, multi-dtype conservative audio restoration.
+
+    Supports:
+      - Sample rates: 8000, 16000, 22050, 24000, 32000, 44100, 48000, 96000 Hz (and arbitrary >0)
+      - Channels: 1..N (skips HF excitation on LFE index 3 when channels >= 6)
+      - Dtypes: int16, int32, float32 (preserving exact input dtype & shape)
+      - Profiles: "instagram", "voz-podcast", "musica-baja-tasa", "suave"
+      - Guarantees: strict Nyquist safety, 0 leakage in silence, 0 clipping (peak <= -0.5 dBFS).
+    """
+    t0 = time.perf_counter()
+    if sample_rate <= 0:
+        raise ValueError(f"sample_rate must be positive, got {sample_rate}")
+    if profile not in UNIVERSAL_PROFILES:
+        raise ValueError(f"Unknown profile {profile!r}. Choose from {sorted(UNIVERSAL_PROFILES)}")
+
+    arr = np.asarray(pcm)
+    orig_dtype = arr.dtype
+    if orig_dtype not in (np.int16, np.int32, np.float32, np.float64):
+        raise ValueError(f"Unsupported audio dtype {orig_dtype}; expected int16, int32, or float32")
+
+    was_1d = arr.ndim == 1
+    work = arr[:, None] if was_1d else arr
+    if work.ndim != 2:
+        raise ValueError(f"Expected 1D or 2D audio array, got shape {arr.shape}")
+
+    n_samples, n_channels = work.shape
+    prof = UNIVERSAL_PROFILES[profile]
+    ceiling = float(prof["ceiling"])
+    skip_channels = {3} if n_channels >= 6 else set()
+
+    if n_samples == 0:
+        return arr.copy(), {
+            "profile": profile,
+            "sample_rate": int(sample_rate),
+            "channels": int(n_channels),
+            "dtype": str(orig_dtype),
+            "clipped_samples_before": 0,
+            "clipped_samples_after": 0,
+            "abstained_frames_pct": 100.0,
+            "rms_delta_db": 0.0,
+            "peak_dbfs_before": -120.0,
+            "peak_dbfs_after": -120.0,
+            "lfe_channels_skipped": sorted(skip_channels),
+            "elapsed_ms": float((time.perf_counter() - t0) * 1000.0),
+        }
+
+    # Convert to normalized float32 (channels, samples)
+    if orig_dtype == np.int16:
+        x_in = np.ascontiguousarray(work.T, dtype=np.float32) * np.float32(1.0 / 32768.0)
+    elif orig_dtype == np.int32:
+        x_in = np.ascontiguousarray((work.T.astype(np.float64) / 2147483648.0), dtype=np.float32)
+    else:
+        x_in = np.ascontiguousarray(work.T, dtype=np.float32)
+        if not np.all(np.isfinite(x_in)):
+            x_in = np.nan_to_num(x_in, nan=0.0, posinf=1.0, neginf=-1.0)
+
+    peak_before = float(max(abs(float(x_in.min())), abs(float(x_in.max()))))
+    peak_dbfs_before = float(20.0 * np.log10(max(peak_before, 1e-12)))
+    rms_in = float(np.sqrt(np.mean(x_in.astype(np.float64) ** 2)))
+
+    # Pure-silence fast path: guaranteed 0 leakage
+    if peak_before == 0.0:
+        n_fft, hop = _select_universal_stft_params(sample_rate)
+        return np.zeros_like(arr), {
+            "profile": profile,
+            "sample_rate": int(sample_rate),
+            "channels": int(n_channels),
+            "dtype": str(orig_dtype),
+            "n_fft": n_fft,
+            "hop": hop,
+            "nyquist_hz": 0.5 * float(sample_rate),
+            "clipped_samples_before": 0,
+            "clipped_samples_after": 0,
+            "abstained_frames_pct": 100.0,
+            "rms_delta_db": 0.0,
+            "peak_dbfs_before": -120.0,
+            "peak_dbfs_after": -120.0,
+            "lfe_channels_skipped": sorted(skip_channels),
+            "elapsed_ms": float((time.perf_counter() - t0) * 1000.0),
+        }
+
+    # Track strictly silent islands so dither/STFT rounding can never leak into silence
+    exact_zero_mask = (x_in == 0.0)
+
+    x_step1, clipped_before = _declip_cubic_hermite(x_in)
+    x_step1 = _apply_headroom_ceiling_sr(x_step1, sample_rate=sample_rate, ceiling=ceiling)
+    x_step2, abstained_pct, spec_meta = _universal_spectral_restore(
+        x_step1,
+        sample_rate=sample_rate,
+        profile_cfg=prof,
+        skip_channels=skip_channels,
+    )
+    x_final = _apply_headroom_ceiling_sr(x_step2, sample_rate=sample_rate, ceiling=ceiling)
+    # Hard safety guard ensuring peak <= ceiling (-0.5 dBFS) strictly
+    np.clip(x_final, np.float32(-ceiling), np.float32(ceiling), out=x_final)
+
+    # Convert back preserving exact input dtype and zero silence leakage
+    if orig_dtype == np.int16:
+        rng = np.random.default_rng(DITHER_SEED)
+        dither = np.float32(DITHER_AMPLITUDE) * (
+            rng.random(x_final.shape, dtype=np.float32) - rng.random(x_final.shape, dtype=np.float32)
+        )
+        # Do not add dither on samples that were strictly 0 and untouched
+        still_silent = exact_zero_mask & (np.abs(x_final) < np.float32(1e-7))
+        x_q = np.where(still_silent, np.float32(0.0), x_final + dither)
+        x_q *= np.float32(32768.0)
+        np.rint(x_q, out=x_q)
+        np.clip(x_q, -32768.0, 32767.0, out=x_q)
+        out_cn = x_q.astype(np.int16)
+        norm_out = out_cn.astype(np.float64) / 32768.0
+    elif orig_dtype == np.int32:
+        still_silent = exact_zero_mask & (np.abs(x_final) < np.float32(1e-7))
+        x_q64 = np.where(still_silent, 0.0, x_final.astype(np.float64)) * 2147483648.0
+        np.rint(x_q64, out=x_q64)
+        np.clip(x_q64, -2147483648.0, 2147483647.0, out=x_q64)
+        out_cn = x_q64.astype(np.int32)
+        norm_out = out_cn.astype(np.float64) / 2147483648.0
+    elif orig_dtype == np.float32:
+        still_silent = exact_zero_mask & (np.abs(x_final) < np.float32(1e-7))
+        out_cn = np.where(still_silent, np.float32(0.0), x_final).astype(np.float32)
+        norm_out = out_cn.astype(np.float64)
+    else:
+        still_silent = exact_zero_mask & (np.abs(x_final) < np.float32(1e-7))
+        out_cn = np.where(still_silent, 0.0, x_final.astype(np.float64))
+        norm_out = out_cn
+
+    clipped_after = int(np.count_nonzero(np.abs(norm_out) >= CLIP_THRESHOLD))
+    rms_out = float(np.sqrt(np.mean(norm_out * norm_out)))
+    rms_delta_db = float(20.0 * np.log10((rms_out + 1e-12) / (rms_in + 1e-12)))
+    peak_after = float(np.max(np.abs(norm_out)))
+    peak_dbfs_after = float(20.0 * np.log10(max(peak_after, 1e-12)))
+
+    restored = np.ascontiguousarray(out_cn.T)
+    if was_1d:
+        restored = restored[:, 0]
+    return restored, {
+        "profile": profile,
+        "sample_rate": int(sample_rate),
+        "channels": int(n_channels),
+        "dtype": str(orig_dtype),
+        **spec_meta,
+        "clipped_samples_before": clipped_before,
+        "clipped_samples_after": clipped_after,
+        "abstained_frames_pct": float(abstained_pct),
+        "rms_delta_db": rms_delta_db,
+        "peak_dbfs_before": peak_dbfs_before,
+        "peak_dbfs_after": peak_dbfs_after,
+        "elapsed_ms": float((time.perf_counter() - t0) * 1000.0),
+    }
+
+
 def _run_self_test() -> None:
     sr = 44100
     dur_s = 6.0

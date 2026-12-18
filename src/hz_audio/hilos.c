@@ -66,6 +66,7 @@ int hilo_esperar(Hilo *h)
 
 #else
 #include <pthread.h>
+#include <unistd.h>
 
 static void *inicio_hilo(void *p)
 {
@@ -216,5 +217,15 @@ int hilos_permitidos(void)
     const char *v = getenv("HECHIZO_HILOS");
     if (solo_uno || (v && strcmp(v, "1") == 0))
         return 1;
-    return 4;
+#ifdef _WIN32
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    int n = (int)si.dwNumberOfProcessors;
+#else
+    long nr = sysconf(_SC_NPROCESSORS_ONLN);
+    int n = (nr > 0) ? (int)nr : 1;
+#endif
+    if (n < 1) n = 1;
+    if (n > 16) n = 16;
+    return n;
 }

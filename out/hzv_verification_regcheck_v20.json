@@ -1,0 +1,149 @@
+{
+  "version": "1.2.0",
+  "timestamp": "2026-12-18 16:37:49",
+  "elapsed_s": 153.45220930001233,
+  "test_1_algebraic_modev": {
+    "passed": true,
+    "fwht256_max_abs_err": 0.0,
+    "ac_energy_max_rel_err": 8.033166571100921e-08,
+    "dc_q_max_diff": 0,
+    "modev_closed_loop_max_pixel_diff": 0,
+    "tiers_exercised": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "test_2_lossless_crc": {
+    "passed": true,
+    "frames": 150,
+    "sha256_yuv_in": "48b9d60cb24d1950472a025244f93c42ec1f5c117bf01e2cef11f2f661f4e79f",
+    "sha256_yuv_out": "48b9d60cb24d1950472a025244f93c42ec1f5c117bf01e2cef11f2f661f4e79f",
+    "yuv_bit_exact": true,
+    "sha256_pcm_in": "282e6c8f7c5c21497b180c4063c4a82028a89096d949814bb8125e4b6a998b3b",
+    "sha256_pcm_out": "282e6c8f7c5c21497b180c4063c4a82028a89096d949814bb8125e4b6a998b3b",
+    "pcm_bit_exact": true,
+    "hzv_lossless_total_bytes": 76411803,
+    "hzv_lossless_video_bytes": 76023583,
+    "hzv_lossless_audio_hz2_bytes": 388168,
+    "raw_yuv_bytes": 207360000,
+    "raw_pcm_bytes": 882000,
+    "video_ratio_vs_raw": 2.7275746790308477,
+    "audio_ratio_vs_raw": 2.272212031903712,
+    "ffv1_video_bytes": 76920812,
+    "ffv1_ratio_vs_raw": 2.695759373939006,
+    "crc_attacks_rejected": 24,
+    "crc_attacks_total": 24
+  },
+  "test_3_test_a_instagram_sim": {
+    "passed": true,
+    "frames": 90,
+    "video_before_ig": {
+      "psnr_y": 37.65402772925559,
+      "psnr_u": 46.99957224095198,
+      "psnr_v": 47.83678712654398,
+      "ssim_y": 0.9333678562441847,
+      "blockiness_8x8": -0.25464917071144466,
+      "mse_y": 11.16034417197145
+    },
+    "video_after_direct_gpu": {
+      "psnr_y": 37.692646605809934,
+      "psnr_u": 47.686597215509074,
+      "psnr_v": 48.29725886879303,
+      "ssim_y": 0.9334995394283683,
+      "blockiness_8x8": -0.24525324082184818,
+      "mse_y": 11.061542703510803,
+      "R_video_y_pct": 0.8852905155808943,
+      "R_chroma_uv_pct": 12.565410249688503,
+      "scene_cut_frame45_mae_vs_ig": 0.059529080986976624
+    },
+    "video_after_mp4_e2e": {
+      "mux_qp": 4,
+      "psnr_y": 37.684723063370654,
+      "psnr_u": 47.550501456789114,
+      "psnr_v": 48.14136550795234,
+      "ssim_y": 0.9332438597436439,
+      "blockiness_8x8": -0.2289415010102953,
+      "mse_y": 11.081742500964506,
+      "R_video_y_pct": 0.7042943281655112,
+      "cli_gpu_kernel_fps": 1453.2758722306212
+    },
+    "reference_blockiness_8x8": -0.12093196988516075,
+    "audio_before_aac58k": {
+      "snr_db": 18.436609405591103,
+      "lsd_full_db": 15.383469890692425,
+      "lsd_high_db": 17.718919846918755,
+      "rms_db": -19.66823251776639,
+      "clipped_samples": 0
+    },
+    "audio_after_dsp": {
+      "snr_db": 18.249833710612826,
+      "lsd_full_db": 13.630003157587996,
+      "lsd_high_db": 14.409486434866535,
+      "rms_db": -19.666405864391386,
+      "clipped_samples": 0
+    },
+    "audio_restore_stats": {
+      "clipped_samples_before": 0,
+      "clipped_samples_after": 0,
+      "abstained_frames_pct": 13.636363636363637,
+      "rms_delta_db": 0.0018266526241397765,
+      "peak_dbfs_before": -2.083003521810963,
+      "peak_dbfs_after": -2.0440095634443085,
+      "elapsed_ms": 62.62150005204603
+    },
+    "silence_leak_max_abs_int16": 0
+  },
+  "test_4_padding_and_scene_cuts": {
+    "passed": true,
+    "pad_test_dims": [
+      320,
+      180
+    ],
+    "pad_test_padded_dims": [
+      320,
+      192
+    ],
+    "pad_1080p_check": [
+      1920,
+      1088
+    ],
+    "pad_320x180_closed_loop_max_pixel_diff": 0,
+    "scene_cut_frames": 20,
+    "scene_cuts_detected": 1,
+    "hzvg_chunks": 2,
+    "scene_cut_closed_loop_max_pixel_diff": 0
+  },
+  "test_5_v12_motion_entropy_streaming": {
+    "passed": true,
+    "closed_loop_720x1280_max_pixel_diff": 0,
+    "closed_loop_320x180_max_pixel_diff": 0,
+    "tiers_exercised_720x1280": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "tiers_exercised_320x180": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "crc_hzv2_attacks_rejected": 24,
+    "crc_hzv2_attacks_total": 24,
+    "v11_backcompat_decoded_ok": true,
+    "v11_legacy_file_header_ok": true,
+    "rd_60f_v11_mbps": 73.178736,
+    "rd_60f_v12_mbps": 6.514352,
+    "rd_60f_bitrate_reduction_x": 11.233463589317864,
+    "rd_60f_v11_psnr_y_pooled_db": 26.45534724087132,
+    "rd_60f_v12_psnr_y_pooled_db": 31.139094342188763,
+    "rd_60f_delta_psnr_y_db": 4.683747101317444
+  },
+  "tests_passed": 5,
+  "tests_total": 5,
+  "all_passed": true
+}

@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "hzv_v12_entropy.h"
+#include "hzv_cpu_v20.h"
 
 #ifdef _WIN32
 #  define HZV_EXPORT __declspec(dllexport)
@@ -59,6 +60,34 @@ HZV_EXPORT int hzv_decode_lossless_batch_mt(
     int height,
     int n_threads,
     uint8_t *out_yuv,
+    int *out_frames
+);
+
+/* Modo L v2.0 Universal (HZL2: cualquier resolucion par/impar, 4:2:0/4:2:2/4:4:4, 8-bit y 10-bit) */
+HZV_EXPORT int hzv_encode_lossless_v2_batch_mt(
+    const uint8_t *frames_raw,
+    int n_frames,
+    int width,
+    int height,
+    int chroma_w,
+    int chroma_h,
+    int bit_depth,
+    int gop_size,
+    int n_threads,
+    uint8_t **out_blob,
+    size_t *out_len
+);
+
+HZV_EXPORT int hzv_decode_lossless_v2_batch_mt(
+    const uint8_t *blob,
+    size_t blob_len,
+    int width,
+    int height,
+    int chroma_w,
+    int chroma_h,
+    int bit_depth,
+    int n_threads,
+    uint8_t *out_raw,
     int *out_frames
 );
 

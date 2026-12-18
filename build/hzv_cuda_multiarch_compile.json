@@ -1,0 +1,451 @@
+{
+  "ptx_path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\build\\hzv_sm75.ptx",
+  "ptx_bytes": 494176,
+  "cubin_sm75_path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\build\\hzv_sm75.cubin",
+  "cubin_sm75_bytes": 297952,
+  "nvrtc_flags": [
+    "--gpu-architecture=compute_75",
+    "--std=c++17",
+    "--fmad=false",
+    "--prec-div=true",
+    "--prec-sqrt=true"
+  ],
+  "nvrtc_log": "",
+  "targets": [
+    "sm_75",
+    "sm_86",
+    "sm_89",
+    "sm_90"
+  ],
+  "all_zero_spills": true,
+  "architectures": {
+    "sm_75": {
+      "arch": "sm_75",
+      "cubin_bytes": 297952,
+      "kernel_count": 14,
+      "max_registers": 105,
+      "zero_spills": true,
+      "kernels": {
+        "hzv_modev20_decode_plane_u16_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_encode_plane_u16_sm75": {
+          "registers": 105,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_me_plane_u16_sm75": {
+          "registers": 46,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 18432
+        },
+        "hzv_modev12_decode_plane_sm75": {
+          "registers": 38,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_encode_plane_sm75": {
+          "registers": 103,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_me_plane_sm75": {
+          "registers": 53,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 9216
+        },
+        "hzv_modev_decode_plane_sm75": {
+          "registers": 48,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_quant_recon_plane_sm75": {
+          "registers": 59,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_analyze_plane_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_chroma_guided_420_sm75": {
+          "registers": 64,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_temporal_blend_luma_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_fwht256_restore_luma_pass_sm75": {
+          "registers": 45,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_horiz_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_vert_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        }
+      }
+    },
+    "sm_86": {
+      "arch": "sm_86",
+      "cubin_bytes": 290144,
+      "kernel_count": 14,
+      "max_registers": 105,
+      "zero_spills": true,
+      "kernels": {
+        "hzv_modev20_decode_plane_u16_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_encode_plane_u16_sm75": {
+          "registers": 105,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_me_plane_u16_sm75": {
+          "registers": 46,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 18432
+        },
+        "hzv_modev12_decode_plane_sm75": {
+          "registers": 37,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_encode_plane_sm75": {
+          "registers": 103,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_me_plane_sm75": {
+          "registers": 53,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 9216
+        },
+        "hzv_modev_decode_plane_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_quant_recon_plane_sm75": {
+          "registers": 47,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_analyze_plane_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_chroma_guided_420_sm75": {
+          "registers": 48,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_temporal_blend_luma_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_fwht256_restore_luma_pass_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_horiz_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_vert_sm75": {
+          "registers": 16,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        }
+      }
+    },
+    "sm_89": {
+      "arch": "sm_89",
+      "cubin_bytes": 290016,
+      "kernel_count": 14,
+      "max_registers": 105,
+      "zero_spills": true,
+      "kernels": {
+        "hzv_modev20_decode_plane_u16_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_encode_plane_u16_sm75": {
+          "registers": 105,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_me_plane_u16_sm75": {
+          "registers": 46,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 18432
+        },
+        "hzv_modev12_decode_plane_sm75": {
+          "registers": 37,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_encode_plane_sm75": {
+          "registers": 103,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_me_plane_sm75": {
+          "registers": 53,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 9216
+        },
+        "hzv_modev_decode_plane_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_quant_recon_plane_sm75": {
+          "registers": 47,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_analyze_plane_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_chroma_guided_420_sm75": {
+          "registers": 48,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_temporal_blend_luma_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_fwht256_restore_luma_pass_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_horiz_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_vert_sm75": {
+          "registers": 16,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        }
+      }
+    },
+    "sm_90": {
+      "arch": "sm_90",
+      "cubin_bytes": 301880,
+      "kernel_count": 14,
+      "max_registers": 106,
+      "zero_spills": true,
+      "kernels": {
+        "hzv_modev20_decode_plane_u16_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_encode_plane_u16_sm75": {
+          "registers": 106,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev20_me_plane_u16_sm75": {
+          "registers": 47,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 18432
+        },
+        "hzv_modev12_decode_plane_sm75": {
+          "registers": 33,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_encode_plane_sm75": {
+          "registers": 103,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev12_me_plane_sm75": {
+          "registers": 55,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 9216
+        },
+        "hzv_modev_decode_plane_sm75": {
+          "registers": 34,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_quant_recon_plane_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_modev_analyze_plane_sm75": {
+          "registers": 34,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_chroma_guided_420_sm75": {
+          "registers": 40,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_temporal_blend_luma_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_fwht256_restore_luma_pass_sm75": {
+          "registers": 44,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_horiz_sm75": {
+          "registers": 20,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        },
+        "hzv_deblock8x8_vert_sm75": {
+          "registers": 16,
+          "stack_frame": 0,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "smem_bytes": 0
+        }
+      }
+    }
+  }
+}

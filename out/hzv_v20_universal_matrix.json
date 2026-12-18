@@ -1,0 +1,477 @@
+{
+  "version": "2.0.0",
+  "timestamp_utc": "2026-12-18T22:34:24Z",
+  "elapsed_s": 44.59,
+  "gpu_guard": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "free_mib": 3863,
+    "total_mib": 4096,
+    "power_limit_w": null,
+    "temp_c": 45,
+    "active_compute_apps": [
+      "18832, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]",
+      "12244, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]"
+    ],
+    "restricted_mode": false,
+    "vram_budget_mib": 1536
+  },
+  "summary_checks": {
+    "video_resolution_matrix": true,
+    "video_real_720x1280": true,
+    "video_color_hdr_metadata": true,
+    "video_scenes": true,
+    "video_vfr_pts": true,
+    "video_hzvi_seeking": true,
+    "video_multitrack_subtitles": true,
+    "video_pipe_stdin_stdout": true,
+    "video_cuda_vs_cpu_parity": true,
+    "audio_cli_matrix": true,
+    "audio_universal_restoration": true,
+    "integrity_crc32_hzl2": true,
+    "integrity_crc32_hzv3": true,
+    "integrity_crc32_hza2": true,
+    "backcompat_all": true
+  },
+  "checks_passed": 15,
+  "checks_total": 15,
+  "all_passed": true,
+  "video": {
+    "resolution_and_pixfmt_matrix": [
+      {
+        "case": "hd_1920x1080_yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "frames": 4,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 2375015,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 37458,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "nonmult_854x480_yuv420p",
+        "width": 854,
+        "height": 480,
+        "pix_fmt": "yuv420p",
+        "frames": 6,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 745669,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 19069,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "nonmult_320x180_yuv420p",
+        "width": 320,
+        "height": 180,
+        "pix_fmt": "yuv420p",
+        "frames": 8,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 176305,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 7133,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "odd_321x181_yuv420p",
+        "width": 321,
+        "height": 181,
+        "pix_fmt": "yuv420p",
+        "frames": 8,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 184256,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 7436,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "yuv422p_321x181",
+        "width": 321,
+        "height": 181,
+        "pix_fmt": "yuv422p",
+        "frames": 6,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 168473,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 6613,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "yuv444p_321x181",
+        "width": 321,
+        "height": 181,
+        "pix_fmt": "yuv444p",
+        "frames": 6,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 223587,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 6822,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "hdr10_321x181_yuv420p10le",
+        "width": 321,
+        "height": 181,
+        "pix_fmt": "yuv420p10le",
+        "frames": 6,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 295581,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 6567,
+        "mode_v_id": 4,
+        "pass": true
+      },
+      {
+        "case": "hdr10_320x180_yuv420p10le",
+        "width": 320,
+        "height": 180,
+        "pix_fmt": "yuv420p10le",
+        "frames": 6,
+        "mode_l_sha256_exact": true,
+        "mode_l_bytes": 286643,
+        "mode_v_closed_loop_exact": true,
+        "mode_v_device_used": "cuda",
+        "mode_v_decode_device": "cpu",
+        "mode_v_bytes": 6257,
+        "mode_v_id": 4,
+        "pass": true
+      }
+    ],
+    "resolution_matrix_all_pass": true,
+    "real_vertical_720x1280": {
+      "mode_v_frames": 30,
+      "mode_v_closed_loop_exact": true,
+      "mode_v_crc_ok": true,
+      "mode_v_bytes": 6302015,
+      "mode_v_device": "cuda",
+      "mode_l_frames": 15,
+      "mode_l_crc_ok": true,
+      "mode_l_bytes": 13429722,
+      "pass": true
+    },
+    "color_hdr_metadata_preservation": {
+      "color_primaries_in": "bt2020",
+      "color_primaries_out": "bt2020",
+      "color_trc_in": "smpte2084",
+      "color_trc_out": "smpte2084",
+      "colorspace_in": "bt2020nc",
+      "colorspace_out": "bt2020nc",
+      "color_range_in": "tv",
+      "color_range_out": "tv",
+      "sar_in": "4:3",
+      "sar_out": "4:3",
+      "rotation_in": 0,
+      "rotation_out": 0,
+      "pass": true
+    },
+    "scenes": {
+      "static": {
+        "bytes": 1813,
+        "closed_loop_exact": true,
+        "crc_ok": true,
+        "pass": true
+      },
+      "motion": {
+        "bytes": 9235,
+        "closed_loop_exact": true,
+        "crc_ok": true,
+        "pass": true
+      },
+      "text": {
+        "bytes": 17429,
+        "closed_loop_exact": true,
+        "crc_ok": true,
+        "pass": true
+      },
+      "multiple_cuts": {
+        "frames": 18,
+        "hzv3_chunks": 3,
+        "scene_cuts_detected": 2,
+        "closed_loop_exact": true,
+        "crc_ok": true,
+        "pass": true
+      }
+    },
+    "vfr_pts_preservation": {
+      "frames": 18,
+      "is_vfr_detected_in": true,
+      "is_vfr_stored_hzvm": true,
+      "first_pts_in_us": 0,
+      "first_pts_out_us": 0,
+      "last_pts_in_us": 1166000,
+      "last_pts_out_us": 1166000,
+      "mkv_out_frames": 18,
+      "mkv_out_is_vfr": false,
+      "pts_endpoints_exact": true,
+      "dec_mkv_exists": true,
+      "pass": true
+    },
+    "hzvi_seeking": {
+      "hzvi_gops": 3,
+      "seek_used_index": true,
+      "seek_gops_skipped": 1,
+      "frames_full": 45,
+      "frames_seek": 15,
+      "seek_bytes_exact_match": true,
+      "pass": true
+    },
+    "multitrack_audio_and_subtitles": {
+      "tracks_0": {
+        "audio_tracks_encoded": 0,
+        "audio_tracks_decoded": 0,
+        "subtitle_tracks_decoded": 1,
+        "subtitle_text_ok": true,
+        "wav_created": true,
+        "crc_ok": true,
+        "pass": true
+      },
+      "tracks_1": {
+        "audio_tracks_encoded": 1,
+        "audio_tracks_decoded": 1,
+        "subtitle_tracks_decoded": 1,
+        "subtitle_text_ok": true,
+        "wav_created": true,
+        "crc_ok": true,
+        "pass": true
+      },
+      "tracks_2": {
+        "audio_tracks_encoded": 2,
+        "audio_tracks_decoded": 2,
+        "subtitle_tracks_decoded": 1,
+        "subtitle_text_ok": true,
+        "wav_created": true,
+        "crc_ok": true,
+        "pass": true
+      }
+    },
+    "pipe_stdin_stdout": {
+      "input_bytes": 518400,
+      "hzv_stream_bytes": 132221,
+      "decoded_bytes": 518400,
+      "sha256_exact": true,
+      "pass": true
+    },
+    "cuda_vs_cpu_parity": {
+      "modev_8bit_320x180": {
+        "cuda_enc_cuda_vs_cpu_dec_max_diff": 0,
+        "cpu_enc_cuda_vs_cpu_dec_max_diff": 0,
+        "cuda_enc_vs_cpu_enc_max_diff": 0,
+        "pass": true
+      },
+      "modev_10bit_320x180": {
+        "cuda_enc_cuda_vs_cpu_dec_max_diff": 0,
+        "cpu_enc_cuda_vs_cpu_dec_max_diff": 0,
+        "cuda_enc_vs_cpu_enc_max_diff": 0,
+        "pass": true
+      },
+      "fiber_reconstructor": {
+        "max_abs_diff_y": 0,
+        "max_abs_diff_u": 0,
+        "max_abs_diff_v": 0,
+        "max_abs_pixel_diff": 0,
+        "pass": true
+      }
+    }
+  },
+  "audio": {
+    "cli_audio_matrix": [
+      {
+        "case": "mono_16k_pcm16_voice",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_fmt": "pcm16",
+        "content": "voice",
+        "raw_bytes": 48000,
+        "hza_bytes": 11719,
+        "ratio": 4.0959,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      },
+      {
+        "case": "stereo_44k1_pcm16_music",
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_fmt": "pcm16",
+        "content": "music",
+        "raw_bytes": 176400,
+        "hza_bytes": 34858,
+        "ratio": 5.0605,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      },
+      {
+        "case": "surround_5_1_48k_pcm24_music",
+        "sample_rate": 48000,
+        "channels": 6,
+        "sample_fmt": "pcm24",
+        "content": "music",
+        "raw_bytes": 691200,
+        "hza_bytes": 164827,
+        "ratio": 4.1935,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      },
+      {
+        "case": "surround_7_1_48k_pcm32_music",
+        "sample_rate": 48000,
+        "channels": 8,
+        "sample_fmt": "pcm32",
+        "content": "music",
+        "raw_bytes": 768000,
+        "hza_bytes": 280161,
+        "ratio": 2.7413,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      },
+      {
+        "case": "stereo_96k_float32_music",
+        "sample_rate": 96000,
+        "channels": 2,
+        "sample_fmt": "float32",
+        "content": "music",
+        "raw_bytes": 384000,
+        "hza_bytes": 82443,
+        "ratio": 4.6578,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      },
+      {
+        "case": "surround_5_1_48k_pcm24_silence",
+        "sample_rate": 48000,
+        "channels": 6,
+        "sample_fmt": "pcm24",
+        "content": "silence",
+        "raw_bytes": 1296000,
+        "hza_bytes": 737,
+        "ratio": 1758.4803,
+        "crc32_verified": true,
+        "sha256_exact": true,
+        "pass": true
+      }
+    ],
+    "cli_audio_matrix_all_pass": true,
+    "universal_restoration_checks": {
+      "total": 20,
+      "passed": 20,
+      "all_pass": true
+    },
+    "hza2_vs_flac_wavpack_real_music_summary": {
+      "real_music_pcm16_44k1_stereo": {
+        "hza2_bytes": 5400855,
+        "hza2_ratio": 1.7375,
+        "hza2_sha256_exact": true,
+        "flac_bytes": 5736546,
+        "hza2_vs_flac_pct": -5.85,
+        "wavpack_bytes": 6585231,
+        "hza2_vs_wavpack_pct": -17.99
+      },
+      "real_music_pcm24_44k1_stereo": {
+        "hza2_bytes": 10064151,
+        "hza2_ratio": 1.3986,
+        "hza2_sha256_exact": true,
+        "flac_bytes": 10408946,
+        "hza2_vs_flac_pct": -3.31,
+        "wavpack_bytes": 10855123,
+        "hza2_vs_wavpack_pct": -7.29
+      },
+      "real_music_pcm32_44k1_stereo": {
+        "hza2_bytes": 14754484,
+        "hza2_ratio": 1.272,
+        "hza2_sha256_exact": true,
+        "flac_bytes": null,
+        "hza2_vs_flac_pct": null,
+        "wavpack_bytes": 15551355,
+        "hza2_vs_wavpack_pct": -5.12
+      },
+      "real_music_float32_44k1_stereo": {
+        "hza2_bytes": 12553847,
+        "hza2_ratio": 1.495,
+        "hza2_sha256_exact": true,
+        "flac_bytes": null,
+        "hza2_vs_flac_pct": null,
+        "wavpack_bytes": 13349195,
+        "hza2_vs_wavpack_pct": -5.96
+      }
+    },
+    "hza2_benchmark_long_stream_exact": true,
+    "hza2_benchmark_float32_edge_cases_exact": true,
+    "hza2_benchmark_seeking_exact": true
+  },
+  "integrity_and_backcompat": {
+    "crc32_attacks_hzl2": {
+      "total": 24,
+      "rejected": 24,
+      "pass": true
+    },
+    "crc32_attacks_hzv3": {
+      "total": 24,
+      "rejected": 24,
+      "pass": true
+    },
+    "crc32_attacks_hza2": {
+      "total": 24,
+      "rejected": 24,
+      "pass": true
+    },
+    "backcompat": {
+      "v11_hzlg_roundtrip": {
+        "mode_id": 1,
+        "frames": 6,
+        "crc_ok": true,
+        "pass": true
+      },
+      "v11_hzvg_roundtrip": {
+        "mode_id": 2,
+        "frames": 8,
+        "crc_ok": true,
+        "pass": true
+      },
+      "legacy_file_v11_header": {
+        "path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\out\\numb_tarot_vida.hzv",
+        "mode": 2,
+        "total_frames": 1596,
+        "pass": true
+      },
+      "legacy_file_v12_full_decode": {
+        "path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\out\\numb_tarot_vida_v12.hzv",
+        "mode_id": 3,
+        "frames": 1596,
+        "crc_all_passed": true,
+        "device": "cuda",
+        "pass": true
+      },
+      "legacy_hz2_decode": {
+        "hz2_bytes": 21002,
+        "codec_detected": "HZ2_LEGACY",
+        "sha256_exact": true,
+        "pass": true
+      }
+    }
+  }
+}

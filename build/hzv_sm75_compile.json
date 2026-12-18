@@ -1,76 +1,116 @@
 {
   "ptx_path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\build\\hzv_sm75.ptx",
   "cubin_path": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\build\\hzv_sm75.cubin",
-  "cubin_bytes": 205280,
+  "cubin_bytes": 297952,
   "nvrtc_log": "",
-  "ptxas_verbose": "ptxas info    : 0 bytes gmem, 336 bytes cmem[3]\nptxas info    : Compiling entry function 'hzv_modev12_decode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_decode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 38 registers, used 0 barriers, 436 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev12_encode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_encode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 101 registers, used 0 barriers, 484 bytes cmem[0], 24 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev12_me_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_me_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 53 registers, used 0 barriers, 9216 bytes smem, 424 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_decode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_decode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 43 registers, used 0 barriers, 444 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_quant_recon_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_quant_recon_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 59 registers, used 0 barriers, 452 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_analyze_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_analyze_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 40 registers, used 0 barriers, 412 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_chroma_guided_420_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_chroma_guided_420_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 400 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_temporal_blend_luma_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_temporal_blend_luma_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 396 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_fwht256_restore_luma_pass_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_fwht256_restore_luma_pass_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 45 registers, used 0 barriers, 400 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_deblock8x8_horiz_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_deblock8x8_horiz_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 376 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_deblock8x8_vert_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_deblock8x8_vert_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 384 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms",
+  "ptxas_verbose": "ptxas info    : 0 bytes gmem, 336 bytes cmem[3]\nptxas info    : Compiling entry function 'hzv_modev20_decode_plane_u16_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev20_decode_plane_u16_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev20_encode_plane_u16_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev20_encode_plane_u16_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 105 registers, used 0 barriers, 488 bytes cmem[0], 24 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev20_me_plane_u16_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev20_me_plane_u16_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 46 registers, used 0 barriers, 18432 bytes smem, 424 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev12_decode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_decode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 38 registers, used 0 barriers, 436 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev12_encode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_encode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 103 registers, used 0 barriers, 484 bytes cmem[0], 24 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev12_me_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev12_me_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 53 registers, used 0 barriers, 9216 bytes smem, 424 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_decode_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_decode_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 48 registers, used 0 barriers, 444 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_quant_recon_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_quant_recon_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 59 registers, used 0 barriers, 452 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_modev_analyze_plane_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_modev_analyze_plane_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 40 registers, used 0 barriers, 412 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_chroma_guided_420_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_chroma_guided_420_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 400 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_temporal_blend_luma_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_temporal_blend_luma_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 396 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_fwht256_restore_luma_pass_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_fwht256_restore_luma_pass_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 45 registers, used 0 barriers, 400 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_deblock8x8_horiz_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_deblock8x8_horiz_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 376 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\nptxas info    : Compiling entry function 'hzv_deblock8x8_vert_sm75' for 'sm_75'\nptxas info    : Function properties for hzv_deblock8x8_vert_sm75\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers, 384 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms",
   "kernels": {
+    "hzv_modev20_decode_plane_u16_sm75": {
+      "registers": 40,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "smem_bytes": 0
+    },
+    "hzv_modev20_encode_plane_u16_sm75": {
+      "registers": 105,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "smem_bytes": 0
+    },
+    "hzv_modev20_me_plane_u16_sm75": {
+      "registers": 46,
+      "stack_frame": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "smem_bytes": 18432
+    },
     "hzv_modev12_decode_plane_sm75": {
       "registers": 38,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_modev12_encode_plane_sm75": {
-      "registers": 101,
+      "registers": 103,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_modev12_me_plane_sm75": {
       "registers": 53,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 9216
     },
     "hzv_modev_decode_plane_sm75": {
-      "registers": 43,
+      "registers": 48,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_modev_quant_recon_plane_sm75": {
       "registers": 59,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_modev_analyze_plane_sm75": {
       "registers": 40,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_chroma_guided_420_sm75": {
       "registers": 64,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_temporal_blend_luma_sm75": {
       "registers": 20,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_fwht256_restore_luma_pass_sm75": {
       "registers": 45,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_deblock8x8_horiz_sm75": {
       "registers": 20,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     },
     "hzv_deblock8x8_vert_sm75": {
       "registers": 20,
       "stack_frame": 0,
       "spill_stores": 0,
-      "spill_loads": 0
+      "spill_loads": 0,
+      "smem_bytes": 0
     }
   },
-  "zero_spills": true
+  "zero_spills": true,
+  "multiarch_targets": [
+    "sm_75",
+    "sm_86",
+    "sm_89",
+    "sm_90"
+  ],
+  "multiarch_zero_spills": true,
+  "multiarch_report": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\build\\hzv_cuda_multiarch_compile.json"
 }

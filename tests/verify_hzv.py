@@ -270,7 +270,7 @@ def test_2_lossless_and_crc_security() -> dict[str, Any]:
     ffv1_path = out_dir / "_tmp_verify_ffv1_150.mkv"
 
     try:
-        enc_l = run_encode_hzv(REF_MP4, hzv_l_path, mode="lossless", max_frames=n_frames, sub_gop=15)
+        enc_l = run_encode_hzv(REF_MP4, hzv_l_path, mode="lossless-v11", max_frames=n_frames, sub_gop=15)
         dec_l = run_decode_hzv(hzv_l_path, out_raw_yuv=dec_yuv_path, out_wav=dec_wav_path)
 
         sha_yuv_out = hashlib.sha256(dec_yuv_path.read_bytes()).hexdigest()
@@ -297,7 +297,7 @@ def test_2_lossless_and_crc_security() -> dict[str, Any]:
         ffv1_video_bytes = int(ffv1_path.stat().st_size)
 
         # Generar un Modo V corto (16 frames) para probar tambien bit-flips sobre Modo V
-        run_encode_hzv(REF_MP4, hzv_v_path, mode="vida", vida_quality=80, gop_size=16, max_frames=16)
+        run_encode_hzv(REF_MP4, hzv_v_path, mode="vida-v12", vida_quality=80, gop_size=16, max_frames=16)
 
         # Pruebas de corrupcion CRC-32 (24 bit-flips en regiones reales)
         data_l = bytearray(hzv_l_path.read_bytes())
@@ -897,7 +897,7 @@ def test_5_v12_motion_entropy_streaming() -> dict[str, Any]:
     tmp_cor = out_dir / "_tmp_test5_corrupt.hzv"
 
     try:
-        enc_v12 = run_encode_hzv(REF_MP4, tmp_v12, mode="vida", vida_quality=80, gop_size=150, max_frames=60, track_inloop_sha256=True)
+        enc_v12 = run_encode_hzv(REF_MP4, tmp_v12, mode="vida-v12", vida_quality=80, gop_size=150, max_frames=60, track_inloop_sha256=True)
         dec_v12 = run_decode_hzv(tmp_v12)
         qual_v12 = measure_hzv_quality_streaming(REF_MP4, tmp_v12)
         assert enc_v12["mode_id"] == 3 and enc_v12["hzv2_chunks"] >= 1
@@ -1014,5 +1014,13 @@ def run_all_and_exit(json_out: pathlib.Path) -> int:
 
 
 if __name__ == "__main__":
-    out_p = ROOT / "out" / "hzv_verification_report_v12.json"
-    raise SystemExit(run_all_and_exit(out_p))
+    import argparse
+
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument(
+        "--json-out",
+        type=pathlib.Path,
+        default=ROOT / "out" / "hzv_verification_report_v12.json",
+    )
+    _args = _ap.parse_args()
+    raise SystemExit(run_all_and_exit(_args.json_out))

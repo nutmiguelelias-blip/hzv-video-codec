@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hzv-video-codec"
-version = "1.2.0"
-description = "HZV v1.2: Patent-free GPU video codec (2D-FWHT_256 + 16x16 ME + deadzone 4-subband + C11 BinRC + HZ2 lossless audio) and bounded fiber restoration engine"
+version = "2.0.0"
+description = "HZV v2.0: Universal patent-free video & audio codec (HZA2 lossless PCM16/24/32/Float32 Mono..7.1 + 8/10-bit/odd-res/VFR video + multi-arch CUDA + bit-exact C11 CPU + POSIX)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -22,6 +22,8 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Intended Audience :: Science/Research",
     "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",

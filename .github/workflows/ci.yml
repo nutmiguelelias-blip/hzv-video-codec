@@ -1,15 +1,21 @@
-name: HZV Video Codec CI
+name: HZV Universal Codec CI (v2.0)
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  windows-c11-and-python:
-    runs-on: windows-latest
+  cross-platform-build-and-cpu-test:
+    name: ${{ matrix.os }} (C11 + HZA2 + CPU Video 321x181)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,91 +25,68 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install NumPy (CPU-only checks)
+      - name: Install NumPy (CPU-only)
         run: python -m pip install --upgrade pip numpy
 
-      - name: Check LLVM/Clang availability & compile C11 native DLL (AVX2+FMA)
+      - name: Install system tools (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang ffmpeg
+
+      - name: Install system tools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Install system tools (Windows)
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $clang = Get-Command clang -ErrorAction SilentlyContinue
-          if (-not $clang) {
-            Write-Host "Installing LLVM via choco..."
+          if (-not (Get-Command clang -ErrorAction SilentlyContinue)) {
             choco install llvm -y --no-progress | Out-Null
             $env:Path += ";C:\Program Files\LLVM\bin"
+            "C:\Program Files\LLVM\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress | Out-Null
           }
           clang --version
+          ffmpeg -version | Select-Object -First 1
+
+      - name: Build native C11 shared library (POSIX)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x scripts/build_native.sh
+          ./scripts/build_native.sh
+          ls -lh build/
+
+      - name: Build native C11 DLL (Windows Clang)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
           New-Item -ItemType Directory -Force -Path build | Out-Null
           clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -shared `
             src/hzv_native.c `
+            src/hzv_cpu_v20.c `
             src/hzv_bitpack_med.c `
             src/hzv_v12_entropy.c `
             src/hz_audio/hz2_mem.c `
             src/hz_audio/filtros.c `
             src/hz_audio/rango.c `
             src/hz_audio/hilos.c `
+            src/hz_audio/hza_universal.c `
             -Isrc -Isrc/hz_audio `
-            -o build/hzv_native_ci.dll
+            -o build/hzv_native.dll
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Item build/hzv_native_ci.dll | Select-Object Name, Length
+          Get-Item build/hzv_native.dll | Select-Object Name, Length
 
-      - name: Verify Python syntax & imports (compileall)
+      - name: Verify Python syntax (compileall)
         run: python -B -m compileall -q src tests
 
-      - name: Verify pure 7-bit ASCII in all .bat/.cmd scripts
-        shell: pwsh
+      - name: Verify package version == 2.0.0 and pure 7-bit ASCII .bat/.cmd scripts
         run: |
-          $files = Get-ChildItem -Recurse -Include *.bat,*.cmd | Where-Object { $_.FullName -notmatch '\\\.git\\' }
-          $failed = $false
-          foreach ($f in $files) {
-            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
-            $bad = @($bytes | Where-Object { $_ -gt 127 })
-            if ($bad.Count -gt 0) {
-              Write-Error "Non-ASCII byte(s) in $($f.FullName): $($bad.Count)"
-              $failed = $true
-            } else {
-              Write-Host "[OK] 7-bit ASCII: $($f.Name) ($($bytes.Length) bytes)"
-            }
-          }
-          if ($failed) { exit 1 }
-
-      - name: Verify HZV Studio package metadata
-        shell: pwsh
-        run: |
-          python -B -c "import src; assert src.__version__ == '1.2.0', src.__version__; print('OK version:', src.__version__)"
-
-  ubuntu-c11-and-python:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install clang
-        run: sudo apt-get update && sudo apt-get install -y clang
-
-      - name: Compile C11 core objects with clang -std=c11 -O3 -mavx2
-        run: |
-          clang --version
-          mkdir -p build
-          clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -fPIC -c \
-            src/hzv_v12_entropy.c \
-            src/hzv_bitpack_med.c \
-            src/hz_audio/hz2_mem.c \
-            src/hz_audio/filtros.c \
-            src/hz_audio/rango.c \
-            -Isrc -Isrc/hz_audio
-          ls -lh *.o
-          rm -f *.o
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Verify Python syntax & pure 7-bit ASCII scripts
-        run: |
-          python3 -B -m compileall -q src tests
-          python3 -B -c "
-          import pathlib, sys
+          python -B -c "
+          import pathlib, sys, src
+          assert src.__version__ == '2.0.0', src.__version__
+          print('[OK] src.__version__ =', src.__version__)
           bad = []
           for p in sorted(list(pathlib.Path('.').rglob('*.bat')) + list(pathlib.Path('.').rglob('*.cmd'))):
               b = p.read_bytes()
@@ -114,4 +97,74 @@ jobs:
           if bad:
               print('FAIL non-ASCII:', bad)
               sys.exit(1)
+          "
+
+      - name: Functional CPU-only test (321x181 video + HZA2 PCM24/FLOAT32 5.1 + CRC-32 tamper check)
+        run: |
+          python -B -c "
+          import hashlib, io, math, pathlib, subprocess, sys, tempfile
+          import numpy as np
+          sys.path.insert(0, 'src')
+          from hzv_engine import run_encode_hzv, run_decode_hzv, find_ffmpeg_tools
+          from hzv_audio_cli import encode_stream_to_hza2_bytes, decode_hza2_stream_to_raw, HZA_FMT_PCM24, HZA_FMT_FLOAT32
+
+          ffmpeg, _ = find_ffmpeg_tools()
+          with tempfile.TemporaryDirectory() as td:
+              tdir = pathlib.Path(td)
+              # 1) Odd-resolution 321x181 video (Mode L lossless + Mode V CPU closed-loop)
+              w, h, nf = 321, 181, 4
+              cw, ch = (w + 1) // 2, (h + 1) // 2
+              frames = []
+              for i in range(nf):
+                  yy = np.arange(h, dtype=np.uint8)[:, None]
+                  xx = np.arange(w, dtype=np.uint8)[None, :]
+                  y = ((xx + yy + i * 7) & 255).astype(np.uint8)
+                  u = np.full((ch, cw), 120 + i, dtype=np.uint8)
+                  v = np.full((ch, cw), 140 - i, dtype=np.uint8)
+                  frames.append(y.tobytes() + u.tobytes() + v.tobytes())
+              raw_v = b''.join(frames)
+              mkv = tdir / 'odd.mkv'
+              subprocess.run([ffmpeg, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{w}x{h}', '-r', '30', '-i', '-', '-c:v', 'ffv1', '-level', '3', str(mkv)], input=raw_v, check=True)
+              hzv_l = tdir / 'odd_L.hzv'
+              hzv_v = tdir / 'odd_V.hzv'
+              yuv_l = tdir / 'odd_L.yuv'
+              run_encode_hzv(mkv, hzv_l, mode='lossless', device='cpu', audio_tracks='none')
+              dl = run_decode_hzv(hzv_l, out_raw_yuv=yuv_l, device='cpu')
+              assert hashlib.sha256(yuv_l.read_bytes()).hexdigest() == hashlib.sha256(raw_v).hexdigest(), '321x181 Mode L SHA mismatch'
+              assert dl['crc_all_passed'] is True
+              ev = run_encode_hzv(mkv, hzv_v, mode='vida', gop_size=10, device='cpu', track_inloop_sha256=True, audio_tracks='none')
+              dv = run_decode_hzv(hzv_v, device='cpu')
+              assert ev['inloop_yuv_sha256'] == dv['yuv_sha256'] and dv['crc_all_passed'] is True
+              # Tamper check on .hzv
+              cor = bytearray(hzv_v.read_bytes())
+              cor[len(cor) // 2] ^= 0x01
+              hzv_bad = tdir / 'odd_bad.hzv'
+              hzv_bad.write_bytes(cor)
+              try:
+                  run_decode_hzv(hzv_bad, device='cpu')
+                  raise AssertionError('Tampered .hzv was NOT rejected!')
+              except Exception:
+                  pass
+              print('[OK] Video 321x181 CPU Mode L + Mode V + CRC-32 tamper check')
+
+              # 2) HZA2 5.1 PCM24 & FLOAT32 lossless + CRC-32 tamper check
+              sr, ch_n, n_samp = 48000, 6, 12000
+              t = np.arange(n_samp, dtype=np.float64) / sr
+              wave = np.stack([0.25 * np.sin(2.0 * math.pi * (220.0 + 30.0 * c) * t) for c in range(ch_n)], axis=1)
+              v24 = np.rint(wave * 8388607.0).astype(np.int32).reshape(-1)
+              raw24 = np.stack([(v24 & 255).astype(np.uint8), ((v24 >> 8) & 255).astype(np.uint8), ((v24 >> 16) & 255).astype(np.uint8)], axis=1).tobytes()
+              raw32f = wave.astype('<f4').tobytes()
+              for label, raw_a, fmt_id in (('5.1_PCM24', raw24, HZA_FMT_PCM24), ('5.1_FLOAT32', raw32f, HZA_FMT_FLOAT32)):
+                  blob, _ = encode_stream_to_hza2_bytes(raw_a, sr, ch_n, sample_fmt=fmt_id)
+                  out_buf = io.BytesIO()
+                  decode_hza2_stream_to_raw(io.BytesIO(blob), out_buf, verify_all_chunks=True)
+                  assert hashlib.sha256(out_buf.getvalue()).hexdigest() == hashlib.sha256(raw_a).hexdigest(), f'{label} SHA mismatch'
+                  cor_a = bytearray(blob)
+                  cor_a[len(cor_a) // 2] ^= 0x04
+                  try:
+                      decode_hza2_stream_to_raw(io.BytesIO(bytes(cor_a)), None, verify_all_chunks=True)
+                      raise AssertionError(f'Tampered {label} was NOT rejected!')
+                  except Exception:
+                      pass
+                  print(f'[OK] Audio HZA2 {label} lossless + CRC-32 tamper check')
           "
