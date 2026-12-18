@@ -1,0 +1,46 @@
+# Heavy media & generated outputs (never commit large binary artifacts)
+out/*.hzv
+out/*.mp4
+out/*.mkv
+out/*.mov
+out/*.avi
+out/*.webm
+out/*.yuv
+out/*.wav
+out/*.flac
+out/_tmp*
+
+# Build intermediates (keep build/hzv_sm75_compile.json & build/hzv.cmd)
+build/*.exp
+build/*.lib
+build/*.pdb
+build/*.ptx
+build/*.obj
+build/*.o
+build/haiku_bitpack_raw.txt
+build/*.dll
+build/*.cubin
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Temp & OS files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Explicitly tracked verified reports, docs & proof visuals
+!out/*.json
+!build/hzv_sm75_compile.json
+!build/hzv.cmd
+!docs/*.md
+!docs/*.png

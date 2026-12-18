@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hzv-video-codec"
+version = "1.2.0"
+description = "HZV v1.2: Patent-free GPU video codec (2D-FWHT_256 + 16x16 ME + deadzone 4-subband + C11 BinRC + HZ2 lossless audio) and bounded fiber restoration engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Miguel Elías Flores" },
+]
+maintainers = [
+    { name = "Miguel Elías Flores" },
+]
+keywords = ["video-codec", "cuda", "sm_75", "fwht", "motion-estimation", "range-coding", "lossless", "audio-codec", "restoration", "hzv"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.scripts]
+hzv = "src.hzv_cli_entry:main_cli"
+hzv-studio = "src.hzv_cli_entry:main_gui"
+
+[tool.setuptools]
+packages = ["src"]
+include-package-data = false

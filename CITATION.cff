@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use HZV Video Codec in research, benchmarks, or software products, please cite it using the metadata below."
+title: "HZV Video Codec (HZ-Video + VIDA Forge v1.2 + ANTIVIDA + HZ2 Audio)"
+version: "1.2.0"
+date-released: "2026-12-18"
+license: "Apache-2.0"
+authors:
+  - family-names: "Flores"
+    given-names: "Miguel Elías"
+abstract: "Open-source patent-free GPU video codec (2D-FWHT_256, 16x16 motion estimation, 4-subband FP16 deadzone quantization, and C11 binary range coding on Turing sm_75), multithreaded lossless Modo L + HZ2 audio container with end-to-end CRC-32 protection, and bounded fiber restoration for compressed social-media video."
+keywords:
+  - video-codec
+  - cuda
+  - sm_75
+  - fwht
+  - lossless
+  - audio-codec
+  - video-restoration
+  - hzv

@@ -1,0 +1,117 @@
+name: HZV Video Codec CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  windows-c11-and-python:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy (CPU-only checks)
+        run: python -m pip install --upgrade pip numpy
+
+      - name: Check LLVM/Clang availability & compile C11 native DLL (AVX2+FMA)
+        shell: pwsh
+        run: |
+          $clang = Get-Command clang -ErrorAction SilentlyContinue
+          if (-not $clang) {
+            Write-Host "Installing LLVM via choco..."
+            choco install llvm -y --no-progress | Out-Null
+            $env:Path += ";C:\Program Files\LLVM\bin"
+          }
+          clang --version
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -shared `
+            src/hzv_native.c `
+            src/hzv_bitpack_med.c `
+            src/hzv_v12_entropy.c `
+            src/hz_audio/hz2_mem.c `
+            src/hz_audio/filtros.c `
+            src/hz_audio/rango.c `
+            src/hz_audio/hilos.c `
+            -Isrc -Isrc/hz_audio `
+            -o build/hzv_native_ci.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Item build/hzv_native_ci.dll | Select-Object Name, Length
+
+      - name: Verify Python syntax & imports (compileall)
+        run: python -B -m compileall -q src tests
+
+      - name: Verify pure 7-bit ASCII in all .bat/.cmd scripts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Recurse -Include *.bat,*.cmd | Where-Object { $_.FullName -notmatch '\\\.git\\' }
+          $failed = $false
+          foreach ($f in $files) {
+            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+            $bad = @($bytes | Where-Object { $_ -gt 127 })
+            if ($bad.Count -gt 0) {
+              Write-Error "Non-ASCII byte(s) in $($f.FullName): $($bad.Count)"
+              $failed = $true
+            } else {
+              Write-Host "[OK] 7-bit ASCII: $($f.Name) ($($bytes.Length) bytes)"
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Verify HZV Studio package metadata
+        shell: pwsh
+        run: |
+          python -B -c "import src; assert src.__version__ == '1.2.0', src.__version__; print('OK version:', src.__version__)"
+
+  ubuntu-c11-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Compile C11 core objects with clang -std=c11 -O3 -mavx2
+        run: |
+          clang --version
+          mkdir -p build
+          clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -fPIC -c \
+            src/hzv_v12_entropy.c \
+            src/hzv_bitpack_med.c \
+            src/hz_audio/hz2_mem.c \
+            src/hz_audio/filtros.c \
+            src/hz_audio/rango.c \
+            -Isrc -Isrc/hz_audio
+          ls -lh *.o
+          rm -f *.o
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Python syntax & pure 7-bit ASCII scripts
+        run: |
+          python3 -B -m compileall -q src tests
+          python3 -B -c "
+          import pathlib, sys
+          bad = []
+          for p in sorted(list(pathlib.Path('.').rglob('*.bat')) + list(pathlib.Path('.').rglob('*.cmd'))):
+              b = p.read_bytes()
+              if any(x > 127 for x in b):
+                  bad.append(str(p))
+              else:
+                  print(f'[OK] 7-bit ASCII: {p} ({len(b)} bytes)')
+          if bad:
+              print('FAIL non-ASCII:', bad)
+              sys.exit(1)
+          "
