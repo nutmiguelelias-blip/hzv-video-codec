@@ -287,7 +287,7 @@ static int file_io_seek(void *ctx, int64_t offset, int whence)
     if (whence == HZV_SEEK_CUR) w = SEEK_CUR;
     else if (whence == HZV_SEEK_END) w = SEEK_END;
 #ifdef _WIN32
-    return _fseeki64(fc->fp, (__int64)offset, w);
+    return _fseeki64(fc->fp, (int64_t)offset, w);
 #else
     return fseeko(fc->fp, (off_t)offset, w);
 #endif
