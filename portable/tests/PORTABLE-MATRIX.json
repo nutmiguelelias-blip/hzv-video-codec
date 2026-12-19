@@ -1,0 +1,382 @@
+{
+  "schema": "libhz-portable-matrix-v1",
+  "timestamp_utc": "2026-12-19T18:53:38Z",
+  "flags": [
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-ffp-contract=off",
+    "-DHZ_NO_THREADS"
+  ],
+  "i686_extra_flags": [
+    "-msse2",
+    "-mfpmath=sse"
+  ],
+  "features": {
+    "hza": true,
+    "hzv": true
+  },
+  "targets": [
+    {
+      "target": "x86_64-windows",
+      "triple": "x86_64-w64-mingw32",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\build\\hz-x86_64-windows.exe",
+      "size_bytes": 339456,
+      "compile_sec": 6.296,
+      "compile_error": null,
+      "executable_here": true,
+      "exec_note": "runnable on host",
+      "c11_ok": true,
+      "selftest_ok": true,
+      "version_output": "libhz 2.0.0-portable (arch=x86_64, ptr=64-bit, codec_io=le-safe, hza=1, hzv=1)"
+    },
+    {
+      "target": "i686-windows",
+      "triple": "i686-w64-mingw32",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\build\\hz-i686-windows.exe",
+      "size_bytes": 334336,
+      "compile_sec": 4.985,
+      "compile_error": null,
+      "executable_here": true,
+      "exec_note": "runnable on host",
+      "c11_ok": null,
+      "selftest_ok": true,
+      "version_output": "libhz 2.0.0-portable (arch=x86, ptr=32-bit, codec_io=le-safe, hza=1, hzv=1)"
+    },
+    {
+      "target": "wasm32-wasi",
+      "triple": "wasm32-wasi",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\build\\hz-wasm32-wasi.wasm",
+      "size_bytes": 1878136,
+      "compile_sec": 0.204,
+      "compile_error": null,
+      "executable_here": true,
+      "exec_note": "runnable on host",
+      "c11_ok": null,
+      "selftest_ok": true,
+      "version_output": "libhz 2.0.0-portable (arch=wasm32, ptr=32-bit, codec_io=le-safe, hza=1, hzv=1)"
+    },
+    {
+      "target": "aarch64-windows",
+      "triple": "aarch64-w64-mingw32",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\build\\hz-aarch64-windows.exe",
+      "size_bytes": 274944,
+      "compile_sec": 4.813,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "armv7-windows",
+      "triple": "armv7-w64-mingw32",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\build\\hz-armv7-windows.exe",
+      "size_bytes": 236032,
+      "compile_sec": 4.437,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "aarch64-linux-musl",
+      "triple": "aarch64-linux-musl",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\_tmp_hz_matrix_4tn6crx9\\objs\\hz-aarch64-linux-musl",
+      "size_bytes": 2557304,
+      "compile_sec": 3.719,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "arm-linux-musleabihf",
+      "triple": "arm-linux-musleabihf",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\_tmp_hz_matrix_4tn6crx9\\objs\\hz-arm-linux-musleabihf",
+      "size_bytes": 2148652,
+      "compile_sec": 3.484,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "riscv64-linux-musl",
+      "triple": "riscv64-linux-musl",
+      "endian": "little",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\_tmp_hz_matrix_4tn6crx9\\objs\\hz-riscv64-linux-musl",
+      "size_bytes": 3088728,
+      "compile_sec": 3.219,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "powerpc64-linux-musl",
+      "triple": "powerpc64-linux-musl",
+      "endian": "big",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\_tmp_hz_matrix_4tn6crx9\\objs\\hz-powerpc64-linux-musl",
+      "size_bytes": 2730384,
+      "compile_sec": 4.203,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "s390x-linux-musl",
+      "triple": "s390x-linux-musl",
+      "endian": "big",
+      "mode": "exe",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": "D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\_tmp_hz_matrix_4tn6crx9\\objs\\hz-s390x-linux-musl",
+      "size_bytes": 2884920,
+      "compile_sec": 4.235,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "aarch64-macos",
+      "triple": "aarch64-macos",
+      "endian": "little",
+      "mode": "obj",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": null,
+      "size_bytes": 1099480,
+      "compile_sec": 8.812,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "x86_64-macos",
+      "triple": "x86_64-macos",
+      "endian": "little",
+      "mode": "obj",
+      "compiled": true,
+      "warnings_as_errors": true,
+      "artifact": null,
+      "size_bytes": 1192712,
+      "compile_sec": 7.703,
+      "compile_error": null,
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    },
+    {
+      "target": "aarch64-linux-android",
+      "triple": "aarch64-linux-android",
+      "endian": "little",
+      "mode": "obj",
+      "compiled": false,
+      "warnings_as_errors": true,
+      "artifact": null,
+      "size_bytes": null,
+      "compile_sec": 0.328,
+      "compile_error": "hza_codec.c: In file included from D:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\src\\hza_codec.c:12:\nD:\\antigravity-trabajo\\hzv-video-codec-20261218\\portable\\include/hza.h:17:10: fatal error: 'stdio.h' file not found\n   17 | #include <stdio.h>\n      |          ^~~~~~~~~\n1 error generated.",
+      "executable_here": false,
+      "exec_note": "compile-only on this Windows host (no QEMU/WSL/macOS/NDK)",
+      "c11_ok": null,
+      "selftest_ok": null,
+      "version_output": null
+    }
+  ],
+  "verification": {
+    "x86_64-windows": {
+      "audio": {
+        "status": "PASS",
+        "decode_ok": 22,
+        "decode_total": 22,
+        "encode_byte_exact_ok": 20,
+        "encode_total": 20,
+        "verify_ok": 22,
+        "verify_total": 22,
+        "failures": []
+      },
+      "video": {
+        "status": "PASS",
+        "decode_ok": 13,
+        "decode_total": 13,
+        "verify_ok": 13,
+        "verify_total": 13,
+        "seek_ok": 2,
+        "seek_total": 2,
+        "failures": []
+      },
+      "hard_criterion_1596f": {
+        "status": "PASS",
+        "frames": 1596,
+        "expected_frames": 1596,
+        "yuv_sha256": "a418f8eb1944be53985595287ddec939487269633a03abf58963c649aaad0d70",
+        "expected_sha256": "a418f8eb1944be53985595287ddec939487269633a03abf58963c649aaad0d70",
+        "elapsed_sec": 20.921,
+        "fps": 76.29
+      },
+      "robustness": {
+        "bitflips_total": 48,
+        "bitflips_rejected": 48,
+        "bitflip_details": [
+          {
+            "kind": "audio",
+            "file": "s2_pcm16_44k.hza",
+            "rejected": 24,
+            "total": 24
+          },
+          {
+            "kind": "video",
+            "file": "vec_v20_8bit_multicut.hzv",
+            "rejected": 24,
+            "total": 24
+          }
+        ],
+        "fuzz_total": 60,
+        "fuzz_crashes": 0
+      }
+    },
+    "i686-windows": {
+      "audio": {
+        "status": "PASS",
+        "decode_ok": 22,
+        "decode_total": 22,
+        "encode_byte_exact_ok": 20,
+        "encode_total": 20,
+        "verify_ok": 22,
+        "verify_total": 22,
+        "failures": []
+      },
+      "video": {
+        "status": "PASS",
+        "decode_ok": 13,
+        "decode_total": 13,
+        "verify_ok": 13,
+        "verify_total": 13,
+        "seek_ok": 2,
+        "seek_total": 2,
+        "failures": []
+      },
+      "robustness": {
+        "bitflips_total": 48,
+        "bitflips_rejected": 48,
+        "bitflip_details": [
+          {
+            "kind": "audio",
+            "file": "s2_pcm16_44k.hza",
+            "rejected": 24,
+            "total": 24
+          },
+          {
+            "kind": "video",
+            "file": "vec_v20_8bit_multicut.hzv",
+            "rejected": 24,
+            "total": 24
+          }
+        ],
+        "fuzz_total": 60,
+        "fuzz_crashes": 0
+      }
+    },
+    "wasm32-wasi": {
+      "audio": {
+        "status": "PASS",
+        "decode_ok": 22,
+        "decode_total": 22,
+        "encode_byte_exact_ok": 20,
+        "encode_total": 20,
+        "verify_ok": 22,
+        "verify_total": 22,
+        "failures": []
+      },
+      "video": {
+        "status": "PASS",
+        "decode_ok": 13,
+        "decode_total": 13,
+        "verify_ok": 13,
+        "verify_total": 13,
+        "seek_ok": 2,
+        "seek_total": 2,
+        "failures": []
+      },
+      "robustness": {
+        "bitflips_total": 48,
+        "bitflips_rejected": 48,
+        "bitflip_details": [
+          {
+            "kind": "audio",
+            "file": "s2_pcm16_44k.hza",
+            "rejected": 24,
+            "total": 24
+          },
+          {
+            "kind": "video",
+            "file": "vec_v20_8bit_multicut.hzv",
+            "rejected": 24,
+            "total": 24
+          }
+        ],
+        "fuzz_total": 60,
+        "fuzz_crashes": 0
+      }
+    }
+  }
+}

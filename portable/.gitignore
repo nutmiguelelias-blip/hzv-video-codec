@@ -1,0 +1,5 @@
+# Salidas de compilacion de libhz portable (se regeneran con build_portable.bat / build_portable.sh)
+build/
+*.o
+*.obj
+_tmp*
