@@ -1,16 +1,23 @@
-# HZV Universal Codec (`v2.0.0`)
+# HZV Universal Codec (`v2.1.0` — `libhz` Pure C99 + `v2.0.0` Universal Engine)
 
-**Universal, patent-free Video + Audio Codec (`HZA2` lossless `PCM16/24/32/Float32` `1..64ch` + 8/10-bit HDR & odd-resolution `2D-FWHT_256` video + multi-arch CUDA `sm_75/86/89/90` + bit-exact C11 CPU fallback + POSIX).**
+**Universal, patent-free Video + Audio Codec (`portable/` pure-C99 `libhz` + `hz` CLI for PC/ARM/Mobile/WASM + `HZA2` lossless `PCM16/24/32/Float32` `1..64ch` + 8/10-bit HDR & odd-resolution `2D-FWHT_256` video + multi-arch CUDA `sm_75/86/89/90` + bit-exact C11 CPU fallback + POSIX).**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-green.svg)](pyproject.toml)
+[![Release: v2.1.0](https://img.shields.io/badge/Release-v2.1.0-green.svg)](RELEASE-NOTES-v2.1.0.md)
+[![Pure C99 libhz: Portable](https://img.shields.io/badge/libhz-Pure_C99_%7C_x64%2Fx86%2FARM%2FWASM-blue.svg)](portable/README-PORTABLE.md)
 [![CUDA: 4 Arches (14/14, 0 spills)](https://img.shields.io/badge/CUDA-sm__75%2F86%2F89%2F90_%7C_14%2F14_0_spills-76b900.svg)](build/hzv_cuda_multiarch_compile.json)
 [![Universal Suite v2.0: 15/15 Passed](https://img.shields.io/badge/Tests_v2.0-15%2F15_Passed-brightgreen.svg)](out/hzv_v20_universal_matrix.json)
-[![CI: Linux / macOS / Windows](https://img.shields.io/badge/CI-Linux_%7C_macOS_%7C_Windows-informational.svg)](.github/workflows/ci.yml)
+[![CI: Linux / macOS ARM64 / Windows](https://img.shields.io/badge/CI-Linux_%7C_macOS_ARM64_%7C_Windows-informational.svg)](.github/workflows/ci.yml)
 
 > **Co-Creator & Orchestrator:** **Miguel Elías Flores**  
 > **License:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
-> **Portability:** Windows (`.dll`), Linux (`libhzv_native.so`), macOS (`libhzv_native.dylib`) · CUDA `sm_75/86/89/90` + PTX JIT + bit-exact C11/AVX2 CPU (`max_abs_pixel_diff == 0`) · Pure NumPy Python (`0` PyTorch imports)
+> **Portability:** Standalone Pure C99 (`portable/` `libhz` + `hz` CLI, zero GPU/Python/FFmpeg/SIMD/thread deps) · Windows (`.dll`), Linux (`libhzv_native.so`), macOS ARM64 (`libhzv_native.dylib`) · CUDA `sm_75/86/89/90` + PTX JIT + bit-exact C11/AVX2 CPU (`max_abs_pixel_diff == 0`)
+
+## What's New in `v2.1.0` — `libhz` Portable Pure C99 (see [`RELEASE-NOTES-v2.1.0.md`](RELEASE-NOTES-v2.1.0.md) & [`portable/README-PORTABLE.md`](portable/README-PORTABLE.md))
+
+- **Zero-Dependency Pure C99 (`portable/`):** Compiles cleanly with `-std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -DHZ_NO_THREADS` (byte-by-byte LE I/O, software FP16/RNE rounding, built-in WAV/RF64 & Y4M I/O, unified `hz` CLI).
+- **Bit-Exact Verification Across Architectures:** Decodes the full 1,596-frame real video (`out/numb_tarot_vida_v12.hzv`) to exact `yuv_sha256 = a418f8eb...ad0d70` on `x86_64`, `i686` 32-bit, and `wasm32-wasi` (Node 24), plus `13/13` video vectors, `22/22` audio vectors (identical `HZAB` audio payloads + legacy `.hz2`), `48/48` `CRC-32` tamper flips rejected, and 0-warning cross-compilation for ARM64/ARMv7/RISC-V/PowerPC64/s390x big-endian (`portable/tests/PORTABLE-MATRIX.json`).
+- **Mobile & Web Ready:** Android NDK CMake + JNI wrapper (`portable/android/`), iOS toolchain guide (`portable/ios/`), and WebAssembly WASI build/runner (`portable/wasm/`).
 
 ## What's New in `v2.0.0` (see [`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md))
 

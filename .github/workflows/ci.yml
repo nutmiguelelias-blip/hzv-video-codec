@@ -1,4 +1,4 @@
-name: HZV Universal Codec CI (v2.0)
+name: HZV Universal Codec CI (v2.1)
 
 on:
   push:
@@ -63,7 +63,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path build | Out-Null
-          clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -shared `
+          clang -std=c11 -O3 -mavx2 -mfma -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS -shared `
             src/hzv_native.c `
             src/hzv_cpu_v20.c `
             src/hzv_bitpack_med.c `
@@ -77,6 +77,64 @@ jobs:
             -o build/hzv_native.dll
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Item build/hzv_native.dll | Select-Object Name, Length
+
+      - name: Build & Verify libhz Portable (Pure C99 + Golden Vectors)
+        shell: python
+        run: |
+          import glob, hashlib, json, os, pathlib, platform, re, subprocess, sys, tempfile
+          root = pathlib.Path('.').resolve()
+          pdir = root / 'portable'
+          bdir = pdir / 'build'
+          bdir.mkdir(parents=True, exist_ok=True)
+          srcs = [str(pdir / 'src' / 'hz_common.c'), str(pdir / 'cli' / 'hz_main.c')]
+          srcs += sorted(glob.glob(str(pdir / 'src' / 'hza_*.c')))
+          srcs += sorted(glob.glob(str(pdir / 'src' / 'hzv_*.c')))
+          is_win = platform.system() == 'Windows'
+          out_exe = bdir / ('hz.exe' if is_win else 'hz')
+          cmd = ['clang', '-std=c99', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror',
+                 '-ffp-contract=off', '-DHZ_NO_THREADS', '-DHZ_HAVE_HZA', '-DHZV_ENABLE_HZA', '-DHZ_HAVE_HZV',
+                 f'-I{pdir / "include"}']
+          if is_win:
+              cmd.append('-D_CRT_SECURE_NO_WARNINGS')
+          cmd += srcs
+          if not is_win:
+              cmd.append('-lm')
+          cmd += ['-o', str(out_exe)]
+          print('[BUILD libhz]', ' '.join(cmd))
+          subprocess.run(cmd, check=True)
+          subprocess.run([str(out_exe), 'version'], check=True)
+          subprocess.run([str(out_exe), 'selftest'], check=True)
+
+          # Verify ALL 13 golden video vectors SHA-256 (Mode L/V, odd 321x181, 10-bit HDR, 4:2:2, 4:4:4, v1.1/v1.2/v2.0)
+          vref = json.loads((pdir / 'tests' / 'video' / 'REFERENCE-VIDEO.json').read_text(encoding='utf-8'))
+          checked_v = 0
+          for item in vref['vectors']:
+              name = item['hzv_file']
+              exp = item['ref_yuv_sha256']
+              vp = pdir / 'tests' / 'video' / name
+              res = subprocess.run([str(out_exe), 'video', 'decode', str(vp), '-', '--sha256-only'],
+                                   capture_output=True, text=True, check=True)
+              m = re.search(r'([0-9a-f]{64})', res.stdout + res.stderr)
+              assert m, f'No SHA-256 in output for {name}: {res.stdout} {res.stderr}'
+              got = m.group(1)
+              assert got == exp, f'{name} SHA mismatch: {got} != {exp}'
+              checked_v += 1
+          print(f'[OK] libhz video golden vectors verified ({checked_v}/{len(vref["vectors"])}) on {platform.system()}/{platform.machine()}')
+
+          # Verify golden audio vectors (HZA2 7.1 PCM24, 5.1 Float32, Float32 edge cases, legacy HZ2)
+          with tempfile.TemporaryDirectory() as td:
+              tdir = pathlib.Path(td)
+              checked_a = 0
+              for stem in ('c71_pcm24_16k', 'c51_float32_44k', 'float32_edges_s2_48k', 'multiblk_s2_pcm16_48k'):
+                  hza = pdir / 'tests' / 'audio' / 'vectors' / f'{stem}.hza'
+                  wav = pdir / 'tests' / 'audio' / 'vectors' / f'{stem}.wav'
+                  out_wav = tdir / f'{stem}_dec.wav'
+                  subprocess.run([str(out_exe), 'audio', 'decode', str(hza), str(out_wav)], check=True)
+                  assert hashlib.sha256(out_wav.read_bytes()).hexdigest() == hashlib.sha256(wav.read_bytes()).hexdigest(), f'{stem} WAV mismatch'
+                  checked_a += 1
+              leg_hz2 = pdir / 'tests' / 'audio' / 'vectors' / 'legacy_hz2_stereo_44k.hz2'
+              subprocess.run([str(out_exe), 'audio', 'verify', str(leg_hz2)], check=True)
+              print(f'[OK] libhz audio golden vectors ({checked_a}/4 + legacy HZ2) verified on {platform.system()}/{platform.machine()}')
 
       - name: Verify Python syntax (compileall)
         run: python -B -m compileall -q src tests

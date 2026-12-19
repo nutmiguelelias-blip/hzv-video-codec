@@ -34,6 +34,7 @@ esac
 
 if [ "${UNAME_S}" = "Darwin" ]; then
     OUT_LIB="build/libhzv_native.dylib"
+    SIMD_FLAGS="${SIMD_FLAGS} -D_DARWIN_C_SOURCE"
     LINK_FLAGS="-dynamiclib -install_name @rpath/libhzv_native.dylib -lpthread -lm"
 else
     OUT_LIB="build/libhzv_native.so"

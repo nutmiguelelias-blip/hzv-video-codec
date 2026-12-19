@@ -207,6 +207,9 @@ static void autocorr_generico(const double *x, size_t n, int p, double *r)
 
 #if defined(__x86_64__) && !defined(HZ_SIN_AVX2)
 #include <immintrin.h>
+#if defined(_MSC_VER)
+#  include <intrin.h>
+#endif
 #define HZ_CON_AVX2 1
 
 /* Las mismas dos cuentas con instrucciones AVX2 y FMA: 4 decimales a la vez
@@ -282,11 +285,25 @@ static FuncAutocorr autocorr = autocorr_generico;
 void filtros_iniciar(void)
 {
 #ifdef HZ_CON_AVX2
+#  if defined(_MSC_VER)
+    int info1[4] = {0, 0, 0, 0};
+    int info7[4] = {0, 0, 0, 0};
+    __cpuid(info1, 1);
+    __cpuidex(info7, 7, 0);
+    int has_fma     = (info1[2] & (1 << 12)) != 0;
+    int has_osxsave = (info1[2] & (1 << 27)) != 0;
+    int has_avx2    = (info7[1] & (1 << 5))  != 0;
+    if (has_fma && has_osxsave && has_avx2 && ((_xgetbv(0) & 6u) == 6u)) {
+        nucleo = nucleo_avx2;
+        autocorr = autocorr_avx2;
+    }
+#  else
     __builtin_cpu_init();
     if (__builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma")) {
         nucleo = nucleo_avx2;
         autocorr = autocorr_avx2;
     }
+#  endif
 #endif
 }
 
