@@ -1,8 +1,17 @@
 # HZV Universal Codec (`v2.1.0` — `libhz` Pure C99 + `v2.0.0` Universal Engine)
 
+> **[MIT + NO CLAUDE · MITNC-1.0](LICENSE)** — Miguel Elías Flores
+>
+> Esta licencia cubre únicamente el código y los escritos originales de mi exclusiva titularidad, salvo materiales con licencia propia. Excluye a Anthropic y a las partes definidas en la sección 2, incluido el uso para entrenamiento, evaluación y extracción de datos. Pido que se respete la autoría y se conserven los avisos de atribución.
+>
+> Se mantienen los permisos anteriores y las condiciones de terceros. Quedan fuera los materiales institucionales, de clientes y confidenciales, los datos personales, los medios y los pesos de modelos. [Licencia y avisos anteriores](LICENSE-Apache-2.0-previous.txt). [Origen de MITNC](https://github.com/the-shop/mitnc).
+>
+> **English.** This grant covers only original code and writing solely owned by Miguel Elías Flores unless separately licensed. Section 2 excludes Anthropic and related parties as defined there. Previous grants and third-party rights remain intact.
+
+
 **Universal, patent-free Video + Audio Codec (`portable/` pure-C99 `libhz` + `hz` CLI for PC/ARM/Mobile/WASM + `HZA2` lossless `PCM16/24/32/Float32` `1..64ch` + 8/10-bit HDR & odd-resolution `2D-FWHT_256` video + multi-arch CUDA `sm_75/86/89/90` + bit-exact C11 CPU fallback + POSIX).**
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[Earlier releases · Apache-2.0](LICENSE-Apache-2.0-previous.txt)
 [![Release: v2.1.0](https://img.shields.io/badge/Release-v2.1.0-green.svg)](RELEASE-NOTES-v2.1.0.md)
 [![Pure C99 libhz: Portable](https://img.shields.io/badge/libhz-Pure_C99_%7C_x64%2Fx86%2FARM%2FWASM-blue.svg)](portable/README-PORTABLE.md)
 [![CUDA: 4 Arches (14/14, 0 spills)](https://img.shields.io/badge/CUDA-sm__75%2F86%2F89%2F90_%7C_14%2F14_0_spills-76b900.svg)](build/hzv_cuda_multiarch_compile.json)
@@ -10,7 +19,7 @@
 [![CI: Linux / macOS ARM64 / Windows](https://img.shields.io/badge/CI-Linux_%7C_macOS_ARM64_%7C_Windows-informational.svg)](.github/workflows/ci.yml)
 
 > **Co-Creator & Orchestrator:** **Miguel Elías Flores**  
-> **License:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
+> **Earlier releases:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
 > **Portability:** Standalone Pure C99 (`portable/` `libhz` + `hz` CLI, zero GPU/Python/FFmpeg/SIMD/thread deps) · Windows (`.dll`), Linux (`libhzv_native.so`), macOS ARM64 (`libhzv_native.dylib`) · CUDA `sm_75/86/89/90` + PTX JIT + bit-exact C11/AVX2 CPU (`max_abs_pixel_diff == 0`)
 
 ## What's New in `v2.1.0` — `libhz` Portable Pure C99 (see [`RELEASE-NOTES-v2.1.0.md`](RELEASE-NOTES-v2.1.0.md) & [`portable/README-PORTABLE.md`](portable/README-PORTABLE.md))
@@ -36,14 +45,14 @@
 
 **Patent-free GPU Video Codec (`2D-FWHT_256` + `16x16` ME + 4-Subband FP16 Deadzone + C11 `BinRC` on CUDA `sm_75`), Multithreaded Lossless Container (`Modo L + HZ2`), and Bounded Fiber Restoration for Social-Media Video.**
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[Earlier releases · Apache-2.0](LICENSE-Apache-2.0-previous.txt)
 [![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-green.svg)](pyproject.toml)
 [![CUDA: sm_75 (11/11, 0 spills)](https://img.shields.io/badge/CUDA-sm__75_%7C_11%2F11_0_spills-76b900.svg)](build/hzv_sm75_compile.json)
 [![Verification: 5/5 Passed](https://img.shields.io/badge/Tests-5%2F5_Passed-brightgreen.svg)](out/hzv_verification_report_v12.json)
 [![Avalancha: P1 & P4 Pass](https://img.shields.io/badge/Avalancha-P1%20%26%20P4%20Pass%20(P2%2FP3%20Honest%20Fail)-orange.svg)](docs/VEREDICTO-AVALANCHA-HZV-V12.md)
 
 > **Co-Creator & Orchestrator:** **Miguel Elías Flores**  
-> **License:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
+> **Earlier releases:** Apache License 2.0 (`Copyright 2026 Miguel Elías Flores`)  
 > **Reference Platform:** Windows 10/11 · `NVIDIA GeForce GTX 1650` (Turing `sm_75`, 4 GB VRAM, 50 W) · C11 AVX2 + FMA (`Clang`) · Pure NumPy Python (`0` PyTorch imports)
 
 Every metric in this README carries an epistemic tag following Pathfinder rigor:
