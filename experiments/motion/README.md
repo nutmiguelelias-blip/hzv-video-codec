@@ -84,15 +84,15 @@ de luminancia frente a `v20`. Se mide la diferencia sobre los archivos finales.
 En cada plano por separado, para cada bloque de 16 × 16, el codificador prueba
 vectores $m=(m_x,m_y)$ con componentes enteras de −32 a 30. El desplazamiento
 es $m/2$ en muestras del propio plano. Para cada eje se escribe
-$m_i=2a_i+f_i$, con $a_i=\\lfloor m_i/2\\rfloor$ y $f_i\\in\\{0,1\\}$.
+$m_i=2a_i+f_i$, con $a_i=\lfloor m_i/2\rfloor$ y $f_i\in\{0,1\}$.
 Para $w_0(f)=2-f$ y $w_1(f)=f$, la predicción a partir de la última
 reconstrucción $R$ es
 
 $$
-P_m(x,y)=\\left\\lfloor
-\\frac{2+\\sum_{i=0}^{1}\\sum_{j=0}^{1} w_i(f_x)w_j(f_y)
+P_m(x,y)=\left\lfloor
+\frac{2+\sum_{i=0}^{1}\sum_{j=0}^{1} w_i(f_x)w_j(f_y)
 R(x+a_x+i,y+a_y+j)}{4}
-\\right\\rfloor.
+\right\rfloor.
 $$
 
 Cada coordenada de lectura se limita al borde de su plano. La suma se redondea
@@ -103,8 +103,8 @@ decodificador usan esta misma reconstrucción, incluido el redondeo.
 La búsqueda minimiza entre los candidatos visitados
 
 $$
-J_B(m) = \\sum_{p\\in B} (X(p)-P_m(p))^2 +
-\\lambda_{mv}\\,\\widehat L(m\\mid m_{prev}).
+J_B(m) = \sum_{p\in B} (X(p)-P_m(p))^2 +
+\lambda_{mv}\,\widehat L(m\mid m_{prev}).
 $$
 
 Se conserva la búsqueda entera gruesa y su refinamiento local. El coste
@@ -136,6 +136,10 @@ Las pruebas incluyen desplazamientos conocidos, signos negativos, diagonales,
 bordes, límites, reconstrucción sin deriva, rechazo con CRC válidos pero modo o
 formato incoherentes, tuberías, dimensiones impares y acceso por índice con
 la bandera VFR sobre una entrada de cadencia constante.
+Al repetir las 48 configuraciones de referencia con el ejecutable anterior
+([0b2d010](https://github.com/nutmiguelelias-blip/hzv-video-codec/commit/0b2d010844b777a64f0f765c107f01dc0d3de613))
+en modo predeterminado, coincidieron las 48 huellas de los archivos HZV y
+las 48 de los Y4M reconstruidos con las de `v20` de esta rama.
 
 ## Protocolo reproducible
 
@@ -147,7 +151,7 @@ vídeos se guardan fuera del repositorio. El directorio de la corrida debe ser n
 python -m pip install -r experiments/requirements.txt matplotlib==3.10.8
 python -B portable/tests/run_host_tests.py --cc gcc --build-dir build-motion-host
 python -B experiments/motion/corpus.py --out ../hzv-motion-data
-python -B experiments/motion/benchmark.py --manifest ../hzv-motion-data/manifest.json \\
+python -B experiments/motion/benchmark.py --manifest ../hzv-motion-data/manifest.json \
   --out ../hzv-motion-run --x264 --repeats 3
 python -B experiments/motion/report.py ../hzv-motion-run ../hzv-motion-report --plot
 ```
@@ -177,9 +181,9 @@ python -B experiments/motion/report.py ../hzv-motion-run ../hzv-motion-report --
   No se extrapolan curvas ni se eliminan puntos para imponer monotonía.
 
 $$
-\\mathrm{BD} = 100 \\left[\\exp\\left(
-\\frac{1}{h-l}\\int_l^h (\\ln B_{candidato}(s)-\\ln B_{base}(s))\\,ds
-\\right)-1\\right].
+\mathrm{BD} = 100 \left[\exp\left(
+\frac{1}{h-l}\int_l^h (\ln B_{candidato}(s)-\ln B_{base}(s))\,ds
+\right)-1\right].
 $$
 
 La media aritmética concede el mismo peso a cada escena. El signo negativo
