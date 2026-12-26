@@ -1,5 +1,12 @@
 # HZV Universal Codec (`v2.1.0` — `libhz` Pure C99 + `v2.0.0` Universal Engine)
 
+**Reproducible VIDA evaluation:** [Forge + Carta integration and commands](experiments/README.md),
+[measured results, including regressions](docs/research/results/RESULTADOS.md),
+and [bibliographic research](docs/research/HZV-LEGO-RESEARCH.md).
+Encoder experiments are opt-in; the existing bitstream and default coding
+decisions are preserved. Portable GCC/CI checks and Y4M frame-rate inheritance
+are corrected independently of those flags.
+
 > **[MIT + NO CLAUDE · MITNC-1.0](LICENSE)** — Miguel Elías Flores
 >
 > Esta licencia cubre únicamente el código y los escritos originales de mi exclusiva titularidad, salvo materiales con licencia propia. Excluye a Anthropic y a las partes definidas en la sección 2, incluido el uso para entrenamiento, evaluación y extracción de datos. Pido que se respete la autoría y se conserven los avisos de atribución.

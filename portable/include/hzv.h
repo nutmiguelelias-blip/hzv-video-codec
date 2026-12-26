@@ -216,8 +216,8 @@ typedef struct {
     uint8_t  pix_fmt_id;   /* HZV_PIX_YUV420P..HZV_PIX_YUV420P10LE */
     uint32_t width;
     uint32_t height;
-    uint32_t fps_num;
-    uint32_t fps_den;
+    uint32_t fps_num;      /* 0 (default): inherit Y4M rate; raw encoder uses 30 */
+    uint32_t fps_den;      /* default 1; inherited with fps_num for Y4M */
     uint32_t gop_size;     /* 0 -> default (150 for Mode V, 30 for Mode L) */
     uint32_t sub_gop;      /* 0 -> default (15, Mode L internal sub-GOP) */
     uint32_t vida_quality; /* 10..100, 0 -> default (80) */

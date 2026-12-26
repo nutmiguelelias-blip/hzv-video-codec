@@ -1,0 +1,827 @@
+{
+  "protocol": "hzv-vida-lego-1",
+  "scope": "procedural grayscale SDR; not natural video",
+  "split_seeds": {
+    "dev": 290173,
+    "exam": 831527
+  },
+  "clips": [
+    {
+      "id": "dev_static",
+      "split": "dev",
+      "family": "static",
+      "input": "/workspace/hzv-experiment-v1/corpus/dev_static/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/dev_static/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "dev_static",
+        "split": "dev",
+        "family": "static",
+        "seed": 290173,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/static/290173/scene0"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "942424c1c1fd303ee3ae18040b59d7819b472c25d4784236643394e6ae8647c0"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/dev_static/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "942424c1c1fd303ee3ae18040b59d7819b472c25d4784236643394e6ae8647c0"
+    },
+    {
+      "id": "dev_motion",
+      "split": "dev",
+      "family": "motion",
+      "input": "/workspace/hzv-experiment-v1/corpus/dev_motion/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/dev_motion/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "dev_motion",
+        "split": "dev",
+        "family": "motion",
+        "seed": 291182,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 36,
+                "top": 36,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 39,
+                "top": 38,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 42,
+                "top": 40,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 45,
+                "top": 42,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 44,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 51,
+                "top": 46,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 54,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 57,
+                "top": 50,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/motion/291182/scene0"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "6899a7f4c7016293ae2cab01d987bc1a0e227e62ed737e9ed97a76d298e847fb"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/dev_motion/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "6899a7f4c7016293ae2cab01d987bc1a0e227e62ed737e9ed97a76d298e847fb"
+    },
+    {
+      "id": "dev_cuts",
+      "split": "dev",
+      "family": "cuts",
+      "input": "/workspace/hzv-experiment-v1/corpus/dev_cuts/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/dev_cuts/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "dev_cuts",
+        "split": "dev",
+        "family": "cuts",
+        "seed": 292191,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene1"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene1"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene1"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/dev/cuts/292191/scene1"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "6db6b73d1d5ab8e239869f05765893965aa0422c0e82db4e7a269e94e5c1ba3b"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/dev_cuts/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "6db6b73d1d5ab8e239869f05765893965aa0422c0e82db4e7a269e94e5c1ba3b"
+    },
+    {
+      "id": "exam_static",
+      "split": "exam",
+      "family": "static",
+      "input": "/workspace/hzv-experiment-v1/corpus/exam_static/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/exam_static/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "exam_static",
+        "split": "exam",
+        "family": "static",
+        "seed": 831527,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "2e9bc08ebd96d6ae4aef203f451b9771bdef7e3a2e35e6496c2571d4caa72c65"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/exam_static/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "2e9bc08ebd96d6ae4aef203f451b9771bdef7e3a2e35e6496c2571d4caa72c65"
+    },
+    {
+      "id": "exam_motion",
+      "split": "exam",
+      "family": "motion",
+      "input": "/workspace/hzv-experiment-v1/corpus/exam_motion/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/exam_motion/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "exam_motion",
+        "split": "exam",
+        "family": "motion",
+        "seed": 832536,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 36,
+                "top": 36,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 39,
+                "top": 38,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 42,
+                "top": 40,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 45,
+                "top": 42,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 44,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 51,
+                "top": 46,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 54,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 57,
+                "top": 50,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "72fbd04325347d51c784d536b1504f7f8faec6182be3961426e512dbb886902f"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/exam_motion/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "72fbd04325347d51c784d536b1504f7f8faec6182be3961426e512dbb886902f"
+    },
+    {
+      "id": "exam_cuts",
+      "split": "exam",
+      "family": "cuts",
+      "input": "/workspace/hzv-experiment-v1/corpus/exam_cuts/input.y4m",
+      "y4m": "/workspace/hzv-experiment-v1/corpus/exam_cuts/input.y4m",
+      "metadata": {
+        "protocol": "hzv-vida-lego-1",
+        "id": "exam_cuts",
+        "split": "exam",
+        "family": "cuts",
+        "seed": 833545,
+        "width": 256,
+        "height": 256,
+        "frame_count": 8,
+        "fps": 24,
+        "bit_depth": 8,
+        "chroma": "420",
+        "color_range": "full",
+        "content": "grayscale procedural; neutral U and V",
+        "carta_scope": "known-position patches, modified targets; no page registration",
+        "frames": [
+          {
+            "index": 0,
+            "pts_us": 0,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "pts_us": 41667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "pts_us": 83333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "pts_us": 125000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "pts_us": 166667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "pts_us": 208333,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "pts_us": 250000,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "pts_us": 291667,
+            "patches": [
+              {
+                "left": 48,
+                "top": 48,
+                "side": 160,
+                "n": 40,
+                "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+              }
+            ]
+          }
+        ],
+        "input_sha256": "0266fec396c0789b05d879fa70db9b4d64fd21a074102741ff8d341b9af58cd5"
+      },
+      "metadata_path": "/workspace/hzv-experiment-v1/corpus/exam_cuts/metadata.json",
+      "width": 256,
+      "height": 256,
+      "frames": 8,
+      "fps": 24,
+      "sha256": "0266fec396c0789b05d879fa70db9b4d64fd21a074102741ff8d341b9af58cd5"
+    }
+  ],
+  "vendor_manifest_sha256": "93ef886e38a87db248427bd5a2ea939c4ec395580e2d12b7d2809b96cde7f8b1"
+}

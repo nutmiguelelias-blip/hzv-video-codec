@@ -8,7 +8,9 @@
  * Part of libhz (Co-Creator & Orchestrator: Miguel Elias Flores).
  * License: Apache-2.0.
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hza.h"
 
@@ -950,7 +952,11 @@ static int reader_load_seek_from_offset(hza_reader_t *r)
         return HZ_ERR_FORMAT;
     }
     n_ent = hz_rd_u32le(hdr + 4u);
-    if (n_ent > HZA_MAX_SEEK_ENTRIES || (size_t)n_ent > (SIZE_MAX / HZA_SEEK_ENTRY_BYTES)) {
+    if (n_ent > HZA_MAX_SEEK_ENTRIES
+#if SIZE_MAX <= UINT32_MAX
+        || (uint64_t)n_ent > (uint64_t)(SIZE_MAX / HZA_SEEK_ENTRY_BYTES)
+#endif
+    ) {
         (void)r->io.seek(r->io.ctx, saved_pos);
         return HZ_ERR_FORMAT;
     }
@@ -1518,7 +1524,11 @@ int hza_reader_read_block(
             int rc = hza_read_exact(&r->io, cnt_b, 4u);
             if (rc != HZ_OK) return rc;
             n_ent = hz_rd_u32le(cnt_b);
-            if (n_ent > HZA_MAX_SEEK_ENTRIES || (size_t)n_ent > (SIZE_MAX / HZA_SEEK_ENTRY_BYTES)) {
+            if (n_ent > HZA_MAX_SEEK_ENTRIES
+#if SIZE_MAX <= UINT32_MAX
+                || (uint64_t)n_ent > (uint64_t)(SIZE_MAX / HZA_SEEK_ENTRY_BYTES)
+#endif
+            ) {
                 return HZ_ERR_FORMAT;
             }
             body_len = (size_t)n_ent * HZA_SEEK_ENTRY_BYTES;

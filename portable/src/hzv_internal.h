@@ -12,6 +12,18 @@
 #include "hz_portable.h"
 #include "hzv.h"
 
+/* Encoder-only experiments. The default path preserves reference bitstreams.
+ * Set individual flags to 1 through CPPFLAGS; decoder syntax is unchanged. */
+#ifndef HZ_EXPERIMENT_RD_CONTEXT
+#define HZ_EXPERIMENT_RD_CONTEXT 0
+#endif
+#ifndef HZ_EXPERIMENT_RICE_COST
+#define HZ_EXPERIMENT_RICE_COST 0
+#endif
+#ifndef HZ_EXPERIMENT_COPY_ELISION
+#define HZ_EXPERIMENT_COPY_ELISION 0
+#endif
+
 /* ============================================================================
  * Geometry & padding helpers (hzv_model.c)
  * ============================================================================ */

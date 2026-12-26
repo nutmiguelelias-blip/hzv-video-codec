@@ -7,7 +7,9 @@
  * Part of libhz (Co-Creator & Orchestrator: Miguel Elias Flores).
  * License: Apache-2.0.
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hza.h"
 
