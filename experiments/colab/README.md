@@ -47,6 +47,11 @@ imprimió el lanzador. Para quitar la vinculación de esa CLI, usa
 
 ## Desde el navegador
 
+En el teléfono, [HZV_Movil.ipynb](HZV_Movil.ipynb) reúne el diagnóstico y la
+prueba en un solo botón ▶. Muestra el modelo asignado antes de compilar. Si no
+hay A100 o H100, explica cómo revisar el acelerador. El JSON también aparece
+en un desplegable del cuaderno por si el navegador impide la descarga.
+
 Abre [HZV_GPU.ipynb](HZV_GPU.ipynb) en Google Colab, elige el acelerador en
 **Entorno de ejecución → Cambiar tipo de entorno de ejecución** y ejecuta
 todas las celdas. El cuaderno usa la sesión web de Google y ofrece una descarga
