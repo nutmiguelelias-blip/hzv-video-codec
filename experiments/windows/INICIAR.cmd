@@ -15,8 +15,8 @@ if not exist "herramientas\google-colab-mcp\uv.lock" goto incomplete
 if not exist "HZV\CONTINUAR.md" goto incomplete
 if not defined LOCALAPPDATA goto failed
 echo  [1/3] Verificando la herramienta de instalacion...
-powershell.exe -NoLogo -NoProfile -NonInteractive -Command "if ((Get-FileHash -LiteralPath '.\herramientas\uv.exe' -Algorithm SHA256).Hash -ne '6f6a56ca3972fb9cee588969bb47ae8578c8a19e484eb3cb6bea3aeaca8f4646') { exit 1 }"
-if errorlevel 1 goto incomplete
+powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $file=[IO.File]::OpenRead('herramientas\uv.exe'); $sha=[Security.Cryptography.SHA256]::Create(); try { $actual=[BitConverter]::ToString($sha.ComputeHash($file)).Replace('-',''); if ($actual -ne '6f6a56ca3972fb9cee588969bb47ae8578c8a19e484eb3cb6bea3aeaca8f4646') {exit 1} } finally { $sha.Dispose(); $file.Dispose() }"
+if errorlevel 1 goto checksum
 set "UV_PROJECT_ENVIRONMENT=%LOCALAPPDATA%\HZV-Colab\google-b9ab3899\env"
 set "UV_PYTHON_INSTALL_DIR=%LOCALAPPDATA%\HZV-Colab\python"
 set "UV_CACHE_DIR=%LOCALAPPDATA%\HZV-Colab\cache"
@@ -30,6 +30,9 @@ set "HZV_STATUS=0"
 goto done
 :incomplete
 echo  No se encontro el paquete verificado. Usa Extraer todo antes de abrir INICIAR.cmd.
+goto done
+:checksum
+echo  Windows no pudo comprobar la integridad de uv.exe. No se ejecuto el instalador.
 goto done
 :failed
 echo  No se completo el inicio. Conserva el mensaje anterior para diagnosticarlo.
