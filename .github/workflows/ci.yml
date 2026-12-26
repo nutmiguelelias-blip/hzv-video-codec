@@ -9,6 +9,37 @@ on:
   workflow_dispatch:
 
 jobs:
+  windows-colab-local:
+    name: Windows x64 · Colab MCP local startup
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and extract the Windows archive
+        shell: pwsh
+        run: |
+          python experiments/windows/package.py "$env:RUNNER_TEMP\hzv-out"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath "$env:RUNNER_TEMP\hzv-out\HZV-Windows.zip" -DestinationPath "$env:RUNNER_TEMP\Prueba HZV"
+      - name: Verify the real Google server without opening a browser or creating a VM
+        shell: pwsh
+        run: |
+          Set-Location "$env:RUNNER_TEMP\Prueba HZV\HZV-Windows"
+          & .\INICIAR.cmd --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath '.\HZV\.codex\config.toml')) { throw 'Missing project configuration' }
+          & .\INICIAR.cmd --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HZV-Windows
+          path: ${{ runner.temp }}/hzv-out/HZV-Windows.zip
+          if-no-files-found: error
+          compression-level: 0
+
   vida-experiment-controls:
     name: VIDA evaluator and encoder ablation controls
     runs-on: ubuntu-latest
