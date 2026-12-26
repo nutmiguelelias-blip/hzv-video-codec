@@ -1,5 +1,58 @@
 # HZV en Google Colab
 
+**En iPhone** abre [HZV_Movil.ipynb](HZV_Movil.ipynb) en Colab con Safari y
+pulsa ▶ junto a **1 · Comprobar y ejecutar HZV**. La conexión de Colab
+indica que hay una máquina asignada. Para verificar la prueba busca **✓ CUDA
+verificada** o **HZV · FALLO** en la salida de esa celda.
+
+## Diagnóstico después de «GPU asignada»
+
+Los dos cuadernos incorporan las fuentes de HZV. Tras abrirlos, el motor puede
+compilarse sin conexión a GitHub, sin Git, sin montar Drive y sin iniciar una
+sesión de la CLI. Se necesita mantener la conexión del navegador con Colab.
+El cuaderno no intenta reconectar sesiones, solicitar una segunda máquina ni
+sustituir CUDA por CPU de forma automática.
+
+| Última etapa | Qué indica |
+|---|---|
+| No aparece «HZV iniciado» | El código aún no ha empezado en la máquina. Comprueba que la celda esté en ejecución. |
+| GPU | Consulta de NVIDIA, modelo, memoria o arquitectura. Una consulta vacía o agotada se repite una vez. |
+| DRIVER | El controlador debe permitir inicializar CUDA y acceder al dispositivo 0 desde el proceso del códec. |
+| SOURCE | Se comprueba la huella del código de la revisión fijada antes de escribir las fuentes. |
+| C11 / NVCC | Compilación local del motor de CPU o de los 14 kernels. |
+| ENC / DEC | Codificación o lectura. El código de etapa identifica profundidad, codificador y, si aplica, decodificador. |
+| VERIFY | Comprobación del informe, tiempos de GPU, reconstrucciones y CRC. |
+
+Cada intento crea su propio archivo de progreso y limpia el resultado anterior
+en memoria. Una interrupción puede dejar un JSON con estado `running` y el último
+paso iniciado. Solo `cuda_verified` identifica un recorrido completo de GPU.
+El archivo se guarda en **Archivos** de la máquina de Colab, no en Drive ni
+en el teléfono. Destruir la máquina elimina esos archivos.
+
+Usa la celda **2 · Informe del último intento** cuando quieras ver **Texto**
+o solicitar **Descargar** sin codificar otra vez. Si la descarga falla, el
+texto sigue disponible y puedes guardar el cuaderno con las salidas en Drive.
+Una solicitud de descarga del navegador no confirma que el teléfono lo guardó [6].
+
+## Procedencia y reproducción
+
+Las celdas incluyen el lanzador legible y un paquete de 26 archivos de texto
+UTF-8 (código y avisos de licencia) de la revisión [5], comprimido con zlib y
+codificado en Base64. La huella SHA-256 del JSON descomprimido se comprueba
+antes de compilar. Los cuadernos no incluyen binarios, credenciales ni salidas
+de pruebas anteriores.
+
+Para regenerar los cuadernos en la raíz del repositorio con la versión indicada
+de las fuentes, instala `nbformat>=5.10,<6` y NumPy. Edita los archivos Python y
+regenera los cuadernos con estos comandos.
+
+```sh
+python experiments/colab/make_notebooks.py
+python -m unittest experiments.colab.test_hzv_colab experiments.colab.test_device experiments.colab.test_notebooks
+```
+
+## CLI de Google Colab
+
 El [lanzador](hzv_colab.py) utiliza la CLI oficial de Google Colab 0.8.1. La
 cuenta se autoriza en el equipo donde lo ejecutas. Quien abra el repositorio
 solo obtiene el código de la prueba. Cada usuario autoriza su propia cuenta.
@@ -19,13 +72,6 @@ Elige la cuenta con acceso a Colab. Introduce el código que muestre Google
 únicamente en el indicador de la CLI de esa misma terminal. No lo envíes por
 chat. La consulta `colab usage` verifica el acceso sin iniciar una GPU.
 La CLI usa el llavero del sistema para recordar la sesión cuando está disponible.
-
-Para ejecutar la revisión verificada sin clonar el repositorio, también puedes
-usar el enlace fijado por commit.
-
-```sh
-uv run --script https://raw.githubusercontent.com/nutmiguelelias-blip/hzv-video-codec/5881cec84a7d703cca84d62bccc5b98d80def9ec/experiments/colab/hzv_colab.py
-```
 
 ## Probar una GPU
 
@@ -47,15 +93,10 @@ imprimió el lanzador. Para quitar la vinculación de esa CLI, usa
 
 ## Desde el navegador
 
-En el teléfono, [HZV_Movil.ipynb](HZV_Movil.ipynb) reúne el diagnóstico y la
-prueba en un solo botón ▶. Muestra el modelo asignado antes de compilar. Si no
-hay A100 o H100, explica cómo revisar el acelerador. El JSON también aparece
-en un desplegable del cuaderno por si el navegador impide la descarga.
-
 Abre [HZV_GPU.ipynb](HZV_GPU.ipynb) en Google Colab, elige el acelerador en
 **Entorno de ejecución → Cambiar tipo de entorno de ejecución** y ejecuta
-todas las celdas. El cuaderno usa la sesión web de Google y ofrece una descarga
-JSON sin montar Drive. Desconecta la máquina al terminar. Esta ruta y la
+todas las celdas. Esta versión también admite **Solo CPU**. Desconecta la
+máquina una vez que conserves el informe. Esta ruta y la
 autorización de la CLI son independientes.
 
 ## Qué comprueba
@@ -84,3 +125,4 @@ autorización de la CLI son independientes.
 3. Google Research. [Preguntas frecuentes de Colab y límites de recursos](https://research.google.com/colaboratory/faq.html).
 4. NVIDIA. [CUDA GPU Compute Capability](https://developer.nvidia.com/cuda/gpus) y [CUDA Compiler Driver NVCC](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html).
 5. Flores, M. E. [Motor de HZV, revisión af5c46e](https://github.com/nutmiguelelias-blip/hzv-video-codec/tree/af5c46eed9234651487a1a19f4401eb9311ce81e). Véase también la [bibliografía del banco VIDA](../../docs/research/references.bib).
+6. Google Colab. [Implementación de files.download, revisión b82964b](https://github.com/googlecolab/colabtools/blob/b82964b68358d9e6304689cc3db59b5e035a88ad/google/colab/files.py#L219-L304).
