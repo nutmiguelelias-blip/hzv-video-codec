@@ -8,7 +8,7 @@
  *   hz audio decode <in.hza|in.hz2|-> <out.wav|-> [--raw] [--ss S] [--duration D]
  *   hz audio verify <in.hza|in.hz2|->
  *   hz audio info   <in.hza|in.hz2|->
- *   hz video encode <in.y4m|-> <out.hzv|-> [--mode l20|v20|l11|v12] [--quality Q]
+ *   hz video encode <in.y4m|-> <out.hzv|-> [--mode l20|v20|l11|v12|vhalf] [--quality Q]
  *                   [--gop N] [--sub-gop N] [--vfr] [--threads N]
  *   hz video decode <in.hzv|-> <out.y4m|-> [--ss S] [--duration D] [--sha256-only]
  *   hz video verify <in.hzv>
@@ -96,7 +96,8 @@ static void print_usage(FILE *out)
         "  hz audio decode <input.hza|input.hz2|-> <output.wav|-> [--raw] [--ss S] [--duration D]\n"
         "  hz audio verify <input.hza|input.hz2|->\n"
         "  hz audio info   <input.hza|input.hz2|->\n"
-        "  hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]\n"
+        "  hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12|vhalf] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]\n"
+        "      vhalf: experimental 8-bit 4:2:0 only, requires the HZVH decoder.\n"
         "  hz video decode <input.hzv|-> <output.y4m|-> [--ss S] [--duration D] [--sha256-only]\n"
         "  hz video verify <input.hzv>\n"
         "  hz video info   <input.hzv>\n"
@@ -580,7 +581,7 @@ static int cmd_video(int argc, char **argv)
         int i;
 
         if (argc < 3) {
-            fprintf(stderr, "usage: hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]\n");
+            fprintf(stderr, "usage: hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12|vhalf] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]\n");
             return 2;
         }
         in_path = argv[1];
@@ -591,10 +592,11 @@ static int cmd_video(int argc, char **argv)
                 const char *m = argv[++i];
                 if (strcmp(m, "l20") == 0) params.mode = HZV_MODE_L20;
                 else if (strcmp(m, "v20") == 0) params.mode = HZV_MODE_V20;
+                else if (strcmp(m, "vhalf") == 0) params.mode = HZV_MODE_VHALF;
                 else if (strcmp(m, "l11") == 0) params.mode = HZV_MODE_L11;
                 else if (strcmp(m, "v12") == 0) params.mode = HZV_MODE_V12;
                 else {
-                    fprintf(stderr, "error: unknown mode '%s' (expected l20|v20|l11|v12)\n", m);
+                    fprintf(stderr, "error: unknown mode '%s' (expected l20|v20|l11|v12|vhalf)\n", m);
                     return 2;
                 }
             } else if (strcmp(argv[i], "--quality") == 0 && i + 1 < argc) {

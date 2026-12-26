@@ -81,12 +81,18 @@ hz audio encode <input.wav|-> <output.hza|-> [--block-frames N] [--tags JSON]
 hz audio decode <input.hza|input.hz2|-> <output.wav|-> [--raw] [--ss S] [--duration D]
 hz audio verify <input.hza|input.hz2|->
 hz audio info   <input.hza|input.hz2|->
-hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]
+hz video encode <input.y4m|-> <output.hzv|-> [--mode l20|v20|l11|v12|vhalf] [--quality Q] [--gop N] [--sub-gop N] [--vfr] [--threads N]
 hz video decode <input.hzv|-> <output.y4m|-> [--ss S] [--duration D] [--sha256-only]
 hz video verify <input.hzv>
 hz video info   <input.hzv>
 hz video extract-audio <input.hzv> <output.wav> [--track N]
 ```
+
+### Movimiento de medio píxel
+
+`--mode vhalf` activa el perfil experimental HZVH en la biblioteca C99 para
+YUV 4:2:0 de 8 bits. Requiere un decodificador compatible con el modo 128.
+El perfil predeterminado sigue siendo `v20`. Ver [diseño y mediciones](../experiments/motion/README.md).
 
 ## Matriz verificada (`portable/tests/PORTABLE-MATRIX.json`)
 

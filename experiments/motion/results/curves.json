@@ -1,0 +1,170 @@
+[
+  {
+    "clip": "blue_sky",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -32.653721077980094,
+    "psnr_interval": [
+      24.39514560604738,
+      34.38714205248179
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -32.40741241567694,
+    "mean_ssim_y_delta_same_psnr": 0.004989208938270262
+  },
+  {
+    "clip": "blue_sky",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -69.06393794745631,
+    "psnr_interval": [
+      24.14384143484346,
+      34.38714205248179
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -68.98508004448225,
+    "mean_ssim_y_delta_same_psnr": 0.026990688757686843
+  },
+  {
+    "clip": "pedestrian_area",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -35.327686568741626,
+    "psnr_interval": [
+      26.47396589136566,
+      33.62627252576124
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -35.20225844427522,
+    "mean_ssim_y_delta_same_psnr": 0.021962173663751194
+  },
+  {
+    "clip": "pedestrian_area",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -56.28620868274701,
+    "psnr_interval": [
+      25.51408061229829,
+      33.62627252576124
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -56.37662142868647,
+    "mean_ssim_y_delta_same_psnr": 0.04026692394205367
+  },
+  {
+    "clip": "rush_hour",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -31.485526892362824,
+    "psnr_interval": [
+      26.81744131900025,
+      34.032500422949894
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -31.375523230291762,
+    "mean_ssim_y_delta_same_psnr": 0.01011970565582554
+  },
+  {
+    "clip": "rush_hour",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -54.91607521828526,
+    "psnr_interval": [
+      25.982190792178667,
+      34.032500422949894
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -54.755686643836576,
+    "mean_ssim_y_delta_same_psnr": 0.02353566253490702
+  },
+  {
+    "clip": "station2",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -19.887539345626774,
+    "psnr_interval": [
+      27.787763685588423,
+      33.22248318704724
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -19.852009228495703,
+    "mean_ssim_y_delta_same_psnr": -0.011403420780233264
+  },
+  {
+    "clip": "station2",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -44.56277737980667,
+    "psnr_interval": [
+      27.727049789445168,
+      33.22248318704724
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -44.49726270966016,
+    "mean_ssim_y_delta_same_psnr": -0.0008724793702048483
+  },
+  {
+    "clip": "sunflower",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -29.765876311886714,
+    "psnr_interval": [
+      26.52611429179053,
+      33.642861857314884
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -29.713030045567525,
+    "mean_ssim_y_delta_same_psnr": -0.002448375621203369
+  },
+  {
+    "clip": "sunflower",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -58.78598999271526,
+    "psnr_interval": [
+      26.034676090289487,
+      33.642861857314884
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -58.67193248283663,
+    "mean_ssim_y_delta_same_psnr": 0.019985548379231388
+  },
+  {
+    "clip": "tractor",
+    "reference": "v20",
+    "mode": "vhalf",
+    "status": "ok",
+    "percent": -40.372625312031616,
+    "psnr_interval": [
+      24.078622648919136,
+      32.28077517776223
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -40.151406149817106,
+    "mean_ssim_y_delta_same_psnr": -0.011651658806479448
+  },
+  {
+    "clip": "tractor",
+    "reference": "v20",
+    "mode": "x264",
+    "status": "ok",
+    "percent": -60.66130073707205,
+    "psnr_interval": [
+      23.562551239979683,
+      32.28077517776223
+    ],
+    "interpolation": "PCHIP log(bytes), no extrapolation",
+    "linear_percent": -60.83641087560808,
+    "mean_ssim_y_delta_same_psnr": 0.002017958684838339
+  }
+]

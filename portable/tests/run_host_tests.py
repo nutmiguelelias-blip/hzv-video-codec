@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
+import sys
 
 
 PORTABLE = Path(__file__).resolve().parents[1]
@@ -49,6 +50,10 @@ def main() -> None:
     for name in ("vec_l20_8bit_420.hzv", "vec_v20_8bit_multicut.hzv"):
         run([executables["video"], "bitflips", f"tests/video/{name}"])
         run([executables["video"], "fuzz", f"tests/video/{name}"])
+    run([args.cc, *flags, "-Iinclude", "-Isrc", "tests/video/test_half_pixel.c",
+         str(build / "libhz.a"), "-lm", "-o", str(build / "test_half_pixel")])
+    run([str(build / "test_half_pixel")])
+    run([sys.executable, "-B", "tests/video/test_half_profile.py", str(build / "hz")])
     print(f"PASS: {args.cc}, all audio and {len(vectors['vectors'])} video reference vectors")
 
 

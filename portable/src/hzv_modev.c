@@ -314,6 +314,83 @@ static int quant_rd9_mag(
  * 3. Mode V12/V20 8-bit ME, Encode, Decode
  * ============================================================================ */
 
+/* Experimental half-pixel profile. Coordinates are in half-pixels of
+ * the current plane, with legal components [-32,30] ([-16,+15] pixels).
+ * Floor division is explicit: C integer division would truncate negatives.
+ * Bilinear interpolation rounds once to nearest integer, with ties upward.
+ * Each source tap is independently edge-replicated before interpolation. */
+static int32_t half_floor_i32(int32_t value)
+{
+    return value >= 0 ? value / 2 : -((-value + 1) / 2);
+}
+
+static uint8_t half_bilinear_u8(uint32_t a, uint32_t b, uint32_t c, uint32_t d,
+                                uint32_t fx, uint32_t fy)
+{
+    return (uint8_t)((a * (2u - fx) * (2u - fy) + b * fx * (2u - fy) +
+                      c * (2u - fx) * fy + d * fx * fy + 2u) >> 2);
+}
+
+static uint8_t mv_predict_u8(const uint8_t *ref, uint32_t W, uint32_t H,
+                            int32_t x, int32_t y, int32_t dx, int32_t dy,
+                            int half_pixel)
+{
+    int32_t x0, y0, x1, y1;
+    uint32_t fx, fy;
+    if (!half_pixel) {
+        x0 = hz_clamp_i32(x + dx, 0, (int32_t)W - 1);
+        y0 = hz_clamp_i32(y + dy, 0, (int32_t)H - 1);
+        return ref[(size_t)y0 * (size_t)W + (size_t)x0];
+    }
+    x0 = half_floor_i32(dx);
+    y0 = half_floor_i32(dy);
+    fx = (uint32_t)(dx - 2 * x0);
+    fy = (uint32_t)(dy - 2 * y0);
+    x0 += x;
+    y0 += y;
+    x1 = hz_clamp_i32(x0 + 1, 0, (int32_t)W - 1);
+    y1 = hz_clamp_i32(y0 + 1, 0, (int32_t)H - 1);
+    x0 = hz_clamp_i32(x0, 0, (int32_t)W - 1);
+    y0 = hz_clamp_i32(y0, 0, (int32_t)H - 1);
+    return half_bilinear_u8(ref[(size_t)y0 * W + (size_t)x0],
+                            ref[(size_t)y0 * W + (size_t)x1],
+                            ref[(size_t)y1 * W + (size_t)x0],
+                            ref[(size_t)y1 * W + (size_t)x1], fx, fy);
+}
+
+static int half_vectors_valid(const int8_t *dx, const int8_t *dy, uint32_t nt)
+{
+    uint32_t i;
+    if (!dx || !dy) return 0;
+    for (i = 0u; i < nt; ++i) {
+        if (dx[i] < -32 || dx[i] > 30 || dy[i] < -32 || dy[i] > 30) return 0;
+    }
+    return 1;
+}
+
+static uint8_t half_patch_predict_u8(const uint8_t ref[48 * 48],
+                                    int32_t ry, int32_t rx, int32_t dx, int32_t dy)
+{
+    int32_t ix = half_floor_i32(dx), iy = half_floor_i32(dy);
+    uint32_t fx = (uint32_t)(dx - 2 * ix), fy = (uint32_t)(dy - 2 * iy);
+    const uint8_t *tap = ref + (iy + 16 + ry) * 48 + ix + 16 + rx;
+    return half_bilinear_u8(tap[0], tap[1], tap[48], tap[49], fx, fy);
+}
+
+static int32_t eval_mv_half_sse_u8_patch(const uint8_t ref[48 * 48],
+                                        const uint8_t cur_blk[256], int32_t dx, int32_t dy)
+{
+    int32_t total = 0, ry, rx;
+    for (ry = 0; ry < 16; ++ry) {
+        for (rx = 0; rx < 16; ++rx) {
+            int32_t d = (int32_t)cur_blk[ry * 16 + rx] -
+                        (int32_t)half_patch_predict_u8(ref, ry, rx, dx, dy);
+            total += d * d;
+        }
+    }
+    return total;
+}
+
 static int32_t eval_mv_sse_u8_patch(const uint8_t ref[48 * 48], const uint8_t cur_blk[256], int32_t oy, int32_t ox)
 {
     int32_t tot = 0;
@@ -329,11 +406,11 @@ static int32_t eval_mv_sse_u8_patch(const uint8_t ref[48 * 48], const uint8_t cu
     return tot;
 }
 
-int hzv_mv12_me_plane_u8(
+static int mv_me_plane_u8(
     const uint8_t *cur, const uint8_t *prev_recon,
     const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
     int8_t *mv_dx_out, int8_t *mv_dy_out, uint32_t *mc_sad_out,
-    uint32_t W, uint32_t H, float lam_mv, int has_prev_mv, int n_threads)
+    uint32_t W, uint32_t H, float lam_mv, int has_prev_mv, int n_threads, int half_pixel)
 {
     uint32_t nx, ny, nt, tid;
     uint8_t ref[48 * 48];
@@ -344,9 +421,15 @@ int hzv_mv12_me_plane_u8(
         W == 0u || H == 0u || (W & 15u) != 0u || (H & 15u) != 0u) {
         return HZ_ERR_PARAM;
     }
+    if (half_pixel && (W > (uint32_t)INT32_MAX - 32u || H > (uint32_t)INT32_MAX - 32u ||
+        (W >> 4) > UINT32_MAX / (H >> 4))) return HZ_ERR_PARAM;
+
     nx = W >> 4;
     ny = H >> 4;
     nt = nx * ny;
+    if (half_pixel && has_prev_mv && !half_vectors_valid(prev_mv_dx, prev_mv_dy, nt)) {
+        return HZ_ERR_PARAM;
+    }
 
     for (tid = 0u; tid < nt; ++tid) {
         int32_t ty = (int32_t)(tid / nx);
@@ -378,7 +461,7 @@ int hzv_mv12_me_plane_u8(
             for (ox = 0; ox < 32; ox += 2) {
                 int32_t dx = ox - 16;
                 int32_t tot_sse = eval_mv_sse_u8_patch(ref, cur_blk, oy, ox);
-                float cost = (float)tot_sse + lam_mv * est_mv_bits_v12(dx, dy, tdx, tdy);
+                float cost = (float)tot_sse + lam_mv * est_mv_bits_v12(half_pixel ? dx * 2 : dx, half_pixel ? dy * 2 : dy, tdx, tdy);
                 if (cost < best_cost) {
                     best_cost = cost;
                     best_dx = dx;
@@ -390,8 +473,8 @@ int hzv_mv12_me_plane_u8(
         c0x = best_dx;
         c0y = best_dy;
         for (pass = 0; pass < 3; ++pass) {
-            int32_t cx = (pass == 0) ? c0x : ((pass == 1) ? 0 : tdx);
-            int32_t cy = (pass == 0) ? c0y : ((pass == 1) ? 0 : tdy);
+            int32_t cx = (pass == 0) ? c0x : ((pass == 1) ? 0 : (half_pixel ? half_floor_i32(tdx) : tdx));
+            int32_t cy = (pass == 0) ? c0y : ((pass == 1) ? 0 : (half_pixel ? half_floor_i32(tdy) : tdy));
             if (pass == 2 && tdx == 0 && tdy == 0) continue;
             for (ry_o = -2; ry_o <= 2; ++ry_o) {
                 int32_t dy = cy + ry_o;
@@ -402,7 +485,7 @@ int hzv_mv12_me_plane_u8(
                     float cost;
                     if (dx < -16 || dx > 15) continue;
                     tot_sse = eval_mv_sse_u8_patch(ref, cur_blk, dy + 16, dx + 16);
-                    cost = (float)tot_sse + lam_mv * est_mv_bits_v12(dx, dy, tdx, tdy);
+                    cost = (float)tot_sse + lam_mv * est_mv_bits_v12(half_pixel ? dx * 2 : dx, half_pixel ? dy * 2 : dy, tdx, tdy);
                     if (cost < best_cost) {
                         best_cost = cost;
                         best_dx = dx;
@@ -412,12 +495,37 @@ int hzv_mv12_me_plane_u8(
             }
         }
 
-        for (ry = 0; ry < 16; ++ry) {
-            const uint8_t *bp = ref + (best_dy + 16 + ry) * 48 + (best_dx + 16);
-            const uint8_t *cp = cur_blk + ry * 16;
-            for (rx = 0; rx < 16; ++rx) {
-                int32_t d = (int32_t)cp[rx] - (int32_t)bp[rx];
-                tot_sad += (d < 0) ? -d : d;
+        if (half_pixel) {
+            int32_t anchor_x = 2 * best_dx, anchor_y = 2 * best_dy;
+            best_dx = anchor_x;
+            best_dy = anchor_y;
+            /* Eight half-grid neighbors of the integer winner. Strict <
+             * retains the integer candidate and traversal order on ties. */
+            for (ry_o = -1; ry_o <= 1; ++ry_o) {
+                for (rx_o = -1; rx_o <= 1; ++rx_o) {
+                    int32_t hx = anchor_x + rx_o, hy = anchor_y + ry_o;
+                    float cost;
+                    if ((rx_o == 0 && ry_o == 0) || hx < -32 || hx > 30 || hy < -32 || hy > 30) continue;
+                    cost = (float)eval_mv_half_sse_u8_patch(ref, cur_blk, hx, hy) +
+                           lam_mv * est_mv_bits_v12(hx, hy, tdx, tdy);
+                    if (cost < best_cost) { best_cost = cost; best_dx = hx; best_dy = hy; }
+                }
+            }
+            for (ry = 0; ry < 16; ++ry) {
+                for (rx = 0; rx < 16; ++rx) {
+                    int32_t d = (int32_t)cur_blk[ry * 16 + rx] -
+                                (int32_t)half_patch_predict_u8(ref, ry, rx, best_dx, best_dy);
+                    tot_sad += d < 0 ? -d : d;
+                }
+            }
+        } else {
+            for (ry = 0; ry < 16; ++ry) {
+                const uint8_t *bp = ref + (best_dy + 16 + ry) * 48 + (best_dx + 16);
+                const uint8_t *cp = cur_blk + ry * 16;
+                for (rx = 0; rx < 16; ++rx) {
+                    int32_t d = (int32_t)cp[rx] - (int32_t)bp[rx];
+                    tot_sad += (d < 0) ? -d : d;
+                }
             }
         }
 
@@ -428,14 +536,32 @@ int hzv_mv12_me_plane_u8(
     return HZ_OK;
 }
 
-int hzv_mv12_encode_plane_u8(
+int hzv_mv12_me_plane_u8(
+    const uint8_t *cur, const uint8_t *prev_recon,
+    const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
+    int8_t *mv_dx_out, int8_t *mv_dy_out, uint32_t *mc_sad_out,
+    uint32_t W, uint32_t H, float lam_mv, int has_prev_mv, int n_threads)
+{
+    return mv_me_plane_u8(cur, prev_recon, prev_mv_dx, prev_mv_dy, mv_dx_out, mv_dy_out, mc_sad_out, W, H, lam_mv, has_prev_mv, n_threads, 0);
+}
+
+int hzv_mv_half_me_plane_u8(
+    const uint8_t *cur, const uint8_t *prev_recon,
+    const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
+    int8_t *mv_dx_out, int8_t *mv_dy_out, uint32_t *mc_sad_out,
+    uint32_t W, uint32_t H, float lam_mv, int has_prev_mv, int n_threads)
+{
+    return mv_me_plane_u8(cur, prev_recon, prev_mv_dx, prev_mv_dy, mv_dx_out, mv_dy_out, mc_sad_out, W, H, lam_mv, has_prev_mv, n_threads, 1);
+}
+
+static int mv_encode_plane_u8(
     const uint8_t *cur, const uint8_t *prev_recon,
     const int8_t *mv_dx_in, const int8_t *mv_dy_in,
     const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
     uint8_t *tiers_out, int8_t *mv_dx_out, int8_t *mv_dy_out,
     int16_t *dc_q_out, uint8_t *sb_mask_out, uint16_t *scales_fp16_out,
     uint8_t *ac_sym_out, uint8_t *recon_out,
-    uint32_t W, uint32_t H, float lam, int is_pframe, int has_prev_mv, int n_threads)
+    uint32_t W, uint32_t H, float lam, int is_pframe, int has_prev_mv, int n_threads, int half_pixel)
 {
     uint32_t nx, ny, nt, tid;
     float sqrt_lam;
@@ -455,9 +581,15 @@ int hzv_mv12_encode_plane_u8(
         return HZ_ERR_PARAM;
     }
 
+    if (half_pixel && (W > (uint32_t)INT32_MAX - 32u || H > (uint32_t)INT32_MAX - 32u ||
+        (W >> 4) > UINT32_MAX / (H >> 4))) return HZ_ERR_PARAM;
+
     nx = W >> 4;
     ny = H >> 4;
     nt = nx * ny;
+    if (half_pixel && is_pframe &&
+        (!half_vectors_valid(mv_dx_in, mv_dy_in, nt) ||
+         (has_prev_mv && !half_vectors_valid(prev_mv_dx, prev_mv_dy, nt)))) return HZ_ERR_PARAM;
     sqrt_lam = sqrtf(mv_fmaxf(lam, 1e-4f));
 
     for (tid = 0u; tid < nt; ++tid) {
@@ -483,7 +615,6 @@ int hzv_mv12_encode_plane_u8(
             int32_t lry = lane >> 1;
             int32_t rx0 = (lane & 1) << 3;
             int32_t gy_cur = y0 + lry;
-            int32_t gy_ref = hz_clamp_i32(gy_cur + dy, 0, (int32_t)H - 1);
             float sz = 0.0f, sm = 0.0f;
             for (i = 0; i < 8; ++i) {
                 int32_t gx_cur = x0 + rx0 + i;
@@ -493,9 +624,8 @@ int hzv_mv12_encode_plane_u8(
                 if (is_pframe) {
                     float p0_val = (float)prev_recon[(size_t)gy_cur * (size_t)W + (size_t)gx_cur];
                     float dz = c_val - p0_val;
-                    int32_t gx_ref = hz_clamp_i32(gx_cur + dx, 0, (int32_t)W - 1);
                     sz = fmaf(dz, dz, sz);
-                    p_val = (float)prev_recon[(size_t)gy_ref * (size_t)W + (size_t)gx_ref];
+                    p_val = (float)mv_predict_u8(prev_recon, W, H, gx_cur, gy_cur, dx, dy, half_pixel);
                 }
                 res = c_val - p_val;
                 w[(lane << 3) | i] = res;
@@ -653,12 +783,10 @@ int hzv_mv12_encode_plane_u8(
         if (tier == 1) {
             for (ry = 0; ry < 16; ++ry) {
                 int32_t gy_cur = y0 + ry;
-                int32_t gy_ref = hz_clamp_i32(gy_cur + dy, 0, (int32_t)H - 1);
                 for (rx = 0; rx < 16; ++rx) {
                     int32_t gx_cur = x0 + rx;
-                    int32_t gx_ref = hz_clamp_i32(gx_cur + dx, 0, (int32_t)W - 1);
                     recon_out[(size_t)gy_cur * (size_t)W + (size_t)gx_cur] =
-                        prev_recon[(size_t)gy_ref * (size_t)W + (size_t)gx_ref];
+                        mv_predict_u8(prev_recon, W, H, gx_cur, gy_cur, dx, dy, half_pixel);
                 }
             }
             continue;
@@ -707,13 +835,11 @@ int hzv_mv12_encode_plane_u8(
         fwht256_scalar_inplace(w);
         for (ry = 0; ry < 16; ++ry) {
             int32_t gy_cur = y0 + ry;
-            int32_t gy_ref = hz_clamp_i32(gy_cur + dy, 0, (int32_t)H - 1);
             for (rx = 0; rx < 16; ++rx) {
                 int32_t gx_cur = x0 + rx;
                 float base = 128.0f;
                 if (is_pframe) {
-                    int32_t gx_ref = hz_clamp_i32(gx_cur + dx, 0, (int32_t)W - 1);
-                    base = (float)prev_recon[(size_t)gy_ref * (size_t)W + (size_t)gx_ref];
+                    base = (float)mv_predict_u8(prev_recon, W, H, gx_cur, gy_cur, dx, dy, half_pixel);
                 }
                 recon_out[(size_t)gy_cur * (size_t)W + (size_t)gx_cur] = mv_clamp_u8_rn(base + w[(ry << 4) | rx]);
             }
@@ -722,12 +848,36 @@ int hzv_mv12_encode_plane_u8(
     return HZ_OK;
 }
 
-int hzv_mv12_decode_plane_u8(
+int hzv_mv12_encode_plane_u8(
+    const uint8_t *cur, const uint8_t *prev_recon,
+    const int8_t *mv_dx_in, const int8_t *mv_dy_in,
+    const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
+    uint8_t *tiers_out, int8_t *mv_dx_out, int8_t *mv_dy_out,
+    int16_t *dc_q_out, uint8_t *sb_mask_out, uint16_t *scales_fp16_out,
+    uint8_t *ac_sym_out, uint8_t *recon_out,
+    uint32_t W, uint32_t H, float lam, int is_pframe, int has_prev_mv, int n_threads)
+{
+    return mv_encode_plane_u8(cur, prev_recon, mv_dx_in, mv_dy_in, prev_mv_dx, prev_mv_dy, tiers_out, mv_dx_out, mv_dy_out, dc_q_out, sb_mask_out, scales_fp16_out, ac_sym_out, recon_out, W, H, lam, is_pframe, has_prev_mv, n_threads, 0);
+}
+
+int hzv_mv_half_encode_plane_u8(
+    const uint8_t *cur, const uint8_t *prev_recon,
+    const int8_t *mv_dx_in, const int8_t *mv_dy_in,
+    const int8_t *prev_mv_dx, const int8_t *prev_mv_dy,
+    uint8_t *tiers_out, int8_t *mv_dx_out, int8_t *mv_dy_out,
+    int16_t *dc_q_out, uint8_t *sb_mask_out, uint16_t *scales_fp16_out,
+    uint8_t *ac_sym_out, uint8_t *recon_out,
+    uint32_t W, uint32_t H, float lam, int is_pframe, int has_prev_mv, int n_threads)
+{
+    return mv_encode_plane_u8(cur, prev_recon, mv_dx_in, mv_dy_in, prev_mv_dx, prev_mv_dy, tiers_out, mv_dx_out, mv_dy_out, dc_q_out, sb_mask_out, scales_fp16_out, ac_sym_out, recon_out, W, H, lam, is_pframe, has_prev_mv, n_threads, 1);
+}
+
+static int mv_decode_plane_u8(
     const uint8_t *tiers, const int8_t *mv_dx_in, const int8_t *mv_dy_in,
     const int16_t *dc_q_in, const uint8_t *sb_mask_in,
     const uint16_t *scales_fp16_in, const uint8_t *ac_sym_in,
     const uint8_t *prev_recon, uint8_t *recon_out,
-    uint32_t W, uint32_t H, int is_pframe, int n_threads)
+    uint32_t W, uint32_t H, int is_pframe, int n_threads, int half_pixel)
 {
     uint32_t nx, ny, nt, tid;
     (void)n_threads;
@@ -740,9 +890,13 @@ int hzv_mv12_decode_plane_u8(
         return HZ_ERR_PARAM;
     }
 
+    if (half_pixel && (W > (uint32_t)INT32_MAX - 32u || H > (uint32_t)INT32_MAX - 32u ||
+        (W >> 4) > UINT32_MAX / (H >> 4))) return HZ_ERR_PARAM;
+
     nx = W >> 4;
     ny = H >> 4;
     nt = nx * ny;
+    if (half_pixel && is_pframe && !half_vectors_valid(mv_dx_in, mv_dy_in, nt)) return HZ_ERR_FORMAT;
 
     for (tid = 0u; tid < nt; ++tid) {
         int32_t ty = (int32_t)(tid / nx);
@@ -769,13 +923,11 @@ int hzv_mv12_decode_plane_u8(
         if (tier == 1) {
             for (ry = 0; ry < 16; ++ry) {
                 int32_t gy_cur = y0 + ry;
-                int32_t gy_ref = hz_clamp_i32(gy_cur + dy, 0, (int32_t)H - 1);
                 for (rx = 0; rx < 16; ++rx) {
                     int32_t gx_cur = x0 + rx;
                     if (is_pframe) {
-                        int32_t gx_ref = hz_clamp_i32(gx_cur + dx, 0, (int32_t)W - 1);
                         recon_out[(size_t)gy_cur * (size_t)W + (size_t)gx_cur] =
-                            prev_recon[(size_t)gy_ref * (size_t)W + (size_t)gx_ref];
+                            mv_predict_u8(prev_recon, W, H, gx_cur, gy_cur, dx, dy, half_pixel);
                     } else {
                         recon_out[(size_t)gy_cur * (size_t)W + (size_t)gx_cur] = 128u;
                     }
@@ -826,19 +978,37 @@ int hzv_mv12_decode_plane_u8(
         fwht256_scalar_inplace(w);
         for (ry = 0; ry < 16; ++ry) {
             int32_t gy_cur = y0 + ry;
-            int32_t gy_ref = hz_clamp_i32(gy_cur + dy, 0, (int32_t)H - 1);
             for (rx = 0; rx < 16; ++rx) {
                 int32_t gx_cur = x0 + rx;
                 float base = 128.0f;
                 if (is_pframe) {
-                    int32_t gx_ref = hz_clamp_i32(gx_cur + dx, 0, (int32_t)W - 1);
-                    base = (float)prev_recon[(size_t)gy_ref * (size_t)W + (size_t)gx_ref];
+                    base = (float)mv_predict_u8(prev_recon, W, H, gx_cur, gy_cur, dx, dy, half_pixel);
                 }
                 recon_out[(size_t)gy_cur * (size_t)W + (size_t)gx_cur] = mv_clamp_u8_rn(base + w[(ry << 4) | rx]);
             }
         }
     }
     return HZ_OK;
+}
+
+int hzv_mv12_decode_plane_u8(
+    const uint8_t *tiers, const int8_t *mv_dx_in, const int8_t *mv_dy_in,
+    const int16_t *dc_q_in, const uint8_t *sb_mask_in,
+    const uint16_t *scales_fp16_in, const uint8_t *ac_sym_in,
+    const uint8_t *prev_recon, uint8_t *recon_out,
+    uint32_t W, uint32_t H, int is_pframe, int n_threads)
+{
+    return mv_decode_plane_u8(tiers, mv_dx_in, mv_dy_in, dc_q_in, sb_mask_in, scales_fp16_in, ac_sym_in, prev_recon, recon_out, W, H, is_pframe, n_threads, 0);
+}
+
+int hzv_mv_half_decode_plane_u8(
+    const uint8_t *tiers, const int8_t *mv_dx_in, const int8_t *mv_dy_in,
+    const int16_t *dc_q_in, const uint8_t *sb_mask_in,
+    const uint16_t *scales_fp16_in, const uint8_t *ac_sym_in,
+    const uint8_t *prev_recon, uint8_t *recon_out,
+    uint32_t W, uint32_t H, int is_pframe, int n_threads)
+{
+    return mv_decode_plane_u8(tiers, mv_dx_in, mv_dy_in, dc_q_in, sb_mask_in, scales_fp16_in, ac_sym_in, prev_recon, recon_out, W, H, is_pframe, n_threads, 1);
 }
 
 /* ============================================================================
