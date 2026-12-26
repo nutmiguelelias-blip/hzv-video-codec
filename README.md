@@ -1,5 +1,9 @@
 # HZV Universal Codec (`v2.1.0` — `libhz` Pure C99 + `v2.0.0` Universal Engine)
 
+**[Experimental half-pixel motion](experiments/motion/README.md)** · The portable C99 CLI accepts
+`--mode vhalf` for 8-bit 4:2:0 video. This opt-in HZVH format needs the new decoder.
+The default is still `v20`.
+
 **Google Colab** · [Connect with Google's CLI and check CPU/CUDA decoding on an A100 or H100](experiments/colab/README.md).
 
 **Reproducible VIDA evaluation:** [Forge + Carta integration and commands](experiments/README.md),

@@ -93,8 +93,27 @@ const char *hzv_mode_name(uint8_t mode)
         case HZV_MODE_V12: return "vida-v12";
         case HZV_MODE_V20: return "vida";
         case HZV_MODE_L20: return "lossless";
+        case HZV_MODE_VHALF: return "vhalf";
         default:           return "unknown";
     }
+}
+
+/* HZVH shares the indexed v2.0 layout and entropy coding, but its motion
+ * units are different. Both the mode and the GOP tag must agree. */
+static int indexed_mode(uint8_t mode)
+{
+    return mode == HZV_MODE_V20 || mode == HZV_MODE_L20 || mode == HZV_MODE_VHALF;
+}
+
+static int predictive_mode(uint8_t mode)
+{
+    return mode == HZV_MODE_V12 || mode == HZV_MODE_V20 || mode == HZV_MODE_VHALF;
+}
+
+static const char *predictive_magic(uint8_t mode)
+{
+    if (mode == HZV_MODE_V12) return "HZV2";
+    return mode == HZV_MODE_VHALF ? "HZVH" : "HZV3";
 }
 
 const char *hzv_pix_fmt_name(uint8_t pix_fmt_id)
@@ -394,7 +413,9 @@ static int unpack_hzv_header(const uint8_t in[HZV_HEADER_BYTES], hzv_info_t *out
     out->vida_quality = hz_rd_u32le(in + 36u);
     out->audio_offset = hz_rd_u64le(in + 40u);
 
-    if (out->mode < HZV_MODE_L11 || out->mode > HZV_MODE_L20) {
+    if (out->mode == HZV_MODE_VHALF) {
+        if (out->pix_fmt_id != HZV_PIX_YUV420P) return HZ_ERR_UNSUPPORTED;
+    } else if (out->mode < HZV_MODE_L11 || out->mode > HZV_MODE_L20) {
         return HZ_ERR_UNSUPPORTED;
     }
     if (out->pix_fmt_id > HZV_PIX_YUV420P10LE) {
@@ -800,7 +821,7 @@ int hzv_decoder_open_io(const hzv_io_t *io, hzv_decoder_t **out_dec)
         return rc;
     }
 
-    is_v20 = (d->info.mode == HZV_MODE_V20 || d->info.mode == HZV_MODE_L20);
+    is_v20 = indexed_mode(d->info.mode);
     if (is_v20) {
         char magic[4];
         uint8_t *pl = NULL;
@@ -823,6 +844,10 @@ int hzv_decoder_open_io(const hzv_io_t *io, hzv_decoder_t **out_dec)
                 d->meta_len = (size_t)plen;
                 free(pl);
                 parse_hzvm_fields(d->meta_json, d->meta_len, &d->info);
+                if (d->info.mode == HZV_MODE_VHALF && d->info.pix_fmt_id != HZV_PIX_YUV420P) {
+                    hzv_decoder_close(d);
+                    return HZ_ERR_FORMAT;
+                }
             } else {
                 d->has_peek_chunk = 1;
                 memcpy(d->peek_magic, magic, 4u);
@@ -888,7 +913,7 @@ int hzv_decoder_open_io(const hzv_io_t *io, hzv_decoder_t **out_dec)
             memset(d->v11_prev[1], 128, pc);
             memset(d->v11_prev[2], 128, pc);
         }
-    } else if (d->info.mode == HZV_MODE_V12 || d->info.mode == HZV_MODE_V20) {
+    } else if (predictive_mode(d->info.mode)) {
         uint32_t nt_y, nt_c, max_nt;
         size_t py, pc;
         if (d->info.mode == HZV_MODE_V12) {
@@ -1315,11 +1340,13 @@ static int dec_load_next_gop(hzv_decoder_t *d)
             return 1;
         }
 
-        if (d->info.mode == HZV_MODE_V12 || d->info.mode == HZV_MODE_V20) {
-            int is_v3 = (d->info.mode == HZV_MODE_V20);
+        if (predictive_mode(d->info.mode)) {
+            int is_v3 = (d->info.mode != HZV_MODE_V12);
             int rc;
-            if (is_v3 && memcmp(magic, "HZV3", 4u) != 0) { free(pl); return HZ_ERR_FORMAT; }
-            if (!is_v3 && memcmp(magic, "HZV2", 4u) != 0) { free(pl); return HZ_ERR_FORMAT; }
+            if (memcmp(magic, predictive_magic(d->info.mode), 4u) != 0) {
+                free(pl);
+                return HZ_ERR_FORMAT;
+            }
             rc = dec_load_next_v20_gop(d, pl, plen, is_v3);
             free(pl);
             if (rc != HZ_OK) return rc;
@@ -1422,7 +1449,7 @@ static int dec_decode_current_v20_frame(hzv_decoder_t *d, uint8_t *out_raw)
 
         if (d->geom.bit_depth == 8u) {
             uint8_t *swp;
-            rc = hzv_mv12_decode_plane_u8(
+            rc = (d->info.mode == HZV_MODE_VHALF ? hzv_mv_half_decode_plane_u8 : hzv_mv12_decode_plane_u8)(
                 tiers_f, mvx_f, mvy_f, dc_f, sbm_f,
                 d->v20_scales_tmp, d->v20_ac_sym_tmp,
                 d->v20_prev_u8[p], d->v20_curr_u8[p], pw, ph, is_pf, 1);
@@ -1901,7 +1928,7 @@ static int enc_flush_v_gop(hzv_encoder_t *e)
         memcpy(pay + hdr_tot, pblobs[0], plens[0]);
         memcpy(pay + hdr_tot + plens[0], pblobs[1], plens[1]);
         memcpy(pay + hdr_tot + plens[0] + plens[1], pblobs[2], plens[2]);
-        rc = write_crc_chunk(&e->io, "HZV3", pay, (uint32_t)tot, &e->bytes_written);
+        rc = write_crc_chunk(&e->io, predictive_magic(e->params.mode), pay, (uint32_t)tot, &e->bytes_written);
         free(pay);
         if (rc != HZ_OK) goto cleanup;
 
@@ -1936,10 +1963,11 @@ int hzv_encoder_open_io(const hzv_io_t *io, const hzv_enc_params_t *params, hzv_
     if (!io || !io->write || !params || !out_enc) return HZ_ERR_PARAM;
     *out_enc = NULL;
 
-    if (params->mode != HZV_MODE_L20 && params->mode != HZV_MODE_V20 &&
-        params->mode != HZV_MODE_L11 && params->mode != HZV_MODE_V12) {
+    if (!predictive_mode(params->mode) && params->mode != HZV_MODE_L20 && params->mode != HZV_MODE_L11) {
         return HZ_ERR_UNSUPPORTED;
     }
+    if (params->mode == HZV_MODE_VHALF && params->pix_fmt_id != HZV_PIX_YUV420P)
+        return HZ_ERR_UNSUPPORTED;
 
     e = (hzv_encoder_t *)calloc(1u, sizeof(hzv_encoder_t));
     if (!e) return HZ_ERR_NOMEM;
@@ -1948,7 +1976,7 @@ int hzv_encoder_open_io(const hzv_io_t *io, const hzv_enc_params_t *params, hzv_
     if (e->params.fps_num == 0u) e->params.fps_num = 30u;
     if (e->params.fps_den == 0u) e->params.fps_den = 1u;
     if (e->params.gop_size == 0u) {
-        e->params.gop_size = (e->params.mode == HZV_MODE_V12 || e->params.mode == HZV_MODE_V20) ? 150u : 30u;
+        e->params.gop_size = predictive_mode(e->params.mode) ? 150u : 30u;
     }
     if (e->params.sub_gop == 0u) e->params.sub_gop = 15u;
     if (e->params.vida_quality == 0u) e->params.vida_quality = 80u;
@@ -2047,7 +2075,7 @@ int hzv_encoder_open_io(const hzv_io_t *io, const hzv_enc_params_t *params, hzv_
         }
     }
 
-    is_v20 = (e->params.mode == HZV_MODE_V20 || e->params.mode == HZV_MODE_L20);
+    is_v20 = indexed_mode(e->params.mode);
     memset(&hdr_info, 0, sizeof(hdr_info));
     hdr_info.mode         = e->params.mode;
     hdr_info.pix_fmt_id   = e->params.pix_fmt_id;
@@ -2059,7 +2087,7 @@ int hzv_encoder_open_io(const hzv_io_t *io, const hzv_enc_params_t *params, hzv_
     hdr_info.fps_den      = e->params.fps_den;
     hdr_info.total_frames = 0u;
     hdr_info.gop_size     = e->params.gop_size;
-    hdr_info.vida_quality = (e->params.mode == HZV_MODE_V12 || e->params.mode == HZV_MODE_V20)
+    hdr_info.vida_quality = predictive_mode(e->params.mode)
                           ? e->params.vida_quality : 0u;
     pack_hzv_header(&hdr_info, hdr_raw);
 
@@ -2186,6 +2214,7 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
         const uint8_t *rv = ru + enc->geom.uv_bytes;
         double lam_scale = (enc->geom.bit_depth == 10u) ? 16.0 : 1.0;
         double lam_base = hzv_vida_q_to_lambda_f64(enc->params.vida_quality) * lam_scale;
+        const int half = enc->params.mode == HZV_MODE_VHALF;
         int y_me_ready = 0, is_pf, p;
 
         if (enc->geom.bit_depth == 8u) {
@@ -2214,7 +2243,7 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
             int is_cut;
 
             if (enc->geom.bit_depth == 8u) {
-                rc = hzv_mv12_me_plane_u8(
+                rc = (half ? hzv_mv_half_me_plane_u8 : hzv_mv12_me_plane_u8)(
                     enc->v_in_u8[0], enc->v_prev_u8[0],
                     enc->prev_mvx[0], enc->prev_mvy[0],
                     enc->me_mvx[0], enc->me_mvy[0], enc->mc_sad,
@@ -2278,7 +2307,7 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
             if (is_pf) {
                 if (!(p == 0 && y_me_ready)) {
                     if (enc->geom.bit_depth == 8u) {
-                        rc = hzv_mv12_me_plane_u8(
+                        rc = (half ? hzv_mv_half_me_plane_u8 : hzv_mv12_me_plane_u8)(
                             enc->v_in_u8[p], enc->v_prev_u8[p],
                             enc->prev_mvx[p], enc->prev_mvy[p],
                             enc->me_mvx[p], enc->me_mvy[p], enc->mc_sad,
@@ -2300,7 +2329,7 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
 
             if (enc->geom.bit_depth == 8u) {
                 uint8_t *swp;
-                rc = hzv_mv12_encode_plane_u8(
+                rc = (half ? hzv_mv_half_encode_plane_u8 : hzv_mv12_encode_plane_u8)(
                     enc->v_in_u8[p], enc->v_prev_u8[p],
                     enc->me_mvx[p], enc->me_mvy[p],
                     enc->prev_mvx[p], enc->prev_mvy[p],
@@ -2376,7 +2405,7 @@ int hzv_encoder_finish(hzv_encoder_t *enc)
     }
     if (rc != HZ_OK) return rc;
 
-    is_v20 = (enc->params.mode == HZV_MODE_V20 || enc->params.mode == HZV_MODE_L20);
+    is_v20 = indexed_mode(enc->params.mode);
     if (is_v20 && enc->io.seekable) {
         uint64_t idx_off = enc_cur_offset(enc);
         size_t idx_sz = 8u + (size_t)enc->n_gops * 32u;
@@ -2418,7 +2447,7 @@ int hzv_encoder_finish(hzv_encoder_t *enc)
         hdr_info.fps_den      = enc->params.fps_den;
         hdr_info.total_frames = enc->total_frames;
         hdr_info.gop_size     = enc->params.gop_size;
-        hdr_info.vida_quality = (enc->params.mode == HZV_MODE_V12 || enc->params.mode == HZV_MODE_V20)
+        hdr_info.vida_quality = predictive_mode(enc->params.mode)
                               ? enc->params.vida_quality : 0u;
         pack_hzv_header(&hdr_info, hdr_raw);
         if (enc->io.seek(enc->io.ctx, 0, HZV_SEEK_SET) != 0) return HZ_ERR_IO;

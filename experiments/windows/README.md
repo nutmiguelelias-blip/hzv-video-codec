@@ -15,6 +15,27 @@ nuevo. No utiliza el escritorio de Codex Cloud. La conversación anterior de
 Cloud y el chat local tienen sesiones distintas. El archivo CONTINUAR.md
 lleva las instrucciones y el contexto necesario.
 
+## Si aparece «OK» y aún no ves la GPU
+
+El mensaje «Google Colab MCP responde en este equipo» confirma que se puede
+iniciar el conector. El instalador cierra esa prueba. Abre el chat **local**
+del proyecto HZV, envía el mensaje preparado y deja abierta la pestaña de
+Google. Si el mensaje está vacío, escribe «Lee CONTINUAR.md y usa hzv_colab
+para comprobar la sesión existente sin crear otra máquina».
+
+Si Google tarda más de un minuto y la herramienta devuelve `false`, comprueba
+si ya aparecieron las herramientas de Colab en el cliente local. Si siguen
+ausentes, reinicia únicamente `hzv_colab` en la configuración de servidores
+MCP y vuelve a solicitar la conexión. Si el cliente no incluye esa acción,
+cierra y vuelve a abrir Codex local. Conserva el entorno de ejecución de
+Colab. La [versión incluida del conector](https://github.com/googlecolab/colab-mcp/blob/b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1/src/colab_mcp/session.py#L67)
+aplica un límite de 60 segundos que puede cancelar su tarea de inicio.
+
+Una conexión exitosa puede abrir un cuaderno nuevo. Para confirmar una H100
+activa, identifica primero la máquina ya asignada y consulta allí el modelo de
+GPU con `nvidia-smi`. Un informe anterior permite validar una ejecución pasada.
+El acceso local a Colab se mantiene en la laptop.
+
 ## Si la aplicación no se abre
 
 Si ya tienes Codex de escritorio, abre en él la carpeta HZV del paquete

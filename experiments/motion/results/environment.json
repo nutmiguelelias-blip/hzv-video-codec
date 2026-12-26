@@ -1,0 +1,58 @@
+{
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "executable_sha256": "412d0d16e25bbf36c493fae6ed29bfbd11b6410d6f233b957a97d13b997748a7",
+  "sources": {
+    "portable/cli/hz_main.c": "9b22ca65fc064e125141f6d55e18b299af7a6f721bc7502676dea387fe2f8d8d",
+    "portable/include/hz_portable.h": "141e3952cc50dddbb3adf52dc2f8513d72a81550ebe6515b816d3c0df61a4e68",
+    "portable/include/hza.h": "8d04e747d1e7451fe127c677c3b9038fc3291ed36cc28cb968a7c7b63774cf3d",
+    "portable/include/hzv.h": "fe670b1a30e1da190e55d5aee6f92128e44f52770de593d77401a113bb78b28d",
+    "portable/src/hz_common.c": "c423fb4d1498101a44e5d77d85259dcf5381d758e11237f2eab851aea898c114",
+    "portable/src/hza_codec.c": "fffa010bf6dff62768430d094934c7bacc6b4f53c9d5c7311ca3c2b4a2c04232",
+    "portable/src/hza_container.c": "2d8ad62558d8982004d17e31b53a4f5cfddbc829704d2a5f4a83835a9e8004e2",
+    "portable/src/hza_hz2_legacy.c": "173c7f9653880ca60a7eb5d38fd9efac7e146b1336675e285051060d45d17568",
+    "portable/src/hza_wav.c": "a10be2e0dfced2680f0615cd0ccf308cd5d3455c0889781a6be2c68464bd0f66",
+    "portable/src/hzv_container.c": "83821085b8c6885b77b320c6b2a615f0d8c84df419b0fe8addaf4d24ffe5d16c",
+    "portable/src/hzv_entropy.c": "7770221847c9e829bf5158af67b05326ccad6fd3f5ab1467779eb7e9bbdf8c54",
+    "portable/src/hzv_internal.h": "5e60b1f0d3a9b5f10a968ef7388d58975c512b860f4a367a84952c344c360311",
+    "portable/src/hzv_model.c": "25d3400ab009d410001e82dc61b12b5c4db851ae6dcf06b86c5fd276388a2284",
+    "portable/src/hzv_modev.c": "922658bf40f94fc5fd7c54fe0420a803db15722d00fd0cc253285a17e6240169",
+    "portable/src/hzv_y4m.c": "19da32185982af4b03c17362cf84faebc23d428fd8b63b10cbaf522eee3ec803"
+  },
+  "inputs": {
+    "blue_sky": "1ff2626589b5cce37f7a2e97b606ebaaee883c4385556cc550a897ec1b660169",
+    "pedestrian_area": "e58545f8647e2c3a435ef02903f8fd13ffbe1a77a52b65a9a47e171fe878d73b",
+    "rush_hour": "6314278943729337b4f32b112543340ddac0f700cc8d70051fdcd638d8d03c0a",
+    "tractor": "fdd6facccb4e5d29e1583c5149ffac5213f787dd8eb1728c007e27757bba0495",
+    "station2": "334e8a0cb7ab671cc64a4625627b3efc1297115675201ad8f88bea5c5b054f5a",
+    "sunflower": "ad6ce8622742893f0ef339f04bc427a2a8cfd869416a8705f40c3d0fc76ef705"
+  },
+  "gop": 24,
+  "seed": 196703,
+  "warmups": 1,
+  "repeats": 3,
+  "qualities": [
+    24,
+    35,
+    45,
+    55,
+    65,
+    75,
+    85,
+    95
+  ],
+  "crfs": [
+    46,
+    40,
+    34,
+    28,
+    22,
+    16
+  ],
+  "corpus_ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "scikit_image": "0.25.2"
+}

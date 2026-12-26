@@ -255,6 +255,62 @@ int hzv_mv12_decode_plane_u8(
     int n_threads
 );
 
+/* Experimental 8-bit half-pixel kernels. MV components are signed half-pixel
+ * units of this plane in [-32,30]; chroma planes use their own sample grid.
+ * Round bilinear interpolation once: (weighted_sum + 2) / 4, replicate each
+ * edge tap. Old v12 entry points and their units remain unchanged. The caller
+ * must signal the new profile in the bitstream before selecting these calls. */
+int hzv_mv_half_me_plane_u8(
+    const uint8_t *cur,
+    const uint8_t *prev_recon,
+    const int8_t *prev_mv_dx,
+    const int8_t *prev_mv_dy,
+    int8_t *mv_dx_out,
+    int8_t *mv_dy_out,
+    uint32_t *mc_sad_out,
+    uint32_t W, uint32_t H,
+    float lam_mv,
+    int has_prev_mv,
+    int n_threads
+);
+
+int hzv_mv_half_encode_plane_u8(
+    const uint8_t *cur,
+    const uint8_t *prev_recon,
+    const int8_t *mv_dx_in,
+    const int8_t *mv_dy_in,
+    const int8_t *prev_mv_dx,
+    const int8_t *prev_mv_dy,
+    uint8_t *tiers_out,
+    int8_t *mv_dx_out,
+    int8_t *mv_dy_out,
+    int16_t *dc_q_out,
+    uint8_t *sb_mask_out,
+    uint16_t *scales_fp16_out,
+    uint8_t *ac_sym_out,
+    uint8_t *recon_out,
+    uint32_t W, uint32_t H,
+    float lam,
+    int is_pframe,
+    int has_prev_mv,
+    int n_threads
+);
+
+int hzv_mv_half_decode_plane_u8(
+    const uint8_t *tiers,
+    const int8_t *mv_dx_in,
+    const int8_t *mv_dy_in,
+    const int16_t *dc_q_in,
+    const uint8_t *sb_mask_in,
+    const uint16_t *scales_fp16_in,
+    const uint8_t *ac_sym_in,
+    const uint8_t *prev_recon,
+    uint8_t *recon_out,
+    uint32_t W, uint32_t H,
+    int is_pframe,
+    int n_threads
+);
+
 int hzv_mv20_me_plane_u16(
     const uint16_t *cur,
     const uint16_t *prev_recon,

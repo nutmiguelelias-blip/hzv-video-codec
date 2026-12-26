@@ -10,6 +10,9 @@ cuaderno y quiere recuperar el resultado sin repetir la prueba.
    autorice la conexión en Google. Nunca imprimas ni pidas el token de la URL,
    credenciales ni códigos de acceso. Si la respuesta es false, comprueba si
    la conexión terminó después del tiempo de espera antes de volver a abrirla.
+   Si no aparecen las herramientas, el conector de Google pudo cancelar su
+   tarea al cabo de 60 segundos. Reinicia solo hzv_colab en la configuración
+   MCP si tienes esa opción y vuelve a intentar una vez. Conserva la máquina.
 2. Vuelve a consultar las herramientas disponibles. El MCP de Google puede abrir
    un cuaderno vacío. Verifica el cuaderno y la máquina seleccionados antes de
    operar. No supongas que es la sesión anterior. No inicies una GPU, no cambies

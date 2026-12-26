@@ -31,6 +31,7 @@ extern "C" {
 #define HZV_MODE_V12 3u /* v1.2 VIDA lossy 6-tier range coder (chunk HZV2) */
 #define HZV_MODE_V20 4u /* v2.0 VIDA universal 8/10-bit 420/422/444 (chunk HZV3) */
 #define HZV_MODE_L20 5u /* v2.0 lossless universal 8/10-bit 420/422/444 (chunk HZL2) */
+#define HZV_MODE_VHALF 128u /* Experimental 8-bit 4:2:0, half-sample MVs (HZVH) */
 
 /* Pixel format IDs stored in HZV1 header byte 6 */
 #define HZV_PIX_YUV420P     0u
@@ -212,7 +213,7 @@ void hzv_decoder_close(hzv_decoder_t *dec);
  * ============================================================================ */
 
 typedef struct {
-    uint8_t  mode;         /* HZV_MODE_L20 (5), HZV_MODE_V20 (4), HZV_MODE_L11 (1), HZV_MODE_V12 (3) */
+    uint8_t  mode;         /* L20, V20 (default), L11, V12 or experimental VHALF */
     uint8_t  pix_fmt_id;   /* HZV_PIX_YUV420P..HZV_PIX_YUV420P10LE */
     uint32_t width;
     uint32_t height;
