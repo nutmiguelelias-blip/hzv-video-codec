@@ -9,6 +9,55 @@ on:
   workflow_dispatch:
 
 jobs:
+  vida-experiment-controls:
+    name: VIDA evaluator and encoder ablation controls
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install evaluation dependencies
+        run: python -m pip install -r experiments/requirements.txt
+      - name: Verify upstream provenance, evaluator, Carta, and BD-rate controls
+        run: python -B -m unittest experiments.vida.test_bench experiments.test_benchmark experiments.colab.test_hzv_colab -v
+      - name: Verify all encoder flag combinations and frame rates
+        run: python -B portable/tests/video/test_encoder_experiments.py
+
+  portable-strict-host-tests:
+    name: Portable C99 (${{ matrix.cc }}, ${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cc: gcc
+            arch: x86_64
+            extra_cflags: ''
+          - cc: clang
+            arch: x86_64
+            extra_cflags: ''
+          - cc: gcc
+            arch: i686
+            extra_cflags: '-m32 -msse2 -mfpmath=sse'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install strict C compilers and 32-bit libc
+        run: sudo apt-get update && sudo apt-get install -y gcc-multilib clang
+      - name: Test corruption assertion regressions
+        run: python -B -m unittest discover -s tests -p test_ci_rejection.py -v
+      - name: Build and run portable reference and malformed-input tests
+        run: >-
+          python -B portable/tests/run_host_tests.py --cc ${{ matrix.cc }}
+          --build-dir build-${{ matrix.cc }}-${{ matrix.arch }}
+          --extra-cflags='${{ matrix.extra_cflags }}'
+
   cross-platform-build-and-cpu-test:
     name: ${{ matrix.os }} (C11 + HZA2 + CPU Video 321x181)
     runs-on: ${{ matrix.os }}
@@ -163,6 +212,8 @@ jobs:
           import hashlib, io, math, pathlib, subprocess, sys, tempfile
           import numpy as np
           sys.path.insert(0, 'src')
+          sys.path.insert(0, 'tests')
+          from ci_assertions import assert_rejected
           from hzv_engine import run_encode_hzv, run_decode_hzv, find_ffmpeg_tools
           from hzv_audio_cli import encode_stream_to_hza2_bytes, decode_hza2_stream_to_raw, HZA_FMT_PCM24, HZA_FMT_FLOAT32
 
@@ -198,11 +249,7 @@ jobs:
               cor[len(cor) // 2] ^= 0x01
               hzv_bad = tdir / 'odd_bad.hzv'
               hzv_bad.write_bytes(cor)
-              try:
-                  run_decode_hzv(hzv_bad, device='cpu')
-                  raise AssertionError('Tampered .hzv was NOT rejected!')
-              except Exception:
-                  pass
+              assert_rejected(lambda: run_decode_hzv(hzv_bad, device='cpu'))
               print('[OK] Video 321x181 CPU Mode L + Mode V + CRC-32 tamper check')
 
               # 2) HZA2 5.1 PCM24 & FLOAT32 lossless + CRC-32 tamper check
@@ -219,10 +266,7 @@ jobs:
                   assert hashlib.sha256(out_buf.getvalue()).hexdigest() == hashlib.sha256(raw_a).hexdigest(), f'{label} SHA mismatch'
                   cor_a = bytearray(blob)
                   cor_a[len(cor_a) // 2] ^= 0x04
-                  try:
-                      decode_hza2_stream_to_raw(io.BytesIO(bytes(cor_a)), None, verify_all_chunks=True)
-                      raise AssertionError(f'Tampered {label} was NOT rejected!')
-                  except Exception:
-                      pass
+                  assert_rejected(lambda: decode_hza2_stream_to_raw(
+                      io.BytesIO(bytes(cor_a)), None, verify_all_chunks=True))
                   print(f'[OK] Audio HZA2 {label} lossless + CRC-32 tamper check')
           "

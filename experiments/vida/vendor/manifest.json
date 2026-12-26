@@ -1,0 +1,82 @@
+[
+  {
+    "repository": "nutmiguelelias-blip/vida-forge",
+    "commit": "e400a7a1118400659a29c18924278e5fde07543b",
+    "path": "vida_forge/evaluator.py",
+    "blob_sha": "4893e9ad5474aac0bb1b3994cb24b309a90b76ff",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-forge/blob/e400a7a1118400659a29c18924278e5fde07543b/vida_forge/evaluator.py"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-forge",
+    "commit": "e400a7a1118400659a29c18924278e5fde07543b",
+    "path": "vida_forge/patterns.py",
+    "blob_sha": "95c03d9b38c30fdd7c951ea96b27916d617491ad",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-forge/blob/e400a7a1118400659a29c18924278e5fde07543b/vida_forge/patterns.py"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-forge",
+    "commit": "e400a7a1118400659a29c18924278e5fde07543b",
+    "path": "LICENSE",
+    "blob_sha": "cb8ec7bf3b5e30aab2bbf3df4ee13b7fcc87efb8",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-forge/blob/e400a7a1118400659a29c18924278e5fde07543b/LICENSE"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-forge",
+    "commit": "e400a7a1118400659a29c18924278e5fde07543b",
+    "path": "LICENSE-MIT-previous.txt",
+    "blob_sha": "8214a292bc15e9c24eee83224da79fa28f94b55c",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-forge/blob/e400a7a1118400659a29c18924278e5fde07543b/LICENSE-MIT-previous.txt"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "app/target.js",
+    "blob_sha": "5dbac8075f700b0db898519d0d9414c76031da5c",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/app/target.js"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "app/geometry.js",
+    "blob_sha": "f82ae4d752b81be96e82ff4322094abd229350da",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/app/geometry.js"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "app/measure.js",
+    "blob_sha": "1db3b3d50cc0cddf058bcd513bec19e714a13e15",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/app/measure.js"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "tests/fixture.cjs",
+    "blob_sha": "8f5880f9a4dff7e0a29eea1193b45d1e45017919",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/tests/fixture.cjs"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "LICENSE",
+    "blob_sha": "cb8ec7bf3b5e30aab2bbf3df4ee13b7fcc87efb8",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/LICENSE"
+  },
+  {
+    "repository": "nutmiguelelias-blip/vida-chart",
+    "commit": "817cb653bed4a37b9260ba2d6cfa26e9719ebaf0",
+    "path": "LICENSE-MIT-previous.txt",
+    "blob_sha": "a5883c1e78d487691668c6d8302cc63bb63d8d27",
+    "license": "LicenseRef-MITNC-1.0",
+    "url": "https://github.com/nutmiguelelias-blip/vida-chart/blob/817cb653bed4a37b9260ba2d6cfa26e9719ebaf0/LICENSE-MIT-previous.txt"
+  }
+]
