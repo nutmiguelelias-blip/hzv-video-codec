@@ -43,6 +43,10 @@ venv/
 Thumbs.db
 desktop.ini
 
+# Reproducible VIDA experiment artifacts (publish selected JSON/CSV in docs/).
+experiment-results*/
+portable/build-*/
+
 # Explicitly tracked verified reports, docs & proof visuals
 !out/*.json
 !build/hzv_sm75_compile.json

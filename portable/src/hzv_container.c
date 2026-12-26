@@ -15,7 +15,9 @@
 #if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
 #  define _POSIX_C_SOURCE 200809L
 #endif
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hzv_internal.h"
 
@@ -1705,7 +1707,9 @@ void hzv_enc_params_default(hzv_enc_params_t *p)
     memset(p, 0, sizeof(*p));
     p->mode = HZV_MODE_V20;
     p->pix_fmt_id = HZV_PIX_YUV420P;
-    p->fps_num = 30u;
+    /* Zero lets the Y4M adapter inherit its source rate. Raw encoder-open
+     * continues to apply the 30/1 fallback when no rate is supplied. */
+    p->fps_num = 0u;
     p->fps_den = 1u;
     p->gop_size = 0u;
     p->sub_gop = 15u;
@@ -2253,6 +2257,21 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
                            : (is_pf ? lam_base * 1.45 : lam_base * 0.70);
             size_t dst_off = (size_t)enc->gop_count * (size_t)nt;
             EncV20PlaneGop *gp = &enc->gop_planes[p];
+#if HZ_EXPERIMENT_COPY_ELISION
+            /* These slices already have GOP capacity and are disjoint from
+             * previous-frame motion vectors. No borrowed input lifetimes. */
+            uint8_t *out_tiers = gp->tiers + dst_off;
+            int8_t *out_mvx = gp->mv_dx + dst_off;
+            int8_t *out_mvy = gp->mv_dy + dst_off;
+            int16_t *out_dc = gp->dc_q + dst_off;
+            uint8_t *out_sbm = gp->sb_mask + dst_off;
+#else
+            uint8_t *out_tiers = enc->h_tiers;
+            int8_t *out_mvx = enc->h_mvx;
+            int8_t *out_mvy = enc->h_mvy;
+            int16_t *out_dc = enc->h_dc_q;
+            uint8_t *out_sbm = enc->h_sbm;
+#endif
             int any_sb = 0;
             uint32_t t;
 
@@ -2285,8 +2304,8 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
                     enc->v_in_u8[p], enc->v_prev_u8[p],
                     enc->me_mvx[p], enc->me_mvy[p],
                     enc->prev_mvx[p], enc->prev_mvy[p],
-                    enc->h_tiers, enc->h_mvx, enc->h_mvy,
-                    enc->h_dc_q, enc->h_sbm, enc->h_scales, enc->h_ac_sym,
+                    out_tiers, out_mvx, out_mvy,
+                    out_dc, out_sbm, enc->h_scales, enc->h_ac_sym,
                     enc->v_curr_u8[p], pw, ph, (float)eff_lam, is_pf,
                     enc->has_prev_mv[p], enc->params.n_threads);
                 if (rc != HZ_OK) return rc;
@@ -2297,30 +2316,32 @@ int hzv_encoder_write_frame(hzv_encoder_t *enc, const uint8_t *raw_frame, size_t
                     enc->v_in_u16[p], enc->v_prev_u16[p],
                     enc->me_mvx[p], enc->me_mvy[p],
                     enc->prev_mvx[p], enc->prev_mvy[p],
-                    enc->h_tiers, enc->h_mvx, enc->h_mvy,
-                    enc->h_dc_q, enc->h_sbm, enc->h_scales, enc->h_ac_sym,
+                    out_tiers, out_mvx, out_mvy,
+                    out_dc, out_sbm, enc->h_scales, enc->h_ac_sym,
                     enc->v_curr_u16[p], pw, ph, (float)eff_lam, is_pf,
                     enc->has_prev_mv[p], enc->geom.bit_depth, enc->params.n_threads);
                 if (rc != HZ_OK) return rc;
                 swp = enc->v_prev_u16[p]; enc->v_prev_u16[p] = enc->v_curr_u16[p]; enc->v_curr_u16[p] = swp;
             }
 
-            memcpy(enc->prev_mvx[p], enc->h_mvx, (size_t)nt);
-            memcpy(enc->prev_mvy[p], enc->h_mvy, (size_t)nt);
+            memcpy(enc->prev_mvx[p], out_mvx, (size_t)nt);
+            memcpy(enc->prev_mvy[p], out_mvy, (size_t)nt);
+#if !HZ_EXPERIMENT_COPY_ELISION
             memcpy(gp->tiers   + dst_off, enc->h_tiers, (size_t)nt);
             memcpy(gp->mv_dx   + dst_off, enc->h_mvx,   (size_t)nt);
             memcpy(gp->mv_dy   + dst_off, enc->h_mvy,   (size_t)nt);
             memcpy(gp->dc_q    + dst_off, enc->h_dc_q,  (size_t)nt * sizeof(int16_t));
             memcpy(gp->sb_mask + dst_off, enc->h_sbm,   (size_t)nt);
+#endif
 
             for (t = 0u; t < nt; ++t) {
-                if (enc->h_sbm[t] != 0u) { any_sb = 1; break; }
+                if (out_sbm[t] != 0u) { any_sb = 1; break; }
             }
             if (any_sb) {
                 uint32_t out_cnt[4] = { 0u, 0u, 0u, 0u };
                 int b;
                 rc = hzv_ent_compact_frame(
-                    nt, enc->h_sbm, enc->h_scales, enc->h_ac_sym,
+                    nt, out_sbm, enc->h_scales, enc->h_ac_sym,
                     enc->h_b_sc[0], enc->h_b_sy[0], enc->h_b_sc[1], enc->h_b_sy[1],
                     enc->h_b_sc[2], enc->h_b_sy[2], enc->h_b_sc[3], enc->h_b_sy[3],
                     out_cnt);
@@ -2496,7 +2517,8 @@ int hzv_decode_to_y4m(
     rc = hzv_decoder_open_file(in_hzv, &dec);
     if (rc != HZ_OK) return rc;
 
-    (void)hzv_decoder_get_info(dec, &info);
+    rc = hzv_decoder_get_info(dec, &info);
+    if (rc != HZ_OK) goto cleanup;
     if (has_ss || has_dur) {
         int64_t start_us = has_ss ? (int64_t)floor(ss_sec * 1000000.0 + 0.5) : -1;
         int64_t end_us = has_dur ? (int64_t)floor(((has_ss ? ss_sec : 0.0) + dur_sec) * 1000000.0 + 0.5) : -1;

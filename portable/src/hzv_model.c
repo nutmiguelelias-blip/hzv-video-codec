@@ -6,7 +6,9 @@
  *
  * License: Apache-2.0
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hzv_internal.h"
 
@@ -241,7 +243,7 @@ static int tile_equal_u8(const uint8_t *cur, const uint8_t *prev, size_t stride,
     return 1;
 }
 
-static int encode_group_u8(hz_bw_t *bw, const uint16_t *zg)
+static unsigned int select_group_u8(const uint16_t *zg, uint32_t *out_cost)
 {
     unsigned int best_k = 7u;
     uint32_t best_cost = 3u + 16u * 9u;
@@ -263,6 +265,16 @@ static int encode_group_u8(hz_bw_t *bw, const uint16_t *zg)
             best_k = k;
         }
     }
+
+    *out_cost = best_cost;
+    return best_k;
+}
+
+static int encode_group_u8(hz_bw_t *bw, const uint16_t *zg)
+{
+    uint32_t cost;
+    unsigned int i, best_k = select_group_u8(zg, &cost);
+    (void)cost;
 
     if (hz_bw_write(bw, best_k, 3u) != HZ_OK) {
         return HZ_ERR_TRUNC;
@@ -379,6 +391,43 @@ static int encode_plane_u8(const uint8_t *cur, const uint8_t *prev,
                 return HZ_ERR_TRUNC;
             }
 
+#if HZ_EXPERIMENT_RICE_COST
+            if (is_pframe) {
+                uint16_t z_spatial[256], z_temporal[256];
+                uint32_t sad_t = 0u, sad_s = 0u, bits_t = 0u, bits_s = 0u;
+                for (r = 0u; r < tile_h; ++r) {
+                    for (c = 0u; c < tile_w; ++c) {
+                        uint32_t x = x0 + c, y = y0 + r;
+                        size_t idx = (size_t)y * stride + (size_t)x;
+                        int32_t v = (int32_t)cur[idx];
+                        int32_t dt = v - (int32_t)prev[idx];
+                        int32_t ds = v - med_predict_u8(cur, width, x, y);
+                        z_temporal[r * tile_w + c] = zz_u8_enc(dt);
+                        z_spatial[r * tile_w + c] = zz_u8_enc(ds);
+                        sad_t += (uint32_t)iabs32(dt);
+                        sad_s += (uint32_t)iabs32(ds);
+                    }
+                }
+                for (g = 0u; g < 16u; ++g) {
+                    uint32_t ct, cs;
+                    (void)select_group_u8(z_temporal + g * 16u, &ct);
+                    (void)select_group_u8(z_spatial + g * 16u, &cs);
+                    bits_t += ct;
+                    bits_s += cs;
+                }
+                use_temporal = (bits_t < bits_s) || (bits_t == bits_s && sad_t < sad_s);
+                if (hz_bw_write(&bw, use_temporal ? 1u : 0u, 1u) != HZ_OK) return HZ_ERR_TRUNC;
+                memcpy(z, use_temporal ? z_temporal : z_spatial, sizeof(z));
+            } else {
+                for (r = 0u; r < tile_h; ++r) {
+                    for (c = 0u; c < tile_w; ++c) {
+                        uint32_t x = x0 + c, y = y0 + r;
+                        size_t idx = (size_t)y * stride + (size_t)x;
+                        z[r * tile_w + c] = zz_u8_enc((int32_t)cur[idx] - med_predict_u8(cur, width, x, y));
+                    }
+                }
+            }
+#else
             if (is_pframe) {
                 uint32_t sad_t = 0u, sad_s = 0u;
                 for (r = 0u; r < tile_h; ++r) {
@@ -407,6 +456,8 @@ static int encode_plane_u8(const uint8_t *cur, const uint8_t *prev,
                     z[r * tile_w + c] = zz_u8_enc((int32_t)cur[idx] - base);
                 }
             }
+
+#endif
 
             for (g = 0u; g < 16u; ++g) {
                 int rc = encode_group_u8(&bw, &z[g * 16u]);
@@ -559,7 +610,7 @@ static int tile_equal_u16(const uint16_t *cur, const uint16_t *prev, size_t stri
     return 1;
 }
 
-static int encode_group16_u16(hz_bw_t *bw, const uint32_t *zg, unsigned int raw_bits)
+static unsigned int select_group16_u16(const uint32_t *zg, unsigned int raw_bits, uint32_t *out_cost)
 {
     unsigned int best_k = 15u;
     uint32_t best_cost = 4u + 16u * raw_bits;
@@ -581,6 +632,16 @@ static int encode_group16_u16(hz_bw_t *bw, const uint32_t *zg, unsigned int raw_
             best_k = k;
         }
     }
+
+    *out_cost = best_cost;
+    return best_k;
+}
+
+static int encode_group16_u16(hz_bw_t *bw, const uint32_t *zg, unsigned int raw_bits)
+{
+    uint32_t cost;
+    unsigned int i, best_k = select_group16_u16(zg, raw_bits, &cost);
+    (void)cost;
 
     if (hz_bw_write(bw, best_k, 4u) != HZ_OK) {
         return HZ_ERR_TRUNC;
@@ -694,6 +755,44 @@ static int encode_plane_u16(const uint16_t *cur, const uint16_t *prev,
                 return HZ_ERR_TRUNC;
             }
 
+#if HZ_EXPERIMENT_RICE_COST
+            if (is_pframe) {
+                uint32_t z_spatial[256], z_temporal[256];
+                uint64_t sad_t = 0u, sad_s = 0u;
+                uint32_t bits_t = 0u, bits_s = 0u;
+                for (r = 0u; r < 16u; ++r) {
+                    for (c = 0u; c < 16u; ++c) {
+                        uint32_t x = x0 + c, y = y0 + r;
+                        size_t idx = (size_t)y * stride + (size_t)x;
+                        int32_t v = (int32_t)cur[idx];
+                        int32_t dt = v - (int32_t)prev[idx];
+                        int32_t ds = v - med_predict_u16(cur, pad_w, x, y, max_val, mid_val);
+                        z_temporal[r * 16u + c] = zz_u16_enc(dt);
+                        z_spatial[r * 16u + c] = zz_u16_enc(ds);
+                        sad_t += (uint64_t)iabs32(dt);
+                        sad_s += (uint64_t)iabs32(ds);
+                    }
+                }
+                for (g = 0u; g < 16u; ++g) {
+                    uint32_t ct, cs;
+                    (void)select_group16_u16(z_temporal + g * 16u, raw_bits, &ct);
+                    (void)select_group16_u16(z_spatial + g * 16u, raw_bits, &cs);
+                    bits_t += ct;
+                    bits_s += cs;
+                }
+                use_temporal = (bits_t < bits_s) || (bits_t == bits_s && sad_t < sad_s);
+                if (hz_bw_write(&bw, use_temporal ? 1u : 0u, 1u) != HZ_OK) return HZ_ERR_TRUNC;
+                memcpy(z, use_temporal ? z_temporal : z_spatial, sizeof(z));
+            } else {
+                for (r = 0u; r < 16u; ++r) {
+                    for (c = 0u; c < 16u; ++c) {
+                        uint32_t x = x0 + c, y = y0 + r;
+                        size_t idx = (size_t)y * stride + (size_t)x;
+                        z[r * 16u + c] = zz_u16_enc((int32_t)cur[idx] - med_predict_u16(cur, pad_w, x, y, max_val, mid_val));
+                    }
+                }
+            }
+#else
             if (is_pframe) {
                 uint64_t sad_t = 0u, sad_s = 0u;
                 for (r = 0u; r < 16u; ++r) {
@@ -722,6 +821,8 @@ static int encode_plane_u16(const uint16_t *cur, const uint16_t *prev,
                     z[r * 16u + c] = zz_u16_enc((int32_t)cur[idx] - base);
                 }
             }
+
+#endif
 
             for (g = 0u; g < 16u; ++g) {
                 int rc = encode_group16_u16(&bw, &z[g * 16u], raw_bits);

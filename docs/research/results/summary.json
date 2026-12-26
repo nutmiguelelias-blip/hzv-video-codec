@@ -1,0 +1,3175 @@
+{
+  "comparisons": [
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.6859602223400652,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.911380555900454,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.1807134911556956,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.253003064318825,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.6903838349057843,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.6612521236369036,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 4.642090606540439,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": 19.554218062766626,
+      "encode_time_delta_percent": 1011.0821279308059,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.1759480189792226,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 4.703140824671981,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.8643365521486173,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": 2.3713710836447355,
+      "encode_time_delta_percent": 12.116063683166622,
+      "psnr_y_delta_db": 0.16657049999437845,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 2.3713710836447355,
+      "encode_time_delta_percent": 9.24823408948663,
+      "psnr_y_delta_db": 0.16657049999437845,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 2.3713710836447355,
+      "encode_time_delta_percent": 11.986350442313398,
+      "psnr_y_delta_db": 0.16657049999437845,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 2.3713710836447355,
+      "encode_time_delta_percent": 5.950449173192829,
+      "psnr_y_delta_db": 0.16657049999437845,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -69.15061799367635,
+      "encode_time_delta_percent": 26.098434071241506,
+      "psnr_y_delta_db": -0.7683676771206258,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.232944280578696,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.1627863292249296,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.9412111880434466,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": 2.339858681802376,
+      "encode_time_delta_percent": 4.869335356138449,
+      "psnr_y_delta_db": 0.2428450325692708,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 2.339858681802376,
+      "encode_time_delta_percent": 3.554277655436633,
+      "psnr_y_delta_db": 0.2428450325692708,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 2.339858681802376,
+      "encode_time_delta_percent": 5.190046238090673,
+      "psnr_y_delta_db": 0.2428450325692708,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 2.339858681802376,
+      "encode_time_delta_percent": 4.6633183846501725,
+      "psnr_y_delta_db": 0.2428450325692708,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -67.78060928993396,
+      "encode_time_delta_percent": 21.70391866726773,
+      "psnr_y_delta_db": 1.6591451753285824,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.08994387119343195,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.1166307274138596,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.5447876197979484,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 0.8467489023625374,
+      "encode_time_delta_percent": 9.029574676716766,
+      "psnr_y_delta_db": 0.23251215170591877,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.8467489023625374,
+      "encode_time_delta_percent": 8.94913009229028,
+      "psnr_y_delta_db": 0.23251215170591877,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.8467489023625374,
+      "encode_time_delta_percent": 2.919420715864529,
+      "psnr_y_delta_db": 0.23251215170591877,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.8467489023625374,
+      "encode_time_delta_percent": -0.19970670016555836,
+      "psnr_y_delta_db": 0.23251215170591877,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -62.81099728204056,
+      "encode_time_delta_percent": 29.503715896310624,
+      "psnr_y_delta_db": 5.077348493500921,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.7756375718601114,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.713919620222526,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.0402654878182056,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": -0.9453781512605008,
+      "encode_time_delta_percent": 3.867964838248872,
+      "psnr_y_delta_db": 0.06484309555187906,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": -0.9453781512605008,
+      "encode_time_delta_percent": 1.5654449955539107,
+      "psnr_y_delta_db": 0.06484309555187906,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -0.9453781512605008,
+      "encode_time_delta_percent": 1.4277905219433062,
+      "psnr_y_delta_db": 0.06484309555187906,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -0.9453781512605008,
+      "encode_time_delta_percent": -0.11101797714077044,
+      "psnr_y_delta_db": 0.06484309555187906,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_static",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -58.00229182582124,
+      "encode_time_delta_percent": 22.48825861053152,
+      "psnr_y_delta_db": 10.104407648065198,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -11.118427752273874,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": -0.062109408853239234,
+      "encode_time_delta_percent": 14.692658743902488,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": -0.062109408853239234,
+      "encode_time_delta_percent": 10.627032689023096,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.5451906645514564,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.2893665255360194,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -0.062109408853239234,
+      "encode_time_delta_percent": 17.577222094113807,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -0.062109408853239234,
+      "encode_time_delta_percent": 11.226089949621244,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": -64.40938285395141,
+      "encode_time_delta_percent": 498.85719336972477,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.2256525267109852,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.7773167850449902,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.7115183873592343,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": 0.6508709496160225,
+      "encode_time_delta_percent": 6.371724642401899,
+      "psnr_y_delta_db": -0.11794380002817206,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.6508709496160225,
+      "encode_time_delta_percent": -1.8323411102890264,
+      "psnr_y_delta_db": -0.11794380002817206,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.6508709496160225,
+      "encode_time_delta_percent": 2.5530323093721607,
+      "psnr_y_delta_db": -0.11794380002817206,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.6508709496160225,
+      "encode_time_delta_percent": 4.754566898223178,
+      "psnr_y_delta_db": -0.11794380002817206,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -76.70912155834426,
+      "encode_time_delta_percent": 13.219206269937889,
+      "psnr_y_delta_db": -1.1359824339139806,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.9474368719567545,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.0865213149122579,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 5.397806318236831,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": 1.3922518159806385,
+      "encode_time_delta_percent": 3.6610855344355597,
+      "psnr_y_delta_db": -0.05075887468769125,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.3922518159806385,
+      "encode_time_delta_percent": 5.2363861332547,
+      "psnr_y_delta_db": -0.05075887468769125,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.3922518159806385,
+      "encode_time_delta_percent": 4.138232921755991,
+      "psnr_y_delta_db": -0.05075887468769125,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.3922518159806385,
+      "encode_time_delta_percent": 1.900813523338507,
+      "psnr_y_delta_db": -0.05075887468769125,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -75.06809927360774,
+      "encode_time_delta_percent": 12.331077119834744,
+      "psnr_y_delta_db": 2.680789040673858,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.8551292914035113,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 12.35383033755415,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.7454744730000415,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 1.5192655805533972,
+      "encode_time_delta_percent": 3.5346319494975464,
+      "psnr_y_delta_db": -0.10740259148110809,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.5192655805533972,
+      "encode_time_delta_percent": 2.6241758024633466,
+      "psnr_y_delta_db": -0.10740259148110809,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.5192655805533972,
+      "encode_time_delta_percent": 4.03075063939955,
+      "psnr_y_delta_db": -0.10740259148110809,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.5192655805533972,
+      "encode_time_delta_percent": 2.328260916142222,
+      "psnr_y_delta_db": -0.10740259148110809,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -73.21890354279803,
+      "encode_time_delta_percent": 4.212404800350034,
+      "psnr_y_delta_db": 6.6165581833266955,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.5018687804218436,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.5528627676804962,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.527312890756784,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": 1.4837898107381786,
+      "encode_time_delta_percent": 4.082898350317632,
+      "psnr_y_delta_db": -0.06909291117786154,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.4837898107381786,
+      "encode_time_delta_percent": 3.7913440655221065,
+      "psnr_y_delta_db": -0.06909291117786154,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.4837898107381786,
+      "encode_time_delta_percent": 4.931056043194726,
+      "psnr_y_delta_db": -0.06909291117786154,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.4837898107381786,
+      "encode_time_delta_percent": 4.303446959572477,
+      "psnr_y_delta_db": -0.06909291117786154,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_motion",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -70.29847332609069,
+      "encode_time_delta_percent": 1.5965389925795437,
+      "psnr_y_delta_db": 11.623745749367679,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 5.095358612951495,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -6.928591181068788,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.722853842382289,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -8.506773300800585,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -8.53607020135928,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.27311685633386595,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -6.31720674170907,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": 17.74177467597209,
+      "encode_time_delta_percent": 974.2281592097656,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.5199402233315182,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -7.103331199776186,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.8736390618118937,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": 1.5731927947769897,
+      "encode_time_delta_percent": 2.1274499923111367,
+      "psnr_y_delta_db": -0.12252053900569138,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.5731927947769897,
+      "encode_time_delta_percent": -0.6361017935691438,
+      "psnr_y_delta_db": -0.12252053900569138,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.5731927947769897,
+      "encode_time_delta_percent": -3.423667122554952,
+      "psnr_y_delta_db": -0.12252053900569138,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.5731927947769897,
+      "encode_time_delta_percent": -2.2773866140616383,
+      "psnr_y_delta_db": -0.12252053900569138,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -54.825768897978456,
+      "encode_time_delta_percent": 26.79748230546386,
+      "psnr_y_delta_db": -3.986002278280015,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 4.1706310302835226,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.8826275511797821,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.6480810104851251,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": 1.1371105560667782,
+      "encode_time_delta_percent": 3.0854581913197343,
+      "psnr_y_delta_db": 0.21877762004788792,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.1371105560667782,
+      "encode_time_delta_percent": 3.5898498176462734,
+      "psnr_y_delta_db": 0.21877762004788792,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.1371105560667782,
+      "encode_time_delta_percent": 3.398911103918234,
+      "psnr_y_delta_db": 0.21877762004788792,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.1371105560667782,
+      "encode_time_delta_percent": 5.373619036857624,
+      "psnr_y_delta_db": 0.21877762004788792,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -48.8234520836072,
+      "encode_time_delta_percent": 38.16965987500234,
+      "psnr_y_delta_db": 0.08094263026612225,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.1537586563026494,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.11055913601661,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.635846507554208,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 0.34944325989101355,
+      "encode_time_delta_percent": 2.2881839738187137,
+      "psnr_y_delta_db": 0.13440548998944735,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.34944325989101355,
+      "encode_time_delta_percent": 0.8775954045884049,
+      "psnr_y_delta_db": 0.13440548998944735,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.34944325989101355,
+      "encode_time_delta_percent": -1.070349905340251,
+      "psnr_y_delta_db": 0.13440548998944735,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.34944325989101355,
+      "encode_time_delta_percent": -0.898017561544473,
+      "psnr_y_delta_db": 0.13440548998944735,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -38.746742478085764,
+      "encode_time_delta_percent": 22.946333222352422,
+      "psnr_y_delta_db": 3.907525226349456,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -4.8830220138723845,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.8213060424287164,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -4.619417866379372,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": 0.9241245136186738,
+      "encode_time_delta_percent": -1.2970355510806497,
+      "psnr_y_delta_db": 0.0863153647321866,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.9241245136186738,
+      "encode_time_delta_percent": -0.22064069286890087,
+      "psnr_y_delta_db": 0.0863153647321866,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.9241245136186738,
+      "encode_time_delta_percent": -1.981835350326877,
+      "psnr_y_delta_db": 0.0863153647321866,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.9241245136186738,
+      "encode_time_delta_percent": 0.16265514765094746,
+      "psnr_y_delta_db": 0.0863153647321866,
+      "byte_identical": false
+    },
+    {
+      "clip": "dev_cuts",
+      "split": "dev",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -29.3450064850843,
+      "encode_time_delta_percent": 30.973191086917893,
+      "psnr_y_delta_db": 7.873384049963079,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.7356787113886014,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 5.793890768697985,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 21.77759956671219,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.0486930568476502,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.0661999193439917,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.6115848084496287,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.4271563480359646,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": 19.246330290567414,
+      "encode_time_delta_percent": 1002.5771634637952,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.296767102944285,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.4572688551120807,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.1648444166662886,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": -2.511481056257181,
+      "encode_time_delta_percent": 3.7103169859258545,
+      "psnr_y_delta_db": -0.4695113018677901,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": -2.511481056257181,
+      "encode_time_delta_percent": -0.28093350416390495,
+      "psnr_y_delta_db": -0.4695113018677901,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -2.511481056257181,
+      "encode_time_delta_percent": 5.246331940142279,
+      "psnr_y_delta_db": -0.4695113018677901,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -2.511481056257181,
+      "encode_time_delta_percent": 0.4881972717744931,
+      "psnr_y_delta_db": -0.4695113018677901,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -69.56802525832377,
+      "encode_time_delta_percent": 28.2295937323058,
+      "psnr_y_delta_db": -1.3175716107153619,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.9256769114574626,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.0142041329102458,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.5697524304235313,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": 3.5075412136092554,
+      "encode_time_delta_percent": 0.419283295684747,
+      "psnr_y_delta_db": 0.36854350617621634,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 3.5075412136092554,
+      "encode_time_delta_percent": 2.188873916991474,
+      "psnr_y_delta_db": 0.36854350617621634,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 3.5075412136092554,
+      "encode_time_delta_percent": 0.6032735029772196,
+      "psnr_y_delta_db": 0.36854350617621634,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 3.5075412136092554,
+      "encode_time_delta_percent": 1.3074736500428452,
+      "psnr_y_delta_db": 0.36854350617621634,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -67.75400444288553,
+      "encode_time_delta_percent": 22.602951173263207,
+      "psnr_y_delta_db": 1.58242306625948,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.08067052096782934,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.3047504560994367,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 8.773034451517447,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 1.9537437955433612,
+      "encode_time_delta_percent": 4.3971081922376865,
+      "psnr_y_delta_db": 0.3940668811332486,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.9537437955433612,
+      "encode_time_delta_percent": 5.084891140227787,
+      "psnr_y_delta_db": 0.3940668811332486,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.9537437955433612,
+      "encode_time_delta_percent": 3.3711312903760504,
+      "psnr_y_delta_db": 0.3940668811332486,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.9537437955433612,
+      "encode_time_delta_percent": 5.042605717139925,
+      "psnr_y_delta_db": 0.3940668811332486,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -63.31185975287781,
+      "encode_time_delta_percent": 20.70381820938314,
+      "psnr_y_delta_db": 5.142701700779604,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.820244371845182,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.6244318373970676,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.7754114817932978,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": -0.6966313579540029,
+      "encode_time_delta_percent": 1.812017846895153,
+      "psnr_y_delta_db": 0.10669833378887006,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": -0.6966313579540029,
+      "encode_time_delta_percent": -1.574144788505405,
+      "psnr_y_delta_db": 0.10669833378887006,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -0.6966313579540029,
+      "encode_time_delta_percent": -0.28025017431730914,
+      "psnr_y_delta_db": 0.10669833378887006,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -0.6966313579540029,
+      "encode_time_delta_percent": 7.0863403472667175,
+      "psnr_y_delta_db": 0.10669833378887006,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_static",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -58.63632025956675,
+      "encode_time_delta_percent": 17.3939807112772,
+      "psnr_y_delta_db": 10.306797773356578,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -10.51265436720823,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": -0.15915144641980294,
+      "encode_time_delta_percent": 8.072069283528528,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": -0.15915144641980294,
+      "encode_time_delta_percent": 14.178684975623245,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -12.433668339452652,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -11.374109854115321,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -0.15915144641980294,
+      "encode_time_delta_percent": 4.244939341516152,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -0.15915144641980294,
+      "encode_time_delta_percent": 7.30446338824684,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": -64.5573540833782,
+      "encode_time_delta_percent": 426.76539050331644,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.6777606244966714,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 3.8110932162185973,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.528522525761089,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": 3.3824218140188433,
+      "encode_time_delta_percent": 3.418947692955343,
+      "psnr_y_delta_db": 0.04085098410590149,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 3.3824218140188433,
+      "encode_time_delta_percent": 2.765113310807066,
+      "psnr_y_delta_db": 0.04085098410590149,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 3.3824218140188433,
+      "encode_time_delta_percent": 5.7532786856669516,
+      "psnr_y_delta_db": 0.04085098410590149,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 3.3824218140188433,
+      "encode_time_delta_percent": 4.701541389519859,
+      "psnr_y_delta_db": 0.04085098410590149,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -73.78883280428788,
+      "encode_time_delta_percent": 17.149636935404565,
+      "psnr_y_delta_db": -0.8659034875885752,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.0989374159195755,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.619473304239728,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.5480913377933225,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": -0.008286377195887429,
+      "encode_time_delta_percent": 1.9008635781527339,
+      "psnr_y_delta_db": 0.00871089357071142,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": -0.008286377195887429,
+      "encode_time_delta_percent": 4.0985487393999875,
+      "psnr_y_delta_db": 0.00871089357071142,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": -0.008286377195887429,
+      "encode_time_delta_percent": 0.24115361823067172,
+      "psnr_y_delta_db": 0.00871089357071142,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": -0.008286377195887429,
+      "encode_time_delta_percent": 5.469364537825538,
+      "psnr_y_delta_db": 0.00871089357071142,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -72.81653960888299,
+      "encode_time_delta_percent": 10.075777612273807,
+      "psnr_y_delta_db": 2.951223613493706,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.048445502434848,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.0252788956727765,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -2.8346010788292353,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 0.056073456227667684,
+      "encode_time_delta_percent": 0.05036169168646243,
+      "psnr_y_delta_db": -0.09964358873546075,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.056073456227667684,
+      "encode_time_delta_percent": 0.21191824844617457,
+      "psnr_y_delta_db": -0.09964358873546075,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.056073456227667684,
+      "encode_time_delta_percent": -1.8847563819034074,
+      "psnr_y_delta_db": -0.09964358873546075,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.056073456227667684,
+      "encode_time_delta_percent": -1.6261802340928555,
+      "psnr_y_delta_db": -0.09964358873546075,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -71.18875727202636,
+      "encode_time_delta_percent": 2.069633018597794,
+      "psnr_y_delta_db": 6.622706068980669,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.12258675218107529,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.13495713550899513,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.9777305842198825,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": 1.8329687933212213,
+      "encode_time_delta_percent": 3.979266543376503,
+      "psnr_y_delta_db": -0.0753362701018645,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.8329687933212213,
+      "encode_time_delta_percent": 3.4523813072728116,
+      "psnr_y_delta_db": -0.0753362701018645,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.8329687933212213,
+      "encode_time_delta_percent": 0.41385053563427476,
+      "psnr_y_delta_db": -0.0753362701018645,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.8329687933212213,
+      "encode_time_delta_percent": 2.3279499176696916,
+      "psnr_y_delta_db": -0.0753362701018645,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_motion",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -68.67317704322109,
+      "encode_time_delta_percent": 3.110552693658275,
+      "psnr_y_delta_db": 11.423599450135349,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 4.2921827738656715,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.440075674875719,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -9.178064832870458,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.8783977752725223,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.345868021061593,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.906758295278223,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -7.653925693302488,
+      "psnr_y_delta_db": null,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "l20",
+      "q": 0,
+      "variant": "ffv1",
+      "bytes_delta_percent": 17.781424351821464,
+      "encode_time_delta_percent": 976.200547287918,
+      "psnr_y_delta_db": null,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.8940320468910246,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 1.3344064465897532,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.2263149861518987,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd",
+      "bytes_delta_percent": 4.214248876445881,
+      "encode_time_delta_percent": 2.331871338144409,
+      "psnr_y_delta_db": 0.20602972021594468,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 4.214248876445881,
+      "encode_time_delta_percent": 3.612504450470455,
+      "psnr_y_delta_db": 0.20602972021594468,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 4.214248876445881,
+      "encode_time_delta_percent": 2.778249359290008,
+      "psnr_y_delta_db": 0.20602972021594468,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 4.214248876445881,
+      "encode_time_delta_percent": 3.3076394774668394,
+      "psnr_y_delta_db": 0.20602972021594468,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 45,
+      "variant": "x264",
+      "bytes_delta_percent": -55.190451631916304,
+      "encode_time_delta_percent": 36.66012119897917,
+      "psnr_y_delta_db": -2.8086785193785175,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -3.654332977302166,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.7369714221448054,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 6.262920063087307,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd",
+      "bytes_delta_percent": 2.834793859907081,
+      "encode_time_delta_percent": -1.0968617510399237,
+      "psnr_y_delta_db": 0.46994074560714694,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 2.834793859907081,
+      "encode_time_delta_percent": 2.4133429712105636,
+      "psnr_y_delta_db": 0.46994074560714694,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 2.834793859907081,
+      "encode_time_delta_percent": 0.36285329933305466,
+      "psnr_y_delta_db": 0.46994074560714694,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 2.834793859907081,
+      "encode_time_delta_percent": 0.7477137285239133,
+      "psnr_y_delta_db": 0.46994074560714694,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 65,
+      "variant": "x264",
+      "bytes_delta_percent": -50.56166558842556,
+      "encode_time_delta_percent": 25.31684618202883,
+      "psnr_y_delta_db": 0.4368390195149843,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -1.782128436641639,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.199338952099672,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.05338129946174108,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd",
+      "bytes_delta_percent": 1.6708569034150411,
+      "encode_time_delta_percent": 2.4599354104807514,
+      "psnr_y_delta_db": 0.34496063167257063,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 1.6708569034150411,
+      "encode_time_delta_percent": 2.557954720530864,
+      "psnr_y_delta_db": 0.34496063167257063,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 1.6708569034150411,
+      "encode_time_delta_percent": 1.9349942625960015,
+      "psnr_y_delta_db": 0.34496063167257063,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 1.6708569034150411,
+      "encode_time_delta_percent": 3.6095515986319437,
+      "psnr_y_delta_db": 0.34496063167257063,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 80,
+      "variant": "x264",
+      "bytes_delta_percent": -41.44144144144144,
+      "encode_time_delta_percent": 26.67864128029116,
+      "psnr_y_delta_db": 4.089885749619889,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 2.868907131259313,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": 0.22444427447763093,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rice_copy",
+      "bytes_delta_percent": 0.0,
+      "encode_time_delta_percent": -0.6185169583568073,
+      "psnr_y_delta_db": 0.0,
+      "byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd",
+      "bytes_delta_percent": 0.9057885549841993,
+      "encode_time_delta_percent": 2.527491123345871,
+      "psnr_y_delta_db": 0.18082540304593664,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_copy",
+      "bytes_delta_percent": 0.9057885549841993,
+      "encode_time_delta_percent": 5.958029804809906,
+      "psnr_y_delta_db": 0.18082540304593664,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice",
+      "bytes_delta_percent": 0.9057885549841993,
+      "encode_time_delta_percent": 1.6520014214909562,
+      "psnr_y_delta_db": 0.18082540304593664,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "rd_rice_copy",
+      "bytes_delta_percent": 0.9057885549841993,
+      "encode_time_delta_percent": 3.268063257522136,
+      "psnr_y_delta_db": 0.18082540304593664,
+      "byte_identical": false
+    },
+    {
+      "clip": "exam_cuts",
+      "split": "exam",
+      "mode": "v20",
+      "q": 92,
+      "variant": "x264",
+      "bytes_delta_percent": -32.117752512147945,
+      "encode_time_delta_percent": 26.75432444691157,
+      "psnr_y_delta_db": 7.8478969682004305,
+      "byte_identical": false
+    }
+  ],
+  "bd_rate": [
+    {
+      "clip": "dev_cuts",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rd",
+      "status": "ok",
+      "percent": 0.002537887153769605,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": 0.002537887153769605,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": 0.002537887153769605,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": 0.002537887153769605,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_cuts",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -48.98136084518428,
+      "psnr_interval": [
+        30.753061198964975,
+        35.23082240961376
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.522045190382634,
+        32.50328990945139
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rd",
+      "status": "ok",
+      "percent": 2.2892915097097735,
+      "psnr_interval": [
+        28.522045190382634,
+        32.43419699827353
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": 2.2892915097097735,
+      "psnr_interval": [
+        28.522045190382634,
+        32.43419699827353
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": 2.2892915097097735,
+      "psnr_interval": [
+        28.522045190382634,
+        32.43419699827353
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": 2.2892915097097735,
+      "psnr_interval": [
+        28.522045190382634,
+        32.43419699827353
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.522045190382634,
+        32.50328990945139
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.522045190382634,
+        32.50328990945139
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_motion",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -78.4112577753375,
+      "psnr_interval": [
+        28.522045190382634,
+        32.50328990945139
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.475603804114918,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rd",
+      "status": "ok",
+      "percent": 0.3034430884869217,
+      "psnr_interval": [
+        29.642174304109297,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": 0.3034430884869217,
+      "psnr_interval": [
+        29.642174304109297,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": 0.3034430884869217,
+      "psnr_interval": [
+        29.642174304109297,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": 0.3034430884869217,
+      "psnr_interval": [
+        29.642174304109297,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.475603804114918,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.475603804114918,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "dev_static",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -70.10406387137506,
+      "psnr_interval": [
+        29.475603804114918,
+        34.223718230744126
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.473993243837988,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rd",
+      "status": "ok",
+      "percent": -0.33958390594913784,
+      "psnr_interval": [
+        29.680022964053933,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": -0.33958390594913784,
+      "psnr_interval": [
+        29.680022964053933,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": -0.33958390594913784,
+      "psnr_interval": [
+        29.680022964053933,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": -0.33958390594913784,
+      "psnr_interval": [
+        29.680022964053933,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.473993243837988,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.473993243837988,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_cuts",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -51.57011982400699,
+      "psnr_interval": [
+        29.473993243837988,
+        34.62729225078857
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.621530342534367,
+        32.93941791721168
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rd",
+      "status": "ok",
+      "percent": 1.0452878070197296,
+      "psnr_interval": [
+        28.66238132664027,
+        32.86408164710981
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": 1.0452878070197296,
+      "psnr_interval": [
+        28.66238132664027,
+        32.86408164710981
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": 1.0452878070197296,
+      "psnr_interval": [
+        28.66238132664027,
+        32.86408164710981
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": 1.0452878070197296,
+      "psnr_interval": [
+        28.66238132664027,
+        32.86408164710981
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.621530342534367,
+        32.93941791721168
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        28.621530342534367,
+        32.93941791721168
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_motion",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -76.5635678172356,
+      "psnr_interval": [
+        28.621530342534367,
+        32.93941791721168
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rd",
+      "status": "ok",
+      "percent": 0.33038091946874204,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rd_copy",
+      "status": "ok",
+      "percent": 0.33038091946874204,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rd_rice",
+      "status": "ok",
+      "percent": 0.33038091946874204,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rd_rice_copy",
+      "status": "ok",
+      "percent": 0.33038091946874204,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rice",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "rice_copy",
+      "status": "ok",
+      "percent": 0.0,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    },
+    {
+      "clip": "exam_static",
+      "variant": "x264",
+      "status": "ok",
+      "percent": -69.95191310057476,
+      "psnr_interval": [
+        29.829139232299333,
+        34.68684294026522
+      ],
+      "interpolation": "PCHIP log(bytes), no extrapolation"
+    }
+  ],
+  "scope": "procedural SDR corpus; not natural video or GPU throughput"
+}

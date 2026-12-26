@@ -10,7 +10,9 @@
  *
  * License: Apache-2.0
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hz_portable.h"
 

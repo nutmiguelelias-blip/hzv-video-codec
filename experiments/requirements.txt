@@ -1,0 +1,6 @@
+# Versions used in the recorded experiment; upstream codecs have no such dependency.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==12.3.0
+scikit-image==0.25.2
+lazy-loader==0.4

@@ -1,0 +1,2569 @@
+{
+  "scope": "512x512 grayscale procedural, 24frames, GOP12, q80, scalar CPU, CLI wall time",
+  "warmups": 2,
+  "repeats": 11,
+  "seed": 519320,
+  "binary_sha256": {
+    "baseline": "44beb81d30fad5cbe0cb58d06a24c6b193226ff32ce3a29accbad9af32522521",
+    "copy": "721c8a96f9c71cd2c49ebb4a6c56ee4c4e5b69e100ad3a2ed39bc606d8b4eb91"
+  },
+  "summary": [
+    {
+      "clip": "exam_static",
+      "time_delta_percent": 0.670796369752269,
+      "min_pair_percent": -7.157941093682629,
+      "max_pair_percent": 11.977757260634746,
+      "baseline_median_seconds": 0.7277459020001515,
+      "copy_median_seconds": 0.7225825129999066,
+      "all_byte_identical": true
+    },
+    {
+      "clip": "exam_motion",
+      "time_delta_percent": 1.1128725321889021,
+      "min_pair_percent": -10.308397690145254,
+      "max_pair_percent": 3.5066204793028355,
+      "baseline_median_seconds": 0.9463715239999146,
+      "copy_median_seconds": 0.9594792630000484,
+      "all_byte_identical": true
+    },
+    {
+      "clip": "exam_cuts",
+      "time_delta_percent": 1.3864544494618825,
+      "min_pair_percent": -3.468419371467646,
+      "max_pair_percent": 8.859193229370987,
+      "baseline_median_seconds": 0.7142769100000805,
+      "copy_median_seconds": 0.7241800340002555,
+      "all_byte_identical": true
+    }
+  ],
+  "records": [
+    {
+      "clip": "exam_static",
+      "repeat": 1,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7217671329999575,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7213309999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7459224499998527,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7452329999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 2,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7228531689997908,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.721902,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.713435010000012,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.712872,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 3,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.720996858000035,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7197709999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7170760049998535,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7163999999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 4,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7279799480002112,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.724954,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7116644529996847,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7111379999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 5,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7225825129999066,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.721627,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7782922110000072,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7752789999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 6,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7167617800000698,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.716154,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7215697920000821,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7208249999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 7,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7305316010001661,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.726708,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7161778149998099,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.715575,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 8,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7174956459998612,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.716831,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7277459020001515,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.72486,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 9,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7162268040001436,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7151129999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.733489677000307,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.725726,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 10,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7336965340000461,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.731467,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7726661520000562,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7714179999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_static",
+      "repeat": 11,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.839484875999915,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.8326279999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+            "/workspace/hzv-copy-validation/exam_static-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7496889529998043,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7487649999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "be3136e3f7a7c14c91932695f12ba03a2ca67f17516db2ca380b30182b89faa6"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 1,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9429286649997266,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.94221,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9606814640001176,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.958181,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 2,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9560204559998056,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.955406,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9463715239999146,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9405939999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 3,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9388025759999437,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.937975,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9492502519997288,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.946419,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 4,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9685270539998783,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9678659999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9524242759998742,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.949645,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 5,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9642142339998827,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9627129999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9886348229997566,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9846429999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 6,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9986953719999292,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9981909999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 1.0150685330004308,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 1.0063739999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 7,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9846414370003913,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.984011,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9300972649998585,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.929534,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 8,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9455101339999601,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9412659999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9304760780000834,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.929994,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 9,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9594792630000484,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.956523,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 1.0697537319997537,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 1.068997,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 10,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9752688319999834,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9739289999999999,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9422284560000662,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.937452,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_motion",
+      "repeat": 11,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9338399869998284,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9328269999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+            "/workspace/hzv-copy-validation/exam_motion-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.9348436629998105,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.9340439999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "d2cf43f8f03bbbe7ff8d920ccf547afec2ab1c75ae210b9d2958627a0d79db05"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 1,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.710586155999863,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.709765,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7449770779999199,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.738377,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 2,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7495094609998887,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.749045,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7350647960001879,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7339349999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 3,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7512598739999703,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.746452,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7252030310000919,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.724089,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 4,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7289342869999018,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.728337,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7935119840003608,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7556189999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 5,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7142769100000805,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.713438,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7241800340002555,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.722762,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 6,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7340238419997149,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7331989999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7173836110000593,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7161799999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 7,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7112214059998223,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7099809999999999,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7154551890002949,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7149089999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 8,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7132770309999614,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.712332,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7171933409999838,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.716703,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 9,
+      "pair": {
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7241048370001408,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.722998,
+          "returncode": 0
+        },
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7140204480001557,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.713339,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 10,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7162454439999237,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.715181,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7132170230001975,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.712804,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    },
+    {
+      "clip": "exam_cuts",
+      "repeat": 11,
+      "pair": {
+        "baseline": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/baseline/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-baseline.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.7142020739997861,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.712235,
+          "returncode": 0
+        },
+        "copy": {
+          "command": [
+            "/workspace/hzv-experiment-v1/builds/copy/hz",
+            "video",
+            "encode",
+            "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+            "/workspace/hzv-copy-validation/exam_cuts-copy.hzv",
+            "--mode",
+            "v20",
+            "--quality",
+            "80",
+            "--gop",
+            "12"
+          ],
+          "seconds": 0.726157102000343,
+          "max_rss_bytes": 54050816,
+          "cpu_seconds": 0.7256549999999999,
+          "returncode": 0
+        }
+      },
+      "sha256": "f767bfc577653fad43724ed9cae9eb0ed08bae75e1530660d9584c4d24054c9a"
+    }
+  ],
+  "manifest": {
+    "protocol": "hzv-vida-lego-1",
+    "scope": "procedural grayscale SDR; not natural video",
+    "split_seeds": {
+      "exam": 831527
+    },
+    "clips": [
+      {
+        "id": "exam_static",
+        "split": "exam",
+        "family": "static",
+        "input": "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+        "y4m": "/workspace/hzv-copy-validation/corpus/exam_static/input.y4m",
+        "metadata": {
+          "protocol": "hzv-vida-lego-1",
+          "id": "exam_static",
+          "split": "exam",
+          "family": "static",
+          "seed": 831527,
+          "width": 512,
+          "height": 512,
+          "frame_count": 24,
+          "fps": 24,
+          "bit_depth": 8,
+          "chroma": "420",
+          "color_range": "full",
+          "content": "grayscale procedural; neutral U and V",
+          "carta_scope": "known-position patches, modified targets; no page registration",
+          "frames": [
+            {
+              "index": 0,
+              "pts_us": 0,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "pts_us": 41667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "pts_us": 83333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "pts_us": 125000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "pts_us": 166667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "pts_us": 208333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "pts_us": 250000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "pts_us": 291667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "pts_us": 333333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "pts_us": 375000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 10,
+              "pts_us": 416667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 11,
+              "pts_us": 458333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 12,
+              "pts_us": 500000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 13,
+              "pts_us": 541667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 14,
+              "pts_us": 583333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 15,
+              "pts_us": 625000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 16,
+              "pts_us": 666667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 17,
+              "pts_us": 708333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 18,
+              "pts_us": 750000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 19,
+              "pts_us": 791667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 20,
+              "pts_us": 833333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 21,
+              "pts_us": 875000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 22,
+              "pts_us": 916667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            },
+            {
+              "index": 23,
+              "pts_us": 958333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/static/831527/scene0"
+                }
+              ]
+            }
+          ],
+          "input_sha256": "ebc1700f730823dffe1df78fb4fa374eb3e47426d4eb7034124f1cb0c498fe8c"
+        },
+        "metadata_path": "/workspace/hzv-copy-validation/corpus/exam_static/metadata.json",
+        "width": 512,
+        "height": 512,
+        "frames": 24,
+        "fps": 24,
+        "sha256": "ebc1700f730823dffe1df78fb4fa374eb3e47426d4eb7034124f1cb0c498fe8c"
+      },
+      {
+        "id": "exam_motion",
+        "split": "exam",
+        "family": "motion",
+        "input": "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+        "y4m": "/workspace/hzv-copy-validation/corpus/exam_motion/input.y4m",
+        "metadata": {
+          "protocol": "hzv-vida-lego-1",
+          "id": "exam_motion",
+          "split": "exam",
+          "family": "motion",
+          "seed": 832536,
+          "width": 512,
+          "height": 512,
+          "frame_count": 24,
+          "fps": 24,
+          "bit_depth": 8,
+          "chroma": "420",
+          "color_range": "full",
+          "content": "grayscale procedural; neutral U and V",
+          "carta_scope": "known-position patches, modified targets; no page registration",
+          "frames": [
+            {
+              "index": 0,
+              "pts_us": 0,
+              "patches": [
+                {
+                  "left": 84,
+                  "top": 84,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "pts_us": 41667,
+              "patches": [
+                {
+                  "left": 87,
+                  "top": 86,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "pts_us": 83333,
+              "patches": [
+                {
+                  "left": 90,
+                  "top": 88,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "pts_us": 125000,
+              "patches": [
+                {
+                  "left": 93,
+                  "top": 90,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "pts_us": 166667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 92,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "pts_us": 208333,
+              "patches": [
+                {
+                  "left": 99,
+                  "top": 94,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "pts_us": 250000,
+              "patches": [
+                {
+                  "left": 102,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "pts_us": 291667,
+              "patches": [
+                {
+                  "left": 105,
+                  "top": 98,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "pts_us": 333333,
+              "patches": [
+                {
+                  "left": 108,
+                  "top": 100,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "pts_us": 375000,
+              "patches": [
+                {
+                  "left": 86,
+                  "top": 102,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 10,
+              "pts_us": 416667,
+              "patches": [
+                {
+                  "left": 89,
+                  "top": 104,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 11,
+              "pts_us": 458333,
+              "patches": [
+                {
+                  "left": 92,
+                  "top": 106,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 12,
+              "pts_us": 500000,
+              "patches": [
+                {
+                  "left": 95,
+                  "top": 108,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 13,
+              "pts_us": 541667,
+              "patches": [
+                {
+                  "left": 98,
+                  "top": 85,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 14,
+              "pts_us": 583333,
+              "patches": [
+                {
+                  "left": 101,
+                  "top": 87,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 15,
+              "pts_us": 625000,
+              "patches": [
+                {
+                  "left": 104,
+                  "top": 89,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 16,
+              "pts_us": 666667,
+              "patches": [
+                {
+                  "left": 107,
+                  "top": 91,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 17,
+              "pts_us": 708333,
+              "patches": [
+                {
+                  "left": 85,
+                  "top": 93,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 18,
+              "pts_us": 750000,
+              "patches": [
+                {
+                  "left": 88,
+                  "top": 95,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 19,
+              "pts_us": 791667,
+              "patches": [
+                {
+                  "left": 91,
+                  "top": 97,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 20,
+              "pts_us": 833333,
+              "patches": [
+                {
+                  "left": 94,
+                  "top": 99,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 21,
+              "pts_us": 875000,
+              "patches": [
+                {
+                  "left": 97,
+                  "top": 101,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 22,
+              "pts_us": 916667,
+              "patches": [
+                {
+                  "left": 100,
+                  "top": 103,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            },
+            {
+              "index": 23,
+              "pts_us": 958333,
+              "patches": [
+                {
+                  "left": 103,
+                  "top": 105,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/motion/832536/scene0"
+                }
+              ]
+            }
+          ],
+          "input_sha256": "544127b7fb4e3a2208c476c25a1f9de230da132e3159f0655926c646ca363add"
+        },
+        "metadata_path": "/workspace/hzv-copy-validation/corpus/exam_motion/metadata.json",
+        "width": 512,
+        "height": 512,
+        "frames": 24,
+        "fps": 24,
+        "sha256": "544127b7fb4e3a2208c476c25a1f9de230da132e3159f0655926c646ca363add"
+      },
+      {
+        "id": "exam_cuts",
+        "split": "exam",
+        "family": "cuts",
+        "input": "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+        "y4m": "/workspace/hzv-copy-validation/corpus/exam_cuts/input.y4m",
+        "metadata": {
+          "protocol": "hzv-vida-lego-1",
+          "id": "exam_cuts",
+          "split": "exam",
+          "family": "cuts",
+          "seed": 833545,
+          "width": 512,
+          "height": 512,
+          "frame_count": 24,
+          "fps": 24,
+          "bit_depth": 8,
+          "chroma": "420",
+          "color_range": "full",
+          "content": "grayscale procedural; neutral U and V",
+          "carta_scope": "known-position patches, modified targets; no page registration",
+          "frames": [
+            {
+              "index": 0,
+              "pts_us": 0,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "pts_us": 41667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "pts_us": 83333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "pts_us": 125000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "pts_us": 166667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "pts_us": 208333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "pts_us": 250000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "pts_us": 291667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "pts_us": 333333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "pts_us": 375000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 10,
+              "pts_us": 416667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 11,
+              "pts_us": 458333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene0"
+                }
+              ]
+            },
+            {
+              "index": 12,
+              "pts_us": 500000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 13,
+              "pts_us": 541667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 14,
+              "pts_us": 583333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 15,
+              "pts_us": 625000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 16,
+              "pts_us": 666667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 17,
+              "pts_us": 708333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 18,
+              "pts_us": 750000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 19,
+              "pts_us": 791667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 20,
+              "pts_us": 833333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 21,
+              "pts_us": 875000,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 22,
+              "pts_us": 916667,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            },
+            {
+              "index": 23,
+              "pts_us": 958333,
+              "patches": [
+                {
+                  "left": 96,
+                  "top": 96,
+                  "side": 320,
+                  "n": 40,
+                  "namespace": "hzv-vida-lego-1/exam/cuts/833545/scene1"
+                }
+              ]
+            }
+          ],
+          "input_sha256": "4d6175dc483b71fef695089f40fdd55990ab4e8c6ccccbb189d771a7fa5b2475"
+        },
+        "metadata_path": "/workspace/hzv-copy-validation/corpus/exam_cuts/metadata.json",
+        "width": 512,
+        "height": 512,
+        "frames": 24,
+        "fps": 24,
+        "sha256": "4d6175dc483b71fef695089f40fdd55990ab4e8c6ccccbb189d771a7fa5b2475"
+      }
+    ],
+    "vendor_manifest_sha256": "93ef886e38a87db248427bd5a2ea939c4ec395580e2d12b7d2809b96cde7f8b1"
+  },
+  "note": "Pair min/max is observed variation, not confidence interval or proof of general speedup."
+}

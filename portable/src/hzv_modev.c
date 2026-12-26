@@ -7,7 +7,9 @@
  *
  * License: Apache-2.0
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hzv_internal.h"
 
@@ -195,13 +197,86 @@ static float est_mv_bits_v12(int32_t dx, int32_t dy, int32_t tdx, int32_t tdy)
     return 4.8f + 2.0f * (float)bl;
 }
 
+/* Experimental rate proxy, not an exact simulation of the range coder.
+ * Context = sub-band and FP16 scale bin. Positive pseudocounts and bounded
+ * rescaling prevent zero probabilities/overflow. State belongs to one plane
+ * encode call; only emitted AC magnitudes from earlier tiles train it.
+ * The snapshot of costs is frozen during candidate trials and reconstruction
+ * of one tile, so candidate evaluation cannot train or perturb the model. */
+#if HZ_EXPERIMENT_RD_CONTEXT
+typedef struct {
+    uint32_t count[4][4][5];
+    uint32_t total[4][4];
+} RdMagModel;
+
+static unsigned int rd_scale_bin(uint16_t sc)
+{
+    int e = (int)((sc >> 10) & 31u) - 13;
+    if (e < 0) return 0u;
+    if (e < 2) return 1u;
+    if (e < 4) return 2u;
+    return 3u;
+}
+
+static void rd_model_init(RdMagModel *model)
+{
+    unsigned int b, c, m;
+    for (b = 0u; b < 4u; ++b) {
+        for (c = 0u; c < 4u; ++c) {
+            model->count[b][c][0] = 16u << b;
+            model->count[b][c][1] = 8u;
+            model->count[b][c][2] = 4u;
+            model->count[b][c][3] = 2u;
+            model->count[b][c][4] = 1u;
+            model->total[b][c] = 0u;
+            for (m = 0u; m < 5u; ++m) model->total[b][c] += model->count[b][c][m];
+        }
+    }
+}
+
+static void rd_model_rates(const RdMagModel *model, float rates[4][4][5])
+{
+    unsigned int b, c, m;
+    for (b = 0u; b < 4u; ++b) {
+        for (c = 0u; c < 4u; ++c) {
+            for (m = 0u; m < 5u; ++m) {
+                /* Sign is a bypass bit only for a nonzero magnitude. */
+                rates[b][c][m] = log2f((float)model->total[b][c] /
+                    (float)model->count[b][c][m]) + (m != 0u ? 1.0f : 0.0f);
+            }
+        }
+    }
+}
+
+static void rd_model_observe(RdMagModel *model, unsigned int band, uint16_t scale, unsigned int mag)
+{
+    unsigned int c = rd_scale_bin(scale), m;
+    model->count[band][c][mag]++;
+    model->total[band][c]++;
+    if (model->total[band][c] >= 4096u) {
+        model->total[band][c] = 0u;
+        for (m = 0u; m < 5u; ++m) {
+            model->count[band][c][m] = (model->count[band][c][m] + 1u) >> 1;
+            model->total[band][c] += model->count[band][c][m];
+        }
+    }
+}
+#define HZ_RD_RATE_PTR(b, scale) rd_rates[(b)][rd_scale_bin(scale)]
+#else
+#define HZ_RD_RATE_PTR(b, scale) NULL
+#endif
+
 static int quant_rd9_mag(
     float val, float sc, float lam, float r0_base, float r_nz_bias,
-    float *out_err, float *out_bits)
+    const float *rates, float *out_err, float *out_bits)
 {
     float a = mv_fabsf(val);
     float best_e = a * a;
+#if HZ_EXPERIMENT_RD_CONTEXT
+    float best_r = rates[0];
+#else
     float best_r = r0_base;
+#endif
     float best_j = best_e + lam * best_r;
     int best_m = 0;
     float d1, e1, r1, j1;
@@ -209,16 +284,25 @@ static int quant_rd9_mag(
     float d3, e3, r3, j3;
     float d4, e4, r4, j4;
 
-    d1 = a - 1.0f * sc;  e1 = d1 * d1; r1 = 2.35f + r_nz_bias; j1 = e1 + lam * r1;
+#if HZ_EXPERIMENT_RD_CONTEXT
+    (void)r0_base;
+    (void)r_nz_bias;
+    r1 = rates[1]; r2 = rates[2]; r3 = rates[3]; r4 = rates[4];
+#else
+    (void)rates;
+    r1 = 2.35f + r_nz_bias; r2 = 3.55f + r_nz_bias;
+    r3 = 4.45f + r_nz_bias; r4 = 5.15f + r_nz_bias;
+#endif
+    d1 = a - 1.0f * sc;  e1 = d1 * d1; j1 = e1 + lam * r1;
     if (j1 < best_j) { best_j = j1; best_e = e1; best_r = r1; best_m = 1; }
 
-    d2 = a - 2.35f * sc; e2 = d2 * d2; r2 = 3.55f + r_nz_bias; j2 = e2 + lam * r2;
+    d2 = a - 2.35f * sc; e2 = d2 * d2; j2 = e2 + lam * r2;
     if (j2 < best_j) { best_j = j2; best_e = e2; best_r = r2; best_m = 2; }
 
-    d3 = a - 4.25f * sc; e3 = d3 * d3; r3 = 4.45f + r_nz_bias; j3 = e3 + lam * r3;
+    d3 = a - 4.25f * sc; e3 = d3 * d3; j3 = e3 + lam * r3;
     if (j3 < best_j) { best_j = j3; best_e = e3; best_r = r3; best_m = 3; }
 
-    d4 = a - 7.0f * sc;  e4 = d4 * d4; r4 = 5.15f + r_nz_bias; j4 = e4 + lam * r4;
+    d4 = a - 7.0f * sc;  e4 = d4 * d4; j4 = e4 + lam * r4;
     if (j4 < best_j) { best_j = j4; best_e = e4; best_r = r4; best_m = 4; }
 
     *out_err = best_e;
@@ -355,6 +439,11 @@ int hzv_mv12_encode_plane_u8(
 {
     uint32_t nx, ny, nt, tid;
     float sqrt_lam;
+#if HZ_EXPERIMENT_RD_CONTEXT
+    RdMagModel rd_model;
+    float rd_rates[4][4][5];
+    rd_model_init(&rd_model);
+#endif
     (void)n_threads;
 
     if (!cur || !tiers_out || !mv_dx_out || !mv_dy_out || !dc_q_out || !sb_mask_out ||
@@ -386,6 +475,9 @@ int hzv_mv12_encode_plane_u8(
         int32_t qdc, aqdc, lane, i, b, tier, ry, rx, k;
         uint32_t sb_mask = 0u;
         uint16_t best_hs[4] = { 0u, 0u, 0u, 0u };
+#if HZ_EXPERIMENT_RD_CONTEXT
+        rd_model_rates(&rd_model, rd_rates);
+#endif
 
         for (lane = 0; lane < 32; ++lane) {
             int32_t lry = lane >> 1;
@@ -497,7 +589,7 @@ int hzv_mv12_encode_plane_u8(
                             int sv = seq_4b(rx0 + i);
                             if (band_from_seq(su, sv) == b) {
                                 float ee, rr;
-                                int mg = quant_rd9_mag(w[(lane << 3) | i], sc, lam, r0_b, r_nz_bias, &ee, &rr);
+                                int mg = quant_rd9_mag(w[(lane << 3) | i], sc, lam, r0_b, r_nz_bias, HZ_RD_RATE_PTR(b, h16), &ee, &rr);
                                 se_l += ee;
                                 rb_l += rr;
                                 if (mg > 0) any_nz = 1;
@@ -596,10 +688,13 @@ int hzv_mv12_encode_plane_u8(
                         float r0_b      = (bb == 0) ? 0.35f : ((bb == 1) ? 0.22f : ((bb == 2) ? 0.12f : 0.06f));
                         float r_nz_bias = (bb == 0) ? 0.25f : ((bb == 1) ? 0.70f : ((bb == 2) ? 1.35f : 2.00f));
                         float ee, rr;
-                        int mg = quant_rd9_mag(w[idx], scs[bb], lam, r0_b, r_nz_bias, &ee, &rr);
+                        int mg = quant_rd9_mag(w[idx], scs[bb], lam, r0_b, r_nz_bias, HZ_RD_RATE_PTR(bb, best_hs[bb]), &ee, &rr);
                         uint32_t sgn = (w[idx] < 0.0f) ? 1u : 0u;
                         uint8_t sym = (mg == 0) ? 0u : (uint8_t)((uint32_t)mg | (sgn << 3));
                         sym_ptr[idx] = sym;
+#if HZ_EXPERIMENT_RD_CONTEXT
+                        rd_model_observe(&rd_model, (unsigned int)bb, best_hs[bb], (unsigned int)mg);
+#endif
                         w[idx] = (mg == 0) ? 0.0f : ((sgn ? -1.0f : 1.0f) * g_dz9_mag[mg] * scs[bb]);
                     } else {
                         sym_ptr[idx] = 0u;
@@ -877,6 +972,11 @@ int hzv_mv20_encode_plane_u16(
     uint32_t nx, ny, nt, tid;
     int32_t max_val;
     float mid_val, scale_amp, sqrt_lam, min_band_m, min_sc;
+#if HZ_EXPERIMENT_RD_CONTEXT
+    RdMagModel rd_model;
+    float rd_rates[4][4][5];
+    rd_model_init(&rd_model);
+#endif
     (void)n_threads;
 
     if (!cur || !tiers_out || !mv_dx_out || !mv_dy_out || !dc_q_out || !sb_mask_out ||
@@ -916,6 +1016,9 @@ int hzv_mv20_encode_plane_u16(
         int32_t qdc, aqdc, lane, i, b, tier, ry, rx, k;
         uint32_t sb_mask = 0u;
         uint16_t best_hs[4] = { 0u, 0u, 0u, 0u };
+#if HZ_EXPERIMENT_RD_CONTEXT
+        rd_model_rates(&rd_model, rd_rates);
+#endif
 
         for (lane = 0; lane < 32; ++lane) {
             int32_t lry = lane >> 1;
@@ -1027,7 +1130,7 @@ int hzv_mv20_encode_plane_u16(
                             int sv = seq_4b(rx0 + i);
                             if (band_from_seq(su, sv) == b) {
                                 float ee, rr;
-                                int mg = quant_rd9_mag(w[(lane << 3) | i], sc, lam, r0_b, r_nz_bias, &ee, &rr);
+                                int mg = quant_rd9_mag(w[(lane << 3) | i], sc, lam, r0_b, r_nz_bias, HZ_RD_RATE_PTR(b, h16), &ee, &rr);
                                 se_l += ee;
                                 rb_l += rr;
                                 if (mg > 0) any_nz = 1;
@@ -1126,10 +1229,13 @@ int hzv_mv20_encode_plane_u16(
                         float r0_b      = (bb == 0) ? 0.35f : ((bb == 1) ? 0.22f : ((bb == 2) ? 0.12f : 0.06f));
                         float r_nz_bias = (bb == 0) ? 0.25f : ((bb == 1) ? 0.70f : ((bb == 2) ? 1.35f : 2.00f));
                         float ee, rr;
-                        int mg = quant_rd9_mag(w[idx], scs[bb], lam, r0_b, r_nz_bias, &ee, &rr);
+                        int mg = quant_rd9_mag(w[idx], scs[bb], lam, r0_b, r_nz_bias, HZ_RD_RATE_PTR(bb, best_hs[bb]), &ee, &rr);
                         uint32_t sgn = (w[idx] < 0.0f) ? 1u : 0u;
                         uint8_t sym = (mg == 0) ? 0u : (uint8_t)((uint32_t)mg | (sgn << 3));
                         sym_ptr[idx] = sym;
+#if HZ_EXPERIMENT_RD_CONTEXT
+                        rd_model_observe(&rd_model, (unsigned int)bb, best_hs[bb], (unsigned int)mg);
+#endif
                         w[idx] = (mg == 0) ? 0.0f : ((sgn ? -1.0f : 1.0f) * g_dz9_mag[mg] * scs[bb]);
                     } else {
                         sym_ptr[idx] = 0u;

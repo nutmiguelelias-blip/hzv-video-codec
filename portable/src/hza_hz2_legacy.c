@@ -7,7 +7,9 @@
  * Part of libhz (Co-Creator & Orchestrator: Miguel Elias Flores).
  * License: Apache-2.0.
  */
+#if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
+#endif
 
 #include "hza.h"
 
@@ -1181,10 +1183,12 @@ static int hz2_decodificar_cuerpo(
         return HZ_ERR_FORMAT;
     }
 
-    /* 32-bit size_t overflow guard */
+    /* A uint32_t count times sizeof(int64_t) always fits a 64-bit size_t. */
+#if SIZE_MAX <= UINT32_MAX
     if ((uint64_t)cuadros_u32 > (uint64_t)(SIZE_MAX / sizeof(int64_t))) {
         return HZ_ERR_NOMEM;
     }
+#endif
     cuadros = (size_t)cuadros_u32;
 
     mod = (Hz2ModeloResiduos *)malloc(sizeof(Hz2ModeloResiduos));

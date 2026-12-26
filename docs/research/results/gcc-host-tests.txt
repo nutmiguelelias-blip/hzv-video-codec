@@ -1,0 +1,54 @@
++ make -j2 CC=gcc BUILD_DIR=/workspace/hzv-work/portable/build-gcc 'CFLAGS=-std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off' test
+/workspace/hzv-work/portable/build-gcc/hz version
+libhz 2.0.0-portable (arch=x86_64, ptr=64-bit, codec_io=le-safe, hza=1, hzv=1)
+/workspace/hzv-work/portable/build-gcc/hz selftest
+hz selftest: base OK (crc32, endian, asr, fp16-65536, rint, bitstream)
+hz selftest: audio OK
+hz selftest: video linked
++ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -DHZ_NO_THREADS -DHZ_HAVE_HZA -DHZV_ENABLE_HZA -DHZ_HAVE_HZV -Iinclude tests/audio/test_hza_portable.c /workspace/hzv-work/portable/build-gcc/libhz.a -lm -o /workspace/hzv-work/portable/build-gcc/test_audio
++ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -DHZ_NO_THREADS -DHZ_HAVE_HZA -DHZV_ENABLE_HZA -DHZ_HAVE_HZV -Iinclude tests/video/test_video_portable.c /workspace/hzv-work/portable/build-gcc/libhz.a -lm -o /workspace/hzv-work/portable/build-gcc/test_video
++ /workspace/hzv-work/portable/build-gcc/test_audio tests/audio
+[OK] hza_selftest() (portable base + HZ2 Levinson bit-exact + F32 edges + seek + CRC)
+[OK] Golden vectors: 22/22 decode SHA-256 exact (20 HZA2 + 2 HZ2 legacy)
+[OK] HZA2 portable encode: 20/20 BYTE-EXACT vs ref .hza, 20/20 lossless WAV roundtrip, 20/20 pipe OK
+[OK] Seek tests: 2/2 exact slice SHA-256
+[OK] Bit-flips rejected: HZA2 24/24, HZ2 legacy 8/8
+[OK] Truncation (150/150 rejected) & 400 random fuzz inputs: 0 crashes
+[BENCH] PCM16 48k stereo (0.77 MB raw -> 0.18 MB, ratio 4.33x): enc=31.8 MB/s, dec=71.0 MB/s
+[BENCH] FLOAT32 48k stereo (1.54 MB raw -> 0.59 MB, ratio 2.61x): enc=48.7 MB/s, dec=147.8 MB/s
+ALL AUDIO TESTS PASSED.
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l20_8bit_420.hzv bdb44a111426f546e172d440e7c3e064c03125b70aa0a1fc9cd99c91e0ed1c29
+OK file=tests/video/vec_l20_8bit_420.hzv mode=lossless pix_fmt=yuv420p size=64x48 frames=8 sha256=bdb44a111426f546e172d440e7c3e064c03125b70aa0a1fc9cd99c91e0ed1c29 sec=0.002 fps=4262.12
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l20_10bit_420.hzv 878dbcefe1efdbaf61a49fad9cd4f96ca52c1697208b89d40c49ec4dce3bed66
+OK file=tests/video/vec_l20_10bit_420.hzv mode=lossless pix_fmt=yuv420p10le size=64x48 frames=6 sha256=878dbcefe1efdbaf61a49fad9cd4f96ca52c1697208b89d40c49ec4dce3bed66 sec=0.001 fps=4103.97
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l20_odd_321x181.hzv 38b8edf0b956b4a94ee32b40a7dce19c80cacb029373c09d0a61e9371d4a281b
+OK file=tests/video/vec_l20_odd_321x181.hzv mode=lossless pix_fmt=yuv420p size=321x181 frames=4 sha256=38b8edf0b956b4a94ee32b40a7dce19c80cacb029373c09d0a61e9371d4a281b sec=0.011 fps=367.48
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l20_422.hzv 3f98fdd29e11506e50eb1f8eb1d0db4f2a6b0afeafccf9786b1b8c60ff3ed798
+OK file=tests/video/vec_l20_422.hzv mode=lossless pix_fmt=yuv422p size=64x48 frames=6 sha256=3f98fdd29e11506e50eb1f8eb1d0db4f2a6b0afeafccf9786b1b8c60ff3ed798 sec=0.001 fps=5952.38
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l20_444.hzv a8b58f2e496c3cfaaed19b0df0ab5f337c8eec51be739819aecba04f80e6a73b
+OK file=tests/video/vec_l20_444.hzv mode=lossless pix_fmt=yuv444p size=64x48 frames=6 sha256=a8b58f2e496c3cfaaed19b0df0ab5f337c8eec51be739819aecba04f80e6a73b sec=0.002 fps=3189.79
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_l11_hzlg.hzv 49bb70de9ec73df0479a0a1d11ab027a2131eaf1e72561b18b0678124fb3ac38
+OK file=tests/video/vec_l11_hzlg.hzv mode=lossless-v11 pix_fmt=yuv420p size=64x64 frames=6 sha256=49bb70de9ec73df0479a0a1d11ab027a2131eaf1e72561b18b0678124fb3ac38 sec=0.001 fps=5581.40
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v12_hzv2.hzv 13cd9279ff9ae20cc7c48b3746b4202189ca463e49eb5fa334d79b0eea67be22
+OK file=tests/video/vec_v12_hzv2.hzv mode=vida-v12 pix_fmt=yuv420p size=64x64 frames=8 sha256=13cd9279ff9ae20cc7c48b3746b4202189ca463e49eb5fa334d79b0eea67be22 sec=0.001 fps=7393.72
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_8bit_multicut.hzv 9cc960256982a429b9d08bb8011fab76c53eb1b815e50ff8d61a46e1ccd56f9b
+OK file=tests/video/vec_v20_8bit_multicut.hzv mode=vida pix_fmt=yuv420p size=64x48 frames=12 sha256=9cc960256982a429b9d08bb8011fab76c53eb1b815e50ff8d61a46e1ccd56f9b sec=0.001 fps=11583.01
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_odd_321x181.hzv 8c7e3f0422a073ac872105ada7f83ce692cd935ca32f2c11b2765453f8f05555
+OK file=tests/video/vec_v20_odd_321x181.hzv mode=vida pix_fmt=yuv420p size=321x181 frames=4 sha256=8c7e3f0422a073ac872105ada7f83ce692cd935ca32f2c11b2765453f8f05555 sec=0.006 fps=675.33
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_422.hzv 163fcc01e4d24ca6192b2e67087696756466fea08303d286ff8b99c78c7e4e8c
+OK file=tests/video/vec_v20_422.hzv mode=vida pix_fmt=yuv422p size=64x48 frames=6 sha256=163fcc01e4d24ca6192b2e67087696756466fea08303d286ff8b99c78c7e4e8c sec=0.002 fps=3403.29
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_444.hzv 47281c6df709600fa9e2eee22682751bc357a2ae45455e6d729837720133ce3b
+OK file=tests/video/vec_v20_444.hzv mode=vida pix_fmt=yuv444p size=64x48 frames=6 sha256=47281c6df709600fa9e2eee22682751bc357a2ae45455e6d729837720133ce3b sec=0.001 fps=6097.56
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_10bit_420.hzv 8bc86311ae2134e1ac712737a3225178fc14dba53beba47b4a646069f5886967
+OK file=tests/video/vec_v20_10bit_420.hzv mode=vida pix_fmt=yuv420p10le size=64x48 frames=6 sha256=8bc86311ae2134e1ac712737a3225178fc14dba53beba47b4a646069f5886967 sec=0.002 fps=3550.30
++ /workspace/hzv-work/portable/build-gcc/test_video verify tests/video/vec_v20_vfr_seek.hzv 1252cd7eca4bff53379c22036fb84ecbdecf2ed6c86cb18a149755e26c4249fc
+OK file=tests/video/vec_v20_vfr_seek.hzv mode=vida pix_fmt=yuv420p size=64x48 frames=12 sha256=1252cd7eca4bff53379c22036fb84ecbdecf2ed6c86cb18a149755e26c4249fc sec=0.001 fps=11396.01
++ /workspace/hzv-work/portable/build-gcc/test_video bitflips tests/video/vec_l20_8bit_420.hzv
+BITFLIPS 24/24 rejected (tests/video/vec_l20_8bit_420.hzv)
++ /workspace/hzv-work/portable/build-gcc/test_video fuzz tests/video/vec_l20_8bit_420.hzv
+FUZZ OK (0 crashes)
++ /workspace/hzv-work/portable/build-gcc/test_video bitflips tests/video/vec_v20_8bit_multicut.hzv
+BITFLIPS 24/24 rejected (tests/video/vec_v20_8bit_multicut.hzv)
++ /workspace/hzv-work/portable/build-gcc/test_video fuzz tests/video/vec_v20_8bit_multicut.hzv
+FUZZ OK (0 crashes)
+PASS: gcc, all audio and 13 video reference vectors
