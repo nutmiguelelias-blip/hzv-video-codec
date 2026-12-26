@@ -1,5 +1,7 @@
 # HZV Universal Codec (`v2.1.0` — `libhz` Pure C99 + `v2.0.0` Universal Engine)
 
+**Google Colab** · [Connect with Google's CLI and check CPU/CUDA decoding on an A100 or H100](experiments/colab/README.md).
+
 **Reproducible VIDA evaluation:** [Forge + Carta integration and commands](experiments/README.md),
 [measured results, including regressions](docs/research/results/RESULTADOS.md),
 and [bibliographic research](docs/research/HZV-LEGO-RESEARCH.md).

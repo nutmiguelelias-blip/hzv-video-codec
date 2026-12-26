@@ -23,7 +23,7 @@ jobs:
       - name: Install evaluation dependencies
         run: python -m pip install -r experiments/requirements.txt
       - name: Verify upstream provenance, evaluator, Carta, and BD-rate controls
-        run: python -B -m unittest experiments.vida.test_bench experiments.test_benchmark -v
+        run: python -B -m unittest experiments.vida.test_bench experiments.test_benchmark experiments.colab.test_hzv_colab -v
       - name: Verify all encoder flag combinations and frame rates
         run: python -B portable/tests/video/test_encoder_experiments.py
 
